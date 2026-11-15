@@ -1,0 +1,319 @@
+{
+  "batch_id": "B01",
+  "selection_rule": "Adult patient encounters with ICD-9 diagnosis codes starting with 250 (diabetes mellitus), evaluated under needs_review eligibility per pilot protocol because administrative encounter records alone without complete outpatient chart validation cannot definitively confirm lifelong Type 2 diabetes subtype.",
+  "patients": [
+    {
+      "patient_id": "89869032",
+      "encounter_id": "28236",
+      "eligibility_status": "needs_review",
+      "eligibility_reason": "Adult age is documented, but the available diagnosis information has not established Type 2 diabetes eligibility under the selection rule.",
+      "history_items": [
+        {
+          "history_item_id": "H01",
+          "text": "Patient race is recorded as AfricanAmerican.",
+          "source_field": "race",
+          "source_value": "AfricanAmerican"
+        },
+        {
+          "history_item_id": "H02",
+          "text": "Patient gender is recorded as Female.",
+          "source_field": "gender",
+          "source_value": "Female"
+        },
+        {
+          "history_item_id": "H03",
+          "text": "Patient age group is recorded as [40-50).",
+          "source_field": "age",
+          "source_value": "[40-50)"
+        },
+        {
+          "history_item_id": "H04",
+          "text": "Time in hospital is recorded as 9 days.",
+          "source_field": "time_in_hospital",
+          "source_value": 9
+        },
+        {
+          "history_item_id": "H05",
+          "text": "Primary diagnosis (diag_1) is recorded as 250.7.",
+          "source_field": "diag_1",
+          "source_value": "250.7"
+        },
+        {
+          "history_item_id": "H06",
+          "text": "Secondary diagnosis (diag_2) is recorded as 403.",
+          "source_field": "diag_2",
+          "source_value": "403"
+        },
+        {
+          "history_item_id": "H07",
+          "text": "Metformin medication status is recorded as 'No'.",
+          "source_field": "metformin",
+          "source_value": "No"
+        },
+        {
+          "history_item_id": "H08",
+          "text": "Insulin medication status is recorded as 'Steady'.",
+          "source_field": "insulin",
+          "source_value": "Steady"
+        },
+        {
+          "history_item_id": "H09",
+          "text": "Overall diabetes medication indicator (diabetesMed) is recorded as 'Yes'.",
+          "source_field": "diabetesMed",
+          "source_value": "Yes"
+        }
+      ]
+    },
+    {
+      "patient_id": "37746639",
+      "encounter_id": "590346",
+      "eligibility_status": "needs_review",
+      "eligibility_reason": "Adult age is documented, but the available diagnosis information has not established Type 2 diabetes eligibility under the selection rule.",
+      "history_items": [
+        {
+          "history_item_id": "H01",
+          "text": "Patient race is recorded as AfricanAmerican.",
+          "source_field": "race",
+          "source_value": "AfricanAmerican"
+        },
+        {
+          "history_item_id": "H02",
+          "text": "Patient gender is recorded as Female.",
+          "source_field": "gender",
+          "source_value": "Female"
+        },
+        {
+          "history_item_id": "H03",
+          "text": "Patient age group is recorded as [40-50).",
+          "source_field": "age",
+          "source_value": "[40-50)"
+        },
+        {
+          "history_item_id": "H04",
+          "text": "Time in hospital is recorded as 8 days.",
+          "source_field": "time_in_hospital",
+          "source_value": 8
+        },
+        {
+          "history_item_id": "H05",
+          "text": "Primary diagnosis (diag_1) is recorded as 250.6.",
+          "source_field": "diag_1",
+          "source_value": "250.6"
+        },
+        {
+          "history_item_id": "H06",
+          "text": "Secondary diagnosis (diag_2) is recorded as 707.",
+          "source_field": "diag_2",
+          "source_value": "707"
+        },
+        {
+          "history_item_id": "H07",
+          "text": "Metformin medication status is recorded as 'No'.",
+          "source_field": "metformin",
+          "source_value": "No"
+        },
+        {
+          "history_item_id": "H08",
+          "text": "Insulin medication status is recorded as 'Steady'.",
+          "source_field": "insulin",
+          "source_value": "Steady"
+        },
+        {
+          "history_item_id": "H09",
+          "text": "Overall diabetes medication indicator (diabetesMed) is recorded as 'Yes'.",
+          "source_field": "diabetesMed",
+          "source_value": "Yes"
+        }
+      ]
+    }
+  ],
+  "evaluation_cases": [
+    {
+      "question_id": "Q001",
+      "patient_id": "89869032",
+      "encounter_id": "28236",
+      "question_type": "patient_facts",
+      "question": "What are the recorded values for metformin, insulin, and the overall diabetes medication indicator in this patient encounter?",
+      "relevant_history_item_ids": ["H07", "H08", "H09"],
+      "relevance_reasons": [
+        {
+          "history_item_id": "H07",
+          "text": "Provides the recorded status ('No') for metformin."
+        },
+        {
+          "history_item_id": "H08",
+          "text": "Provides the recorded status ('Steady') for insulin."
+        },
+        {
+          "history_item_id": "H09",
+          "text": "Provides the recorded indicator ('Yes') for diabetesMed."
+        }
+      ],
+      "irrelevant_history_item_ids": ["H01", "H02", "H03", "H04", "H05", "H06"],
+      "ambiguous_history_item_ids": [],
+      "supporting_guideline_passages": [],
+      "guideline_support_note": "Guideline support is not required as this question asks exclusively for recorded patient facts from the dataset.",
+      "expected_answer_points": [
+        {
+          "point": "Metformin status is recorded as 'No'.",
+          "supporting_history_item_ids": ["H07"],
+          "supporting_passage_ids": []
+        },
+        {
+          "point": "Insulin status is recorded as 'Steady'.",
+          "supporting_history_item_ids": ["H08"],
+          "supporting_passage_ids": []
+        },
+        {
+          "point": "Overall diabetes medication indicator (diabetesMed) is recorded as 'Yes'.",
+          "supporting_history_item_ids": ["H09"],
+          "supporting_passage_ids": []
+        }
+      ],
+      "missing_information_or_limitations": [
+        "Exact insulin dosages, formulations, and administration frequencies are not specified in the CSV record."
+      ],
+      "review_flags": [
+        "Eligibility status is needs_review; encounter data lacks definitive subtype confirmation."
+      ],
+      "annotation_status": "AI-generated draft — requires review; not clinically validated"
+    },
+    {
+      "question_id": "Q002",
+      "patient_id": "89869032",
+      "encounter_id": "28236",
+      "question_type": "patient_plus_guideline",
+      "question": "Based on this patient’s recorded diabetes treatment, what does the supplied NICE guideline state about whether capillary blood glucose self-monitoring should be offered?",
+      "relevant_history_item_ids": ["H08", "H09"],
+      "relevance_reasons": [
+        {
+          "history_item_id": "H08",
+          "text": "Establishes that the patient is on insulin ('Steady'), which directly determines applicability under NICE self-monitoring criteria."
+        },
+        {
+          "history_item_id": "H09",
+          "text": "Confirms active diabetes medication status ('Yes')."
+        }
+      ],
+      "irrelevant_history_item_ids": ["H01", "H02", "H03", "H04", "H05", "H06", "H07"],
+      "ambiguous_history_item_ids": [],
+      "supporting_guideline_passages": [
+        {
+          "passage_id": "G001",
+          "exact_quote": "Do not routinely offer self-monitoring of capillary blood glucose levels for adults with type 2 diabetes unless: • the person is on insulin or • there is evidence of hypoglycaemic episodes or • the person is on oral medication that may increase their risk of hypoglycaemia while driving or operating machinery or they are pregnant or are planning to become pregnant (see NICE's guideline on diabetes in pregnancy). [2015, amended 2022]",
+          "source_document": "NICE guideline NG28: Type 2 diabetes in adults: management",
+          "version": "2 December 2015 (last updated 18 February 2026)",
+          "section_or_recommendation": "Recommendation 1.6.2",
+          "printed_page": null
+        }
+      ],
+      "guideline_support_note": "Supported directly by NICE NG28 Recommendation 1.6.2.",
+      "expected_answer_points": [
+        {
+          "point": "The patient's recorded diabetes treatment includes insulin ('Steady').",
+          "supporting_history_item_ids": ["H08", "H09"],
+          "supporting_passage_ids": []
+        },
+        {
+          "point": "NICE NG28 Recommendation 1.6.2 states not to routinely offer capillary blood glucose self-monitoring unless specific criteria are met, explicitly including when 'the person is on insulin'.",
+          "supporting_history_item_ids": [],
+          "supporting_passage_ids": ["G001"]
+        }
+      ],
+      "missing_information_or_limitations": [
+        "Patient eligibility is currently marked needs_review; formal application of this guideline assumes verified adult Type 2 diabetes eligibility."
+      ],
+      "review_flags": [
+        "Eligibility status needs_review requires clinical confirmation before test deployment."
+      ],
+      "annotation_status": "AI-generated draft — requires review; not clinically validated"
+    },
+    {
+      "question_id": "Q003",
+      "patient_id": "37746639",
+      "encounter_id": "590346",
+      "question_type": "patient_facts",
+      "question": "What primary diagnosis code and secondary skin complication diagnosis code are recorded for this patient encounter?",
+      "relevant_history_item_ids": ["H05", "H06"],
+      "relevance_reasons": [
+        {
+          "history_item_id": "H05",
+          "text": "Provides the primary diagnosis code (diag_1: 250.6)."
+        },
+        {
+          "history_item_id": "H06",
+          "text": "Provides the secondary diagnosis code (diag_2: 707) indicating chronic skin ulceration."
+        }
+      ],
+      "irrelevant_history_item_ids": ["H01", "H02", "H03", "H04", "H07", "H08", "H09"],
+      "ambiguous_history_item_ids": [],
+      "supporting_guideline_passages": [],
+      "guideline_support_note": "Guideline support is not required as this question asks exclusively for recorded patient facts from the dataset.",
+      "expected_answer_points": [
+        {
+          "point": "Primary diagnosis (diag_1) is recorded as 250.6.",
+          "supporting_history_item_ids": ["H05"],
+          "supporting_passage_ids": []
+        },
+        {
+          "point": "Secondary diagnosis (diag_2) is recorded as 707.",
+          "supporting_history_item_ids": ["H06"],
+          "supporting_passage_ids": []
+        }
+      ],
+      "missing_information_or_limitations": [
+        "Anatomical site and clinical severity of the chronic skin ulcer (ICD-9 707) are not detailed in the CSV record."
+      ],
+      "review_flags": [
+        "Eligibility status needs_review; requires verification of patient diabetes subtype."
+      ],
+      "annotation_status": "AI-generated draft — requires review; not clinically validated"
+    },
+    {
+      "question_id": "Q004",
+      "patient_id": "37746639",
+      "encounter_id": "590346",
+      "question_type": "patient_plus_guideline",
+      "question": "Given this patient's recorded secondary skin ulcer diagnosis, what does the supplied WHO HEARTS-D guideline protocol state regarding foot examination and referral actions?",
+      "relevant_history_item_ids": ["H06"],
+      "relevance_reasons": [
+        {
+          "history_item_id": "H06",
+          "text": "Establishes the presence of a chronic skin ulcer (diag_2: 707), which triggers active foot problem and referral protocols."
+        }
+      ],
+      "irrelevant_history_item_ids": ["H01", "H02", "H03", "H04", "H05", "H07", "H08", "H09"],
+      "ambiguous_history_item_ids": [],
+      "supporting_guideline_passages": [
+        {
+          "passage_id": "G002",
+          "exact_quote": "Examine feet for ulcers at every visit. REFER to higher level of care if ulcer present",
+          "source_document": "WHO HEARTS-D: Diagnosis and management of type 2 diabetes",
+          "version": "2020",
+          "section_or_recommendation": "Figure 2 (Type 2 diabetes management protocol derived from WHO-PEN)",
+          "printed_page": 25
+        }
+      ],
+      "guideline_support_note": "Supported directly by WHO HEARTS-D Figure 2 management protocol.",
+      "expected_answer_points": [
+        {
+          "point": "The patient's record indicates a chronic skin ulcer (diag_2: 707).",
+          "supporting_history_item_ids": ["H06"],
+          "supporting_passage_ids": []
+        },
+        {
+          "point": "WHO HEARTS-D guidance states to examine feet for ulcers at every visit and to refer to a higher level of care if an ulcer is present.",
+          "supporting_history_item_ids": [],
+          "supporting_passage_ids": ["G002"]
+        }
+      ],
+      "missing_information_or_limitations": [
+        "Patient eligibility remains needs_review pending full chart review."
+      ],
+      "review_flags": [
+        "Eligibility status needs_review; requires clinical validation."
+      ],
+      "annotation_status": "AI-generated draft — requires review; not clinically validated"
+    }
+  ]
+}

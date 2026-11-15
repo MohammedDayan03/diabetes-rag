@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Healthcare RAG Assistant &middot; Pixel Edition</title>
+<meta name="description" content="Ask a question about the medical documents in the knowledge base — a pixel-art frontend for the Rag med project (WHO and NICE type-2 diabetes guidelines).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<main class="clinic">
+
+  <header class="clinic__head">
+    <span class="cross" aria-hidden="true"></span>
+    <div class="clinic__titles">
+      <h1>HEALTHCARE RAG ASSISTANT</h1>
+      <p class="tagline">Ask a question about the medical documents in the knowledge base.</p>
+    </div>
+  </header>
+
+  <section class="screen" aria-label="Pixel animation of a doctor examining a patient">
+    <div class="screen__bezel">
+      <canvas id="scene" width="192" height="120">
+        Your browser does not support the canvas element.
+      </canvas>
+      <span class="scan" aria-hidden="true"></span>
+      <span class="glare" aria-hidden="true"></span>
+    </div>
+    <p class="screen__caption">KNOWLEDGE BASE &middot; WHO + NICE GUIDELINES</p>
+  </section>
+
+  <section class="intake">
+    <h2 class="intake__label"><label for="question">ENTER YOUR QUESTION</label></h2>
+
+    <form id="intake-form" class="intake__row" novalidate>
+      <input id="question" name="question" type="text" autocomplete="off"
+             placeholder="e.g. What is the HbA1c treatment target?" />
+      <button id="check" type="submit">GET ANSWER</button>
+    </form>
+
+    <p class="hint">Answers use only the retrieved WHO &amp; NICE passages &mdash; press <kbd>ENTER</kbd> to ask.</p>
+
+    <div id="result" class="result" aria-live="polite"></div>
+  </section>
+
+  <footer class="clinic__foot">
+    <span>GENERAL INFORMATION ONLY &mdash; NOT INDIVIDUALIZED MEDICAL ADVICE.</span>
+  </footer>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>

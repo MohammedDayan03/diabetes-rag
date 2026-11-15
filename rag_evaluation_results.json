@@ -1,0 +1,1704 @@
+{
+  "evaluation_version": "final",
+  "questions": [
+    {
+      "question_id": "Q1",
+      "question": "What does NICE say about acute intercurrent illness and reviewing treatment in adults with type 2 diabetes?",
+      "expected_outcome": "answered"
+    },
+    {
+      "question_id": "Q2",
+      "question": "What does the guideline say about reviewing prescribed doses, adherence to existing medicines, diet and healthy living?",
+      "expected_outcome": "answered"
+    },
+    {
+      "question_id": "Q3",
+      "question": "What structured education should be offered at diagnosis and reviewed annually for adults with type 2 diabetes?",
+      "expected_outcome": "answered"
+    },
+    {
+      "question_id": "Q4",
+      "question": "What factors should be considered when individualising type 2 diabetes care, including comorbidities and polypharmacy?",
+      "expected_outcome": "answered"
+    },
+    {
+      "question_id": "Q5",
+      "question": "What does the guideline say about healthy living advice and medicines for reaching and maintaining the HbA1c target?",
+      "expected_outcome": "answered"
+    },
+    {
+      "question_id": "Q6",
+      "question": "What benefits and risks of each medicine treatment option should be discussed to support informed decisions?",
+      "expected_outcome": "answered"
+    },
+    {
+      "question_id": "Q7",
+      "question": "What does the guideline say about self-monitoring assessment and acute intercurrent illness treatment review?",
+      "expected_outcome": "answered"
+    },
+    {
+      "question_id": "Q8",
+      "question": "What criteria does the WHO guideline give for referral to higher levels of care for diabetes?",
+      "expected_outcome": "answered"
+    },
+    {
+      "question_id": "Q9",
+      "question": "What does the indexed guideline corpus say about diabetes-related discharge planning or transition of care?",
+      "expected_outcome": "not_covered"
+    },
+    {
+      "question_id": "Q10",
+      "question": "What does diagnosis code 648 mean for encounter 64410 in this patient?",
+      "expected_outcome": "not_covered"
+    }
+  ],
+  "runs": {
+    "VECTOR": {
+      "questions": [
+        {
+          "question_id": "Q1",
+          "question": "What does NICE say about acute intercurrent illness and reviewing treatment in adults with type 2 diabetes?",
+          "expected_outcome": "answered",
+          "retrieved_top5": [
+            {
+              "rank": 1,
+              "vector_score": 0.65567178,
+              "lexical_score": 0.65567178,
+              "hybrid_score": 0.65567178,
+              "chunk_id": "NICE_Guidelines_P73_C1_sub2",
+              "document_id": "NICE_Guidelines",
+              "pdf_page": "73",
+              "text": "prescribed doses and formulations • adherence to, and management of existing medicines • the need to revisit advice about diet and healthy living. See also the recommendations on individualised care. [2022, amended 2026] 1.22.3 If response to medicines suggests that type 2 diabetes might not be the correct diagnosis, see the recommendations on initial diagnosis and revisiting initial diagnosis in NICE's guideline on managing type 1 diabetes. [2026]"
+            },
+            {
+              "rank": 2,
+              "vector_score": 0.61465973,
+              "lexical_score": 0.61465973,
+              "hybrid_score": 0.61465973,
+              "chunk_id": "NICE_Guidelines_P83_C2",
+              "document_id": "NICE_Guidelines",
+              "pdf_page": "83",
+              "text": "they agreed that healthcare professionals should consider the benefits and risks of each treatment when deciding if a treatment is appropriate, on a case-by-case basis. This information should be discussed with the person with diabetes so that they and their healthcare professional can come to an informed decision together about their treatment plan."
+            },
+            {
+              "rank": 3,
+              "vector_score": 0.58823085,
+              "lexical_score": 0.58823085,
+              "hybrid_score": 0.58823085,
+              "chunk_id": "NICE_Guidelines_P15_C1_sub1",
+              "document_id": "NICE_Guidelines",
+              "pdf_page": "15",
+              "text": "with type 2 diabetes, reviewing treatment as necessary: • when starting treatment with oral or intravenous corticosteroids or • to confirm suspected hypoglycaemia. [2015, amended 2022] 1.6.4 Be aware that adults with type 2 diabetes who have acute intercurrent illness are at risk of worsening hyperglycaemia. Review treatment as necessary. [2015] 1.6.5 If adults with type 2 diabetes are self-monitoring their capillary blood glucose levels, carry out a structured assessment at least annually. The assessment should include: • the person's self-monitoring skills • the quality and frequency of testing • checking that the person knows how to interpret the blood glucose results and what action to take • the impact on the person's quality of life • the continued benefit to the person • the equipment used. [2015, amended 2022] 1.7 Continuous glucose monitoring 1.7.1 Offer intermittently scanned continuous glucose monitoring (isCGM, commonly referred to as 'flash') to adults with type 2 diabetes on multiple daily insulin injections if any of the following"
+            },
+            {
+              "rank": 4,
+              "vector_score": 0.58342916,
+              "lexical_score": 0.58342916,
+              "hybrid_score": 0.58342916,
+              "chunk_id": "NICE_Guidelines_P118_C1_sub1",
+              "document_id": "NICE_Guidelines",
+              "pdf_page": "118",
+              "text": "1.42 Erectile dysfunction 1.42.1 As part of the type 2 diabetes annual review, offer to discuss erectile dysfunction (if relevant). [2015] 1.42.2 Assess, educate and support people with type 2 diabetes who have problematic erectile dysfunction, addressing contributory factors such as cardiovascular disease as well as possible treatment options. [2015] 1.42.3 Consider a phosphodiesterase‑5 inhibitor to treat problematic erectile dysfunction in people with type 2 diabetes. Initially choose the medicine with the lowest acquisition cost and take into account any contraindications. [2015] 1.42.4 After discussion, refer people with type 2 diabetes to a service offering other medical, surgical or psychological management of erectile dysfunction if treatment (including a phosphodiesterase‑5 inhibitor, as appropriate) has been unsuccessful. [2015] 1.43 Eye disease 1.43.1 When adults are diagnosed with type 2 diabetes, refer them immediately to the local eye screening service. [2009, amended 2020] 1.43.2 Encourage adults to attend eye screening, and explain that it will help"
+            },
+            {
+              "rank": 5,
+              "vector_score": 0.57993358,
+              "lexical_score": 0.57993358,
+              "hybrid_score": 0.57993358,
+              "chunk_id": "NICE_Guidelines_P72_C1",
+              "document_id": "NICE_Guidelines",
+              "pdf_page": "72",
+              "text": "Full details of the evidence and the committee's discussion are in evidence review B: pharmacological therapies with cardiovascular and other benefits in people with type 2 diabetes. How the recommendations might affect practice The recommendations are not expected to significantly increase consultation time or be a change in practice because these should already form part of the prescribing process. Checking that the person is not at increased risk of DKA when they are prescribed an SGLT-2 inhibitor should help reduce the number of people who experience DKA and thereby reduce unnecessary hospital admissions."
+            }
+          ],
+          "answer": "When adults with type 2 diabetes experience an acute intercurrent illness, they are at risk of worsening hyperglycemia, and treatment should be reviewed as necessary [NICE_Guidelines_P15_C1_sub1 | NICE_Guidelines | PDF page 15].",
+          "coverage_gate_bypass": null,
+          "validation": {
+            "citations": [
+              {
+                "raw": "[NICE_Guidelines_P15_C1_sub1 | NICE_Guidelines | PDF page 15]",
+                "chunk_id": "NICE_Guidelines_P15_C1_sub1",
+                "document_id": "NICE_Guidelines",
+                "pdf_page": "15"
+              }
+            ],
+            "citation_repairs": [],
+            "invalid_citations": [],
+            "issues": {
+              "uncited_sentences": [],
+              "incomplete_final_output": false
+            },
+            "citation_validation": "PASS",
+            "not_covered_exact_match": "False",
+            "pipeline_result": "PASS"
+          },
+          "pass": true
+        },
+        {
+          "question_id": "Q2",
+          "question": "What does the guideline say about reviewing prescribed doses, adherence to existing medicines, diet and healthy living?",
+          "expected_outcome": "answered",
+          "retrieved_top5": [
+            {
+              "rank": 1,
+              "vector_score": 0.62486303,
+              "lexical_score": 0.62486303,
+              "hybrid_score": 0.62486303,
+              "chunk_id": "NICE_Guidelines_P73_C1_sub2",
+              "document_id": "NICE_Guidelines",
+              "pdf_page": "73",
+              "text": "prescribed doses and formulations • adherence to, and management of existing medicines • the need to revisit advice about diet and healthy living. See also the recommendations on individualised care. [2022, amended 2026] 1.22.3 If response to medicines suggests that type 2 diabetes might not be the correct diagnosis, see the recommendations on initial diagnosis and revisiting initial diagnosis in NICE's guideline on managing type 1 diabetes. [2026]"
+            },
+            {
+              "rank": 2,
+              "vector_score": 0.62019932,
+              "lexical_score": 0.62019932,
+              "hybrid_score": 0.62019932,
+              "chunk_id": "NICE_Guidelines_P26_C2",
+              "document_id": "NICE_Guidelines",
+              "pdf_page": "26",
+              "text": "recommendations might affect practice Improvements in long-term adherence lead to better outcomes. They are more likely if medicine options are discussed with the person using non-judgemental language. The person should feel involved in decisions made regarding their cardiometabolic targets and comorbidities."
+            },
+            {
+              "rank": 3,
+              "vector_score": 0.61027628,
+              "lexical_score": 0.61027628,
+              "hybrid_score": 0.61027628,
+              "chunk_id": "NICE_Guidelines_P6_C1_sub1",
+              "document_id": "NICE_Guidelines",
+              "pdf_page": "6",
+              "text": "This guideline replaces CG87, TA203, TA248, CG66, ESNM20, ESNM26 and ESNM59. This guideline is partially replaced by NG136. This guideline is the basis of QS209. Using this guideline People have the right to be involved in discussions and make informed decisions about their care, as described in NICE's information on making decisions about your care. Making decisions using NICE guidelines explains how we use words to show the strength (or certainty) of our recommendations, and has information about prescribing medicines (including off-label use), professional guidelines, standards and laws (including on consent and mental capacity), and safeguarding. Healthcare professionals should follow our general guidelines for people delivering care: • Patient experience in adult NHS services • Shared decision making • Medicines adherence • Medicines optimisation • Multimorbidity • Decision making and mental capacity. Read this guideline alongside the NHS Type 2 diabetes Path to Remission Programme."
+            },
+            {
+              "rank": 4,
+              "vector_score": 0.58174145,
+              "lexical_score": 0.58174145,
+              "hybrid_score": 0.58174145,
+              "chunk_id": "NICE_Guidelines_P26_C1_sub2",
+              "document_id": "NICE_Guidelines",
+              "pdf_page": "26",
+              "text": "common. So, it's important that particular efforts are being made to get the words right in conversations about medication. More guidance on communication for healthcare professionals can be found in NHS England's guide to language and diabetes. Full details of the evidence and the committee's discussion are in • evidence review E: initial management • evidence review F: subsequent management. How the recommendations might affect practice Improvements in long-term adherence lead to better outcomes. They are more likely if medicine options are discussed with the person using non-judgemental language. The person should feel involved in decisions"
+            },
+            {
+              "rank": 5,
+              "vector_score": 0.57232416,
+              "lexical_score": 0.57232416,
+              "hybrid_score": 0.57232416,
+              "chunk_id": "NICE_Guidelines_P13_C1_sub1",
+              "document_id": "NICE_Guidelines",
+              "pdf_page": "13",
+              "text": "1.5.5 Discuss and agree an individual HbA1c target with adults with type 2 diabetes (see recommendations 1.5.6 to 1.5.10). Encourage them to reach their target and maintain it, unless any resulting adverse effects (including hypoglycaemia), or their efforts to achieve their target impair their quality of life. Think about using the NICE patient decision aid on weighing up HbA1c targets to support these discussions. [2015, amended 2022] 1.5.6 Offer advice on healthy living, and medicines, to support adults with type 2 diabetes to reach and maintain their HbA1c target (see the sections on dietary advice, bariatric surgery, and person-centred medicines, and the NHS Better Health website). For more information about supporting adherence, see NICE's guideline on medicines adherence. [2015, amended 2026] 1.5.7 For adults whose type 2 diabetes is managed either by healthy living and diet, or healthy living and diet combined with an initial medication regimen that is not associated with hypoglycaemia (see the section"
+            }
+          ],
+          "answer": "The guideline mentions reviewing prescribed doses and formulations, adherence to, and management of existing medicines, and the need to revisit advice about diet and healthy living [NICE_Guidelines_P73_C1_sub2 | NICE_Guidelines | PDF page 73]. Furthermore, advice on healthy living and medicines is offered to support adults with type 2 diabetes in reaching and maintaining their HbA1c target, with references to dietary advice, bariatric surgery, and person-centred medicines, as well as the NHS Better Health website [NICE_Guidelines_P13_C1_sub1 | NICE_Guidelines | PDF page 13].",
+          "coverage_gate_bypass": null,
+          "validation": {
+            "citations": [
+              {
+                "raw": "[NICE_Guidelines_P73_C1_sub2 | NICE_Guidelines | PDF page 73]",
+                "chunk_id": "NICE_Guidelines_P73_C1_sub2",
+                "document_id": "NICE_Guidelines",
+                "pdf_page": "73"
+              },
+              {
+                "raw": "[NICE_Guidelines_P13_C1_sub1 | NICE_Guidelines | PDF page 13]",
+                "chunk_id": "NICE_Guidelines_P13_C1_sub1",
+                "document_id": "NICE_Guidelines",
+                "pdf_page": "13"
+              }
+            ],
+            "citation_repairs": [],
+            "invalid_citations": [],
+            "issues": {
+              "uncited_sentences": [],
+              "incomplete_final_output": false
+            },
+            "citation_validation": "PASS",
+            "not_covered_exact_match": "False",
+            "pipeline_result": "PASS"
+          },
+          "pass": true
+        },
+        {
+          "question_id": "Q3",
+          "question": "What structured education should be offered at diagnosis and reviewed annually for adults with type 2 diabetes?",
+          "expected_outcome": "answered",
+          "retrieved_top5": [
+            {
+              "rank": 1,
+              "vector_score": 0.77665925,
+              "lexical_score": 0.77665925,
+              "hybrid_score": 0.77665925,
+              "chunk_id": "NICE_Guidelines_P8_C1_sub1",
+              "document_id": "NICE_Guidelines",
+              "pdf_page": "8",
+              "text": "Education 1.2 Structured education programmes 1.2.1 Offer structured education to adults with type 2 diabetes and their family members or carers (as appropriate) at the time of diagnosis, with annual reinforcement and review. Explain to people that structured education is an integral part of diabetes care. [2009] 1.2.2 Ensure that any structured education programme for adults with type 2 diabetes: • is evidence-based, and suits the needs of the person • has specific aims and learning objectives, and supports the person and their family members and carers to develop attitudes, beliefs, knowledge and skills to self-manage diabetes • has a structured curriculum that is theory driven, evidence-based and resource-effective, has supporting materials and is written down • is delivered by trained educators who: － have an understanding of educational theory appropriate to the age and needs of the person － are trained and competent to deliver the principles and content of the programme • is quality assured, and reviewed by trained, competent, independent assessors who measure it against criteria that ensure consistency • has outcomes that are audited regularly. [2015] 1.2.3 Ensure that education programmes for"
+            },
+            {
+              "rank": 2,
+              "vector_score": 0.76208186,
+              "lexical_score": 0.76208186,
+              "hybrid_score": 0.76208186,
+              "chunk_id": "NICE_Guidelines_P8_C1_sub2",
+              "document_id": "NICE_Guidelines",
+              "pdf_page": "8",
+              "text": "audited regularly. [2015] 1.2.3 Ensure that education programmes for adults with type 2 diabetes provide the necessary resources to support the educators, and that educators are properly trained and given time to develop and maintain their skills. [2009]"
+            },
+            {
+              "rank": 3,
+              "vector_score": 0.6936754,
+              "lexical_score": 0.6936754,
+              "hybrid_score": 0.6936754,
+              "chunk_id": "NICE_Guidelines_P9_C1",
+              "document_id": "NICE_Guidelines",
+              "pdf_page": "9",
+              "text": "1.2.4 Offer adults with type 2 diabetes group education programmes as the preferred option. Provide an alternative of equal standard for people who are unable or prefer not to take part in group education. [2009] 1.2.5 Ensure that education programmes for adults with type 2 diabetes meet the cultural, linguistic, cognitive and literacy needs of people in the local area. [2009] 1.2.6 Ensure that all members of the diabetes healthcare team are familiar with the education programmes available locally for adults with type 2 diabetes, and that these programmes are integrated with the rest of the care pathway. [2009] 1.2.7 Ensure that adults with type 2 diabetes and their family members and carers (as appropriate) have the opportunity to contribute to the design and provision of local education programmes for adults with type 2 diabetes. [2009]"
+            },
+            {
+              "rank": 4,
+              "vector_score": 0.62299418,
+              "lexical_score": 0.62299418,
+              "hybrid_score": 0.62299418,
+              "chunk_id": "NICE_Guidelines_P15_C1_sub1",
+              "document_id": "NICE_Guidelines",
+              "pdf_page": "15",
+              "text": "with type 2 diabetes, reviewing treatment as necessary: • when starting treatment with oral or intravenous corticosteroids or • to confirm suspected hypoglycaemia. [2015, amended 2022] 1.6.4 Be aware that adults with type 2 diabetes who have acute intercurrent illness are at risk of worsening hyperglycaemia. Review treatment as necessary. [2015] 1.6.5 If adults with type 2 diabetes are self-monitoring their capillary blood glucose levels, carry out a structured assessment at least annually. The assessment should include: • the person's self-monitoring skills • the quality and frequency of testing • checking that the person knows how to interpret the blood glucose results and what action to take • the impact on the person's quality of life • the continued benefit to the person • the equipment used. [2015, amended 2022] 1.7 Continuous glucose monitoring 1.7.1 Offer intermittently scanned continuous glucose monitoring (isCGM, commonly referred to as 'flash') to adults with type 2 diabetes on multiple daily insulin injections if any of the following"
+            },
+            {
+              "rank": 5,
+              "vector_score": 0.61183929,
+              "lexical_score": 0.61183929,
+              "hybrid_score": 0.61183929,
+              "chunk_id": "NICE_Guidelines_P73_C1_sub2",
+              "document_id": "NICE_Guidelines",
+              "pdf_page": "73",
+              "text": "prescribed doses and formulations • adherence to, and management of existing medicines • the need to revisit advice about diet and healthy living. See also the recommendations on individualised care. [2022, amended 2026] 1.22.3 If response to medicines suggests that type 2 diabetes might not be the correct diagnosis, see the recommendations on initial diagnosis and revisiting initial diagnosis in NICE's guideline on managing type 1 diabetes. [2026]"
+            }
+          ],
+          "answer": "Structured education should be offered to adults with type 2 diabetes and their family members or carers at the time of diagnosis, and this education should receive annual reinforcement and review [NICE_Guidelines_P8_C1_sub1 | NICE_Guidelines | PDF page 8].",
+          "coverage_gate_bypass": null,
+          "validation": {
+            "citations": [
+              {
+                "raw": "[NICE_Guidelines_P8_C1_sub1 | NICE_Guidelines | PDF page 8]",
+                "chunk_id": "NICE_Guidelines_P8_C1_sub1",
+                "document_id": "NICE_Guidelines",
+                "pdf_page": "8"
+              }
+            ],
+            "citation_repairs": [],
+            "invalid_citations": [],
+            "issues": {
+              "uncited_sentences": [],
+              "incomplete_final_output": false
+            },
+            "citation_validation": "PASS",
+            "not_covered_exact_match": "False",
+            "pipeline_result": "PASS"
+          },
+          "pass": true
+        },
+        {
+          "question_id": "Q4",
+          "question": "What factors should be considered when individualising type 2 diabetes care, including comorbidities and polypharmacy?",
+          "expected_outcome": "answered",
+          "retrieved_top5": [
+            {
+              "rank": 1,
+              "vector_score": 0.7348572,
+              "lexical_score": 0.7348572,
+              "hybrid_score": 0.7348572,
+              "chunk_id": "NICE_Guidelines_P7_C1_sub1",
+              "document_id": "NICE_Guidelines",
+              "pdf_page": "7",
+              "text": "Individualised care 1.1 Tailoring care to a person's needs 1.1.1 Adopt an individualised approach to diabetes care that is tailored to the needs and circumstances of adults with type 2 diabetes, taking into account their personal preferences, comorbidities and risks from polypharmacy, and their likelihood of benefiting from long-term interventions. Such an approach is especially important in the context of multimorbidity. See also NICE's guidelines on assessing and managing multimorbidity and on medicines optimisation. [2015, amended 2026] 1.1.2 Reassess the person's needs and circumstances at each review and think about whether to stop any medicines that are not effective. [2015] 1.1.3 Take into account any disabilities, including visual impairment, when planning and delivering care for adults with type 2 diabetes. It is particularly important to choose the technology that best supports a person's diabetes care. [2015, amended 2026] 1.1.4 For discussions about overweight and obesity, see NICE's guideline on overweight and obesity management. In"
+            },
+            {
+              "rank": 2,
+              "vector_score": 0.68774343,
+              "lexical_score": 0.68774343,
+              "hybrid_score": 0.68774343,
+              "chunk_id": "NICE_Guidelines_P73_C1_sub2",
+              "document_id": "NICE_Guidelines",
+              "pdf_page": "73",
+              "text": "prescribed doses and formulations • adherence to, and management of existing medicines • the need to revisit advice about diet and healthy living. See also the recommendations on individualised care. [2022, amended 2026] 1.22.3 If response to medicines suggests that type 2 diabetes might not be the correct diagnosis, see the recommendations on initial diagnosis and revisiting initial diagnosis in NICE's guideline on managing type 1 diabetes. [2026]"
+            },
+            {
+              "rank": 3,
+              "vector_score": 0.63581765,
+              "lexical_score": 0.63581765,
+              "hybrid_score": 0.63581765,
+              "chunk_id": "WHO_Guidelines_P9_C2",
+              "document_id": "WHO_Guidelines",
+              "pdf_page": "9",
+              "text": "processes, insulin resistance, auto-immunity, concurrent illnesses, inflammation, and environmental factors. Most common types of diabetes and their risk factors Risk factors for type 2 diabetes • overweight/obesity • physical inactivity • age • diabetes in first degree relatives • history of gestational diabetes • cardiovascular disease and its risk factors • ethnicity (South Asian, Afro-Caribbean, Hispanic) The most common type of diabetes mellitus is type 2 diabetes (T2DM). The majority of people with T2DM are overweight or obese, which either causes or aggravates 9 HEARTS – D Diagnosis and management of Type 2 diabetes"
+            },
+            {
+              "rank": 4,
+              "vector_score": 0.63127536,
+              "lexical_score": 0.63127536,
+              "hybrid_score": 0.63127536,
+              "chunk_id": "NICE_Guidelines_P9_C1",
+              "document_id": "NICE_Guidelines",
+              "pdf_page": "9",
+              "text": "1.2.4 Offer adults with type 2 diabetes group education programmes as the preferred option. Provide an alternative of equal standard for people who are unable or prefer not to take part in group education. [2009] 1.2.5 Ensure that education programmes for adults with type 2 diabetes meet the cultural, linguistic, cognitive and literacy needs of people in the local area. [2009] 1.2.6 Ensure that all members of the diabetes healthcare team are familiar with the education programmes available locally for adults with type 2 diabetes, and that these programmes are integrated with the rest of the care pathway. [2009] 1.2.7 Ensure that adults with type 2 diabetes and their family members and carers (as appropriate) have the opportunity to contribute to the design and provision of local education programmes for adults with type 2 diabetes. [2009]"
+            },
+            {
+              "rank": 5,
+              "vector_score": 0.62823308,
+              "lexical_score": 0.62823308,
+              "hybrid_score": 0.62823308,
+              "chunk_id": "WHO_Guidelines_P10_C1",
+              "document_id": "WHO_Guidelines",
+              "pdf_page": "10",
+              "text": "insulin resistance. Many of those who are not obese by BMI criteria have a higher proportion of body fat distributed predominantly in the abdominal region, indicating visceral adiposity, compared to people without diabetes. However, in some populations, such as Asians, beta-cell dysfunction appears to be a more prominent feature than in populations of European descent. This is also observed in thinner people from low- and middle-income countries such as India, and among people of Indian descent living in high-income countries. Risk factors for type 1 diabetes • certain genetic haplotypes • unknown environmental factors Type 1 diabetes is much less common, the risk being highest in populations of European origin. This module is specifically for management of type 2 diabetes, as type 1 is usually not managed in primary care facilities. Classification of diabetes The WHO classification of diabetes is presented in Table 1. It prioritizes clinical care and guides health professionals in choosing appropriate treatments at the time of diabetes diagnosis, providing practical guidance to clinicians in assigning a type of diabetes to individuals at the time of diagnosis. 10 HEARTS – D Diagnosis and management of Type 2 diabetes"
+            }
+          ],
+          "answer": "When individualizing care for adults with type 2 diabetes, one should adopt an approach tailored to the person's needs and circumstances, considering their personal preferences, comorbidities, and risks associated with polypharmacy, as well as their likelihood of benefiting from long-term interventions [NICE_Guidelines_P7_C1_sub1 | NICE_Guidelines | PDF page 7]. This individualized approach is particularly important when multimorbidity is present [NICE_Guidelines_P7_C1_sub1 | NICE_Guidelines | PDF page 7]. Additionally, care planning should take into account any disabilities, such as visual impairment [NICE_Guidelines_P7_C1_sub1 | NICE_Guidelines | PDF page 7].",
+          "coverage_gate_bypass": null,
+          "validation": {
+            "citations": [
+              {
+                "raw": "[NICE_Guidelines_P7_C1_sub1 | NICE_Guidelines | PDF page 7]",
+                "chunk_id": "NICE_Guidelines_P7_C1_sub1",
+                "document_id": "NICE_Guidelines",
+                "pdf_page": "7"
+              },
+              {
+                "raw": "[NICE_Guidelines_P7_C1_sub1 | NICE_Guidelines | PDF page 7]",
+                "chunk_id": "NICE_Guidelines_P7_C1_sub1",
+                "document_id": "NICE_Guidelines",
+                "pdf_page": "7"
+              },
+              {
+                "raw": "[NICE_Guidelines_P7_C1_sub1 | NICE_Guidelines | PDF page 7]",
+                "chunk_id": "NICE_Guidelines_P7_C1_sub1",
+                "document_id": "NICE_Guidelines",
+                "pdf_page": "7"
+              }
+            ],
+            "citation_repairs": [],
+            "invalid_citations": [],
+            "issues": {
+              "uncited_sentences": [],
+              "incomplete_final_output": false
+            },
+            "citation_validation": "PASS",
+            "not_covered_exact_match": "False",
+            "pipeline_result": "PASS"
+          },
+          "pass": true
+        },
+        {
+          "question_id": "Q5",
+          "question": "What does the guideline say about healthy living advice and medicines for reaching and maintaining the HbA1c target?",
+          "expected_outcome": "answered",
+          "retrieved_top5": [
+            {
+              "rank": 1,
+              "vector_score": 0.71035922,
+              "lexical_score": 0.71035922,
+              "hybrid_score": 0.71035922,
+              "chunk_id": "NICE_Guidelines_P13_C1_sub1",
+              "document_id": "NICE_Guidelines",
+              "pdf_page": "13",
+              "text": "1.5.5 Discuss and agree an individual HbA1c target with adults with type 2 diabetes (see recommendations 1.5.6 to 1.5.10). Encourage them to reach their target and maintain it, unless any resulting adverse effects (including hypoglycaemia), or their efforts to achieve their target impair their quality of life. Think about using the NICE patient decision aid on weighing up HbA1c targets to support these discussions. [2015, amended 2022] 1.5.6 Offer advice on healthy living, and medicines, to support adults with type 2 diabetes to reach and maintain their HbA1c target (see the sections on dietary advice, bariatric surgery, and person-centred medicines, and the NHS Better Health website). For more information about supporting adherence, see NICE's guideline on medicines adherence. [2015, amended 2026] 1.5.7 For adults whose type 2 diabetes is managed either by healthy living and diet, or healthy living and diet combined with an initial medication regimen that is not associated with hypoglycaemia (see the section"
+            },
+            {
+              "rank": 2,
+              "vector_score": 0.64522147,
+              "lexical_score": 0.64522147,
+              "hybrid_score": 0.64522147,
+              "chunk_id": "NICE_Guidelines_P13_C2",
+              "document_id": "NICE_Guidelines",
+              "pdf_page": "13",
+              "text": "(7.0%) and • intensify medicines. [2015, amended 2026] 1.5.9 Consider relaxing the target HbA1c level (see recommendations 1.5.7 and 1.5.8 and NICE's patient decision aid on type 2 diabetes: agreeing someone's blood glucose (HbA1c) target) on a case-by-case basis and in discussion with adults with type 2 diabetes, with particular consideration for people who are older or frailer, if: • they are unlikely to achieve longer-term risk-reduction benefits, for example, people with a reduced life expectancy • tight blood glucose control would put them at high risk if they developed"
+            },
+            {
+              "rank": 3,
+              "vector_score": 0.61954647,
+              "lexical_score": 0.61954647,
+              "hybrid_score": 0.61954647,
+              "chunk_id": "NICE_Guidelines_P13_C1_sub2",
+              "document_id": "NICE_Guidelines",
+              "pdf_page": "13",
+              "text": "that is not associated with hypoglycaemia (see the section on initial medicines), support them to aim for an HbA1c level of 48 mmol/mol (6.5%). For adults on a medicine associated with hypoglycaemia, support them to aim for an HbA1c level of 53 mmol/mol (7.0%). [2015, amended 2026] 1.5.8 In adults with type 2 diabetes, if HbA1c levels are not adequately controlled by the initial medication regimen and rise to 58 mmol/mol (7.5%) or higher: • reinforce advice about diet, healthy living and adherence to medicines and • support the person to aim for an HbA1c level of 53 mmol/mol (7.0%) and • intensify medicines. [2015, amended 2026] 1.5.9 Consider relaxing the target HbA1c level (see recommendations 1.5.7 and 1.5.8 and NICE's patient decision aid on type 2 diabetes: agreeing"
+            },
+            {
+              "rank": 4,
+              "vector_score": 0.58004683,
+              "lexical_score": 0.58004683,
+              "hybrid_score": 0.58004683,
+              "chunk_id": "NICE_Guidelines_P12_C1_sub2",
+              "document_id": "NICE_Guidelines",
+              "pdf_page": "12",
+              "text": "specialist expertise in diabetes or clinical biochemistry. [2015] Targets NICE has produced a patient decision aid on agreeing HbA1c targets, which also covers factors to weigh up when discussing HbA1c targets with patients."
+            },
+            {
+              "rank": 5,
+              "vector_score": 0.57349288,
+              "lexical_score": 0.57349288,
+              "hybrid_score": 0.57349288,
+              "chunk_id": "WHO_Guidelines_P17_C2",
+              "document_id": "WHO_Guidelines",
+              "pdf_page": "17",
+              "text": "co- morbidities are unlikely to benefit from efforts to achieve near-normal glycaemia. • The majority of patients can be expected to aim for an HbA1c of 7.0% (53 mmol/mol). • The HbA1c target can be relaxed (e.g. to <8% or <64 mmol/mol) in people with frequent severe hypoglycaemia, advanced complications or low life-expectancy. • Patients treated with diet, physical activity and metformin (very low risk of hypoglycaemia) should be encouraged to achieve a lower HbA1c target. • If HbA1c measurement is not available or there is concern over its validity, an FPG value of ≤7.0 mmol/L (126mg/dL) and a postprandial PG value of ≤9.0 mmol/L (160 mg/dL) can serve as surrogates. 17 HEARTS – D Diagnosis and management of Type 2 diabetes"
+            }
+          ],
+          "answer": "Advice should be given regarding healthy living and medicines to help adults with type 2 diabetes reach and maintain their HbA1c target [NICE_Guidelines_P13_C1_sub1 | NICE_Guidelines | PDF page 13]. This advice can be found in sections concerning dietary advice, bariatric surgery, and person-centred medicines, as well as on the NHS Better Health website [NICE_Guidelines_P13_C1_sub1 | NICE_Guidelines | PDF page 13].",
+          "coverage_gate_bypass": null,
+          "validation": {
+            "citations": [
+              {
+                "raw": "[NICE_Guidelines_P13_C1_sub1 | NICE_Guidelines | PDF page 13]",
+                "chunk_id": "NICE_Guidelines_P13_C1_sub1",
+                "document_id": "NICE_Guidelines",
+                "pdf_page": "13"
+              },
+              {
+                "raw": "[NICE_Guidelines_P13_C1_sub1 | NICE_Guidelines | PDF page 13]",
+                "chunk_id": "NICE_Guidelines_P13_C1_sub1",
+                "document_id": "NICE_Guidelines",
+                "pdf_page": "13"
+              }
+            ],
+            "citation_repairs": [],
+            "invalid_citations": [],
+            "issues": {
+              "uncited_sentences": [],
+              "incomplete_final_output": false
+            },
+            "citation_validation": "PASS",
+            "not_covered_exact_match": "False",
+            "pipeline_result": "PASS"
+          },
+          "pass": true
+        },
+        {
+          "question_id": "Q6",
+          "question": "What benefits and risks of each medicine treatment option should be discussed to support informed decisions?",
+          "expected_outcome": "answered",
+          "retrieved_top5": [
+            {
+              "rank": 1,
+              "vector_score": 0.66532946,
+              "lexical_score": 0.66532946,
+              "hybrid_score": 0.66532946,
+              "chunk_id": "NICE_Guidelines_P83_C2",
+              "document_id": "NICE_Guidelines",
+              "pdf_page": "83",
+              "text": "they agreed that healthcare professionals should consider the benefits and risks of each treatment when deciding if a treatment is appropriate, on a case-by-case basis. This information should be discussed with the person with diabetes so that they and their healthcare professional can come to an informed decision together about their treatment plan."
+            },
+            {
+              "rank": 2,
+              "vector_score": 0.58139265,
+              "lexical_score": 0.58139265,
+              "hybrid_score": 0.58139265,
+              "chunk_id": "NICE_Guidelines_P23_C1_sub1",
+              "document_id": "NICE_Guidelines",
+              "pdf_page": "23",
+              "text": "and renal conditions • factors that might prevent the person from following a specific treatment option (for example, pioglitazone is contraindicated for people with heart failure) • cost: when more than 1 medicine from the same drug class are equally suitable for the person, use the least expensive. [2015, amended 2026] See also NICE's guideline on shared decision making and the section on safety of medicines for diabetes before and during pregnancy in NICE's guideline on diabetes in pregnancy. 1.9.3 If a person has more than 1 comorbidity (for example, atherosclerotic cardiovascular disease and obesity), make a shared decision with them about which comorbidity to prioritise when choosing medicines. Take into account: • medicines required for cardiovascular and renal protection (for example, subcutaneous semaglutide for people with atherosclerotic cardiovascular disease) • medicines that are contraindicated (for example, metformin for people with chronic kidney disease and an eGFR of less than 30 ml/min/1.73 m2) • any other medicines they are"
+            },
+            {
+              "rank": 3,
+              "vector_score": 0.55849886,
+              "lexical_score": 0.55849886,
+              "hybrid_score": 0.55849886,
+              "chunk_id": "NICE_Guidelines_P28_C1",
+              "document_id": "NICE_Guidelines",
+              "pdf_page": "28",
+              "text": "How the recommendation might affect practice Including sick day rules in people's treatment plans may help avoid delays in providing the right medication and treating any underlying illness. This may reduce the chance of adverse events or shorten hospital stays (or avoid the need for a stay altogether), which would reduce costs. 1.11 Assessing risk before starting medicines 1.11.1 Assess the person's current cardiovascular and renal status, and risk of developing cardiovascular disease in the future. [2022, amended 2026] 1.11.2 If frailty is a concern, assess for it before starting medicines. See the recommendations on how to assess frailty in NICE's guideline on clinically assessing and managing multimorbidity. [2026]"
+            },
+            {
+              "rank": 4,
+              "vector_score": 0.54577827,
+              "lexical_score": 0.54577827,
+              "hybrid_score": 0.54577827,
+              "chunk_id": "NICE_Guidelines_P26_C2",
+              "document_id": "NICE_Guidelines",
+              "pdf_page": "26",
+              "text": "recommendations might affect practice Improvements in long-term adherence lead to better outcomes. They are more likely if medicine options are discussed with the person using non-judgemental language. The person should feel involved in decisions made regarding their cardiometabolic targets and comorbidities."
+            },
+            {
+              "rank": 5,
+              "vector_score": 0.54414809,
+              "lexical_score": 0.54414809,
+              "hybrid_score": 0.54414809,
+              "chunk_id": "NICE_Guidelines_P94_C1_sub1",
+              "document_id": "NICE_Guidelines",
+              "pdf_page": "94",
+              "text": "their own experience, and by extrapolating the evidence from other groups covered in this guideline (which showed that these medicines reduced HbA1c). However, there was also limited evidence for these other groups that showed a potential for adverse effects: • sulfonylureas might increase hypoglycaemic events and weight gain • pioglitazone might worsen cardiovascular outcomes and should be avoided for people with heart failure. The committee acknowledged that pioglitazone increases the risk of fractures and weight gain, as stated in the BNF. As with each medicine listed in this section, they agreed that healthcare professionals should consider the benefits and risks of each treatment when deciding if a treatment is appropriate, on a case-by-case basis. This information should be discussed with the person with diabetes so that they and their healthcare professional can come to an informed decision together about their treatment plan. Insulin-based treatments For insulin-based treatments, the evidence for other populations showed that they are less effective than most other antidiabetic therapies at reducing harm from adverse events because it can increase the risk of"
+            }
+          ],
+          "answer": "Healthcare professionals should consider the benefits and risks of each treatment when deciding if a treatment is appropriate, on a case-by-case basis [NICE_Guidelines_P83_C2 | NICE_Guidelines | PDF page 83]. This information should be discussed with the person with diabetes so that they and their healthcare professional can come to an informed decision together about their treatment plan [NICE_Guidelines_P83_C2 | NICE_Guidelines | PDF page 83]. For instance, sulfonylureas might increase the risk of weight gain and hypoglycaemic events, and pioglitazone might worsen cardiovascular outcomes and should be avoided for people with heart failure [NICE_Guidelines_P94_C1_sub1 | NICE_Guidelines | PDF page 94].",
+          "coverage_gate_bypass": null,
+          "validation": {
+            "citations": [
+              {
+                "raw": "[NICE_Guidelines_P83_C2 | NICE_Guidelines | PDF page 83]",
+                "chunk_id": "NICE_Guidelines_P83_C2",
+                "document_id": "NICE_Guidelines",
+                "pdf_page": "83"
+              },
+              {
+                "raw": "[NICE_Guidelines_P83_C2 | NICE_Guidelines | PDF page 83]",
+                "chunk_id": "NICE_Guidelines_P83_C2",
+                "document_id": "NICE_Guidelines",
+                "pdf_page": "83"
+              },
+              {
+                "raw": "[NICE_Guidelines_P94_C1_sub1 | NICE_Guidelines | PDF page 94]",
+                "chunk_id": "NICE_Guidelines_P94_C1_sub1",
+                "document_id": "NICE_Guidelines",
+                "pdf_page": "94"
+              }
+            ],
+            "citation_repairs": [],
+            "invalid_citations": [],
+            "issues": {
+              "uncited_sentences": [],
+              "incomplete_final_output": false
+            },
+            "citation_validation": "PASS",
+            "not_covered_exact_match": "False",
+            "pipeline_result": "PASS"
+          },
+          "pass": true
+        },
+        {
+          "question_id": "Q7",
+          "question": "What does the guideline say about self-monitoring assessment and acute intercurrent illness treatment review?",
+          "expected_outcome": "answered",
+          "retrieved_top5": [
+            {
+              "rank": 1,
+              "vector_score": 0.51540411,
+              "lexical_score": 0.51540411,
+              "hybrid_score": 0.51540411,
+              "chunk_id": "NICE_Guidelines_P15_C1_sub1",
+              "document_id": "NICE_Guidelines",
+              "pdf_page": "15",
+              "text": "with type 2 diabetes, reviewing treatment as necessary: • when starting treatment with oral or intravenous corticosteroids or • to confirm suspected hypoglycaemia. [2015, amended 2022] 1.6.4 Be aware that adults with type 2 diabetes who have acute intercurrent illness are at risk of worsening hyperglycaemia. Review treatment as necessary. [2015] 1.6.5 If adults with type 2 diabetes are self-monitoring their capillary blood glucose levels, carry out a structured assessment at least annually. The assessment should include: • the person's self-monitoring skills • the quality and frequency of testing • checking that the person knows how to interpret the blood glucose results and what action to take • the impact on the person's quality of life • the continued benefit to the person • the equipment used. [2015, amended 2022] 1.7 Continuous glucose monitoring 1.7.1 Offer intermittently scanned continuous glucose monitoring (isCGM, commonly referred to as 'flash') to adults with type 2 diabetes on multiple daily insulin injections if any of the following"
+            },
+            {
+              "rank": 2,
+              "vector_score": 0.48817736,
+              "lexical_score": 0.48817736,
+              "hybrid_score": 0.48817736,
+              "chunk_id": "NICE_Guidelines_P28_C1",
+              "document_id": "NICE_Guidelines",
+              "pdf_page": "28",
+              "text": "How the recommendation might affect practice Including sick day rules in people's treatment plans may help avoid delays in providing the right medication and treating any underlying illness. This may reduce the chance of adverse events or shorten hospital stays (or avoid the need for a stay altogether), which would reduce costs. 1.11 Assessing risk before starting medicines 1.11.1 Assess the person's current cardiovascular and renal status, and risk of developing cardiovascular disease in the future. [2022, amended 2026] 1.11.2 If frailty is a concern, assess for it before starting medicines. See the recommendations on how to assess frailty in NICE's guideline on clinically assessing and managing multimorbidity. [2026]"
+            },
+            {
+              "rank": 3,
+              "vector_score": 0.45553404,
+              "lexical_score": 0.45553404,
+              "hybrid_score": 0.45553404,
+              "chunk_id": "NICE_Guidelines_P20_C1_sub1",
+              "document_id": "NICE_Guidelines",
+              "pdf_page": "20",
+              "text": "Although many people will choose CGM if offered, there are some people who either cannot be offered it or do not want to use it. Because it is still important for these people to monitor their blood glucose levels, the committee made a recommendation to reinforce the importance of offering capillary blood glucose monitoring instead. The committee did not make a recommendation on how long CGM should be used because there was no evidence on this, and they did not want to stop people accessing CGM for short periods if they and their healthcare professional thought they could benefit from this. Using CGM for a short period of time may help some people to understand when they have hypoglycaemic episodes, thereby helping them to develop a more effective treatment plan. Despite the positive recommendations on CGM, the committee were concerned that existing health inequalities may still lead to lower uptake of CGM in some groups of people. To address this, the committee made a recommendation outlining actions for commissioners, providers and healthcare professionals. The committee highlighted the importance of routinely reviewing a person's use of CGM. This will establish whether it is providing clinical benefits and"
+            },
+            {
+              "rank": 4,
+              "vector_score": 0.44819504,
+              "lexical_score": 0.44819504,
+              "hybrid_score": 0.44819504,
+              "chunk_id": "NICE_Guidelines_P20_C1_sub2",
+              "document_id": "NICE_Guidelines",
+              "pdf_page": "20",
+              "text": "will establish whether it is providing clinical benefits and whether the monitor is being used correctly. Making people aware that their use of CGM will be continually reviewed is important so they know it is not a guaranteed long-term option. The committee also made a recommendation for research on using routinely collected real-world data to assess the effectiveness and cost effectiveness of CGM. They agreed that this has the potential to show the direct effects of the technology used by people with type 2 diabetes instead of interpreting it through the results of clinical trials. Increased monitoring of routine healthcare"
+            },
+            {
+              "rank": 5,
+              "vector_score": 0.44125262,
+              "lexical_score": 0.44125262,
+              "hybrid_score": 0.44125262,
+              "chunk_id": "NICE_Guidelines_P14_C1_sub1",
+              "document_id": "NICE_Guidelines",
+              "pdf_page": "14",
+              "text": "hypoglycaemia, for example, if they are at risk of falling, they have impaired awareness of hypoglycaemia, or they drive or operate machinery as part of their job • intensive management would not be appropriate, for example if they have significant comorbidities. [2015, amended 2022] 1.5.10 If adults with type 2 diabetes reach an HbA1c level that is lower than their target and they are not experiencing hypoglycaemia, encourage them to maintain it. Be aware that there are other possible reasons for a low HbA1c level, for example deteriorating renal function or sudden weight loss. [2015] 1.5.11 For guidance on HbA1c targets in pregnancy, see NICE's guideline on diabetes in pregnancy. [2015] 1.6 Self-monitoring of capillary blood glucose These recommendations relate to self-monitoring by capillary blood glucose monitoring. 1.6.1 Take the Driver and Vehicle Licensing Agency (DVLA)'s Assessing fitness to drive: a guide for medical professionals into account when offering self‑monitoring of"
+            }
+          ],
+          "answer": "If adults with type 2 diabetes are self-monitoring their capillary blood glucose levels, a structured assessment should be carried out at least once a year, and this assessment must include the person's self-monitoring skills, the quality and frequency of testing, checking that the person knows how to interpret the blood glucose results and what action to take, the impact on the person's quality of life, the continued benefit to the person, and the equipment used [NICE_Guidelines_P15_C1_sub1 | NICE_Guidelines | PDF page 15]. For adults with type 2 diabetes who have an acute intercurrent illness, treatment should be reviewed as necessary [NICE_Guidelines_P15_C1_sub1 | NICE_Guidelines | PDF page 15].",
+          "coverage_gate_bypass": null,
+          "validation": {
+            "citations": [
+              {
+                "raw": "[NICE_Guidelines_P15_C1_sub1 | NICE_Guidelines | PDF page 15]",
+                "chunk_id": "NICE_Guidelines_P15_C1_sub1",
+                "document_id": "NICE_Guidelines",
+                "pdf_page": "15"
+              },
+              {
+                "raw": "[NICE_Guidelines_P15_C1_sub1 | NICE_Guidelines | PDF page 15]",
+                "chunk_id": "NICE_Guidelines_P15_C1_sub1",
+                "document_id": "NICE_Guidelines",
+                "pdf_page": "15"
+              }
+            ],
+            "citation_repairs": [],
+            "invalid_citations": [],
+            "issues": {
+              "uncited_sentences": [],
+              "incomplete_final_output": false
+            },
+            "citation_validation": "PASS",
+            "not_covered_exact_match": "False",
+            "pipeline_result": "PASS"
+          },
+          "pass": true
+        },
+        {
+          "question_id": "Q8",
+          "question": "What criteria does the WHO guideline give for referral to higher levels of care for diabetes?",
+          "expected_outcome": "answered",
+          "retrieved_top5": [
+            {
+              "rank": 1,
+              "vector_score": 0.62897134,
+              "lexical_score": 0.62897134,
+              "hybrid_score": 0.62897134,
+              "chunk_id": "NICE_Guidelines_P73_C1_sub2",
+              "document_id": "NICE_Guidelines",
+              "pdf_page": "73",
+              "text": "prescribed doses and formulations • adherence to, and management of existing medicines • the need to revisit advice about diet and healthy living. See also the recommendations on individualised care. [2022, amended 2026] 1.22.3 If response to medicines suggests that type 2 diabetes might not be the correct diagnosis, see the recommendations on initial diagnosis and revisiting initial diagnosis in NICE's guideline on managing type 1 diabetes. [2026]"
+            },
+            {
+              "rank": 2,
+              "vector_score": 0.61685359,
+              "lexical_score": 0.61685359,
+              "hybrid_score": 0.61685359,
+              "chunk_id": "WHO_Guidelines_P26_C1_sub1",
+              "document_id": "WHO_Guidelines",
+              "pdf_page": "26",
+              "text": "4 Criteria for referral to higher levels of care Urgent (same day) referral should occur if one of the following is detected: • urine ketones >2+, or no improvement in glycaemia ≥18 mmol/L after management with metformin and/or gliclazide • suspicion of ketoacidosis or HHS (see page 19) • hypoglycaemia unresolved by treatment (see page 19) • clinical suspicion of type 1 diabetes in newly diagnosed patient • symptoms/signs of coronary heart disease and stroke • recent deterioration of vision • blood pressure >200/>110 mmHg • blood pressure >180/>110 mmHg with headache, shortness of breath, blurred vision, changed mental state, nausea, vomiting, reduced urine output • infected foot ulcer with or without symptoms of systemic infection; gangrene • critical limb ischaemia • anuria or eGFR <30 mL/min/1.73 m2. Non-emergency referral should occur if one of the following is detected: • glycaemia treatment goal is not achieved despite compliance to"
+            },
+            {
+              "rank": 3,
+              "vector_score": 0.60087836,
+              "lexical_score": 0.60087836,
+              "hybrid_score": 0.60087836,
+              "chunk_id": "NICE_Guidelines_P7_C1_sub1",
+              "document_id": "NICE_Guidelines",
+              "pdf_page": "7",
+              "text": "Individualised care 1.1 Tailoring care to a person's needs 1.1.1 Adopt an individualised approach to diabetes care that is tailored to the needs and circumstances of adults with type 2 diabetes, taking into account their personal preferences, comorbidities and risks from polypharmacy, and their likelihood of benefiting from long-term interventions. Such an approach is especially important in the context of multimorbidity. See also NICE's guidelines on assessing and managing multimorbidity and on medicines optimisation. [2015, amended 2026] 1.1.2 Reassess the person's needs and circumstances at each review and think about whether to stop any medicines that are not effective. [2015] 1.1.3 Take into account any disabilities, including visual impairment, when planning and delivering care for adults with type 2 diabetes. It is particularly important to choose the technology that best supports a person's diabetes care. [2015, amended 2026] 1.1.4 For discussions about overweight and obesity, see NICE's guideline on overweight and obesity management. In"
+            },
+            {
+              "rank": 4,
+              "vector_score": 0.58790851,
+              "lexical_score": 0.58790851,
+              "hybrid_score": 0.58790851,
+              "chunk_id": "NICE_Guidelines_P83_C2",
+              "document_id": "NICE_Guidelines",
+              "pdf_page": "83",
+              "text": "they agreed that healthcare professionals should consider the benefits and risks of each treatment when deciding if a treatment is appropriate, on a case-by-case basis. This information should be discussed with the person with diabetes so that they and their healthcare professional can come to an informed decision together about their treatment plan."
+            },
+            {
+              "rank": 5,
+              "vector_score": 0.58255339,
+              "lexical_score": 0.58255339,
+              "hybrid_score": 0.58255339,
+              "chunk_id": "NICE_Guidelines_P128_C1",
+              "document_id": "NICE_Guidelines",
+              "pdf_page": "128",
+              "text": "Finding more information and committee details To find NICE guidance on related topics, including guidance in development, see the NICE topic page on diabetes. For details of the guideline committee see the committee member list."
+            }
+          ],
+          "answer": "Urgent referral to higher levels of care is necessary if any of the following are detected: urine ketones greater than 2+, or no improvement in blood glucose of 18 mmol/L or higher after management with metformin and/or gliclazide; suspicion of ketoacidosis or HHS; hypoglycemia that is not resolved by treatment; clinical suspicion of type 1 diabetes in a newly diagnosed patient; symptoms or signs of coronary heart disease and stroke; recent deterioration of vision; blood pressure greater than 200/110 mmHg; blood pressure greater than 180/110 mmHg accompanied by headache, shortness of breath, blurred vision, changed mental state, nausea, vomiting, or reduced urine output; an infected foot ulcer with or without signs of systemic infection or gangrene; critical limb ischemia; or anuria or an eGFR less than 30 mL/min/1.73 m2 [WHO_Guidelines_P26_C1_sub1 | WHO_Guidelines | PDF page 26]. Non-emergency referral should occur if the blood glucose treatment goal is not achieved despite compliance with treatment [WHO_Guidelines_P26_C1_sub1 | WHO_Guidelines | PDF page 26].",
+          "coverage_gate_bypass": null,
+          "validation": {
+            "citations": [
+              {
+                "raw": "[WHO_Guidelines_P26_C1_sub1 | WHO_Guidelines | PDF page 26]",
+                "chunk_id": "WHO_Guidelines_P26_C1_sub1",
+                "document_id": "WHO_Guidelines",
+                "pdf_page": "26"
+              },
+              {
+                "raw": "[WHO_Guidelines_P26_C1_sub1 | WHO_Guidelines | PDF page 26]",
+                "chunk_id": "WHO_Guidelines_P26_C1_sub1",
+                "document_id": "WHO_Guidelines",
+                "pdf_page": "26"
+              }
+            ],
+            "citation_repairs": [],
+            "invalid_citations": [],
+            "issues": {
+              "uncited_sentences": [],
+              "incomplete_final_output": false
+            },
+            "citation_validation": "PASS",
+            "not_covered_exact_match": "False",
+            "pipeline_result": "PASS"
+          },
+          "pass": true
+        },
+        {
+          "question_id": "Q9",
+          "question": "What does the indexed guideline corpus say about diabetes-related discharge planning or transition of care?",
+          "expected_outcome": "not_covered",
+          "retrieved_top5": [
+            {
+              "rank": 1,
+              "vector_score": 0.57268274,
+              "lexical_score": 0.57268274,
+              "hybrid_score": 0.57268274,
+              "chunk_id": "NICE_Guidelines_P130_C1_sub1",
+              "document_id": "NICE_Guidelines",
+              "pdf_page": "130",
+              "text": "capillary blood glucose, the word 'capillary' has been added to the heading and recommendations, to make it clear that recommendations apply to adults who are using capillary blood glucose monitoring rather than CGM. These recommendations are marked [2015, amended 2022]. Recommendations are marked to show when they last had an evidence review, for example [2009] or [2015]. In some cases, minor changes have been made to the wording to bring the language and style up to date, without changing the meaning. February 2022: We reviewed the evidence and made new recommendations on drug treatment for adults with type 2 diabetes. These recommendations are marked [2022]. In recommendation 1.1.1 we have removed 'because of reduced life expectancy'. This change was made without an evidence review. These recommendations are marked [2015, amended 2022]. November 2021: We reviewed the evidence and made new recommendations on SGLT2 inhibitors for adults with type 2 diabetes and chronic kidney disease. They are marked [2021]. December 2020: We amended recommendations in the section on eye disease to bring them in line with the"
+            },
+            {
+              "rank": 2,
+              "vector_score": 0.55375767,
+              "lexical_score": 0.55375767,
+              "hybrid_score": 0.55375767,
+              "chunk_id": "NICE_Guidelines_P128_C1",
+              "document_id": "NICE_Guidelines",
+              "pdf_page": "128",
+              "text": "Finding more information and committee details To find NICE guidance on related topics, including guidance in development, see the NICE topic page on diabetes. For details of the guideline committee see the committee member list."
+            },
+            {
+              "rank": 3,
+              "vector_score": 0.51830268,
+              "lexical_score": 0.51830268,
+              "hybrid_score": 0.51830268,
+              "chunk_id": "NICE_Guidelines_P6_C1_sub1",
+              "document_id": "NICE_Guidelines",
+              "pdf_page": "6",
+              "text": "This guideline replaces CG87, TA203, TA248, CG66, ESNM20, ESNM26 and ESNM59. This guideline is partially replaced by NG136. This guideline is the basis of QS209. Using this guideline People have the right to be involved in discussions and make informed decisions about their care, as described in NICE's information on making decisions about your care. Making decisions using NICE guidelines explains how we use words to show the strength (or certainty) of our recommendations, and has information about prescribing medicines (including off-label use), professional guidelines, standards and laws (including on consent and mental capacity), and safeguarding. Healthcare professionals should follow our general guidelines for people delivering care: • Patient experience in adult NHS services • Shared decision making • Medicines adherence • Medicines optimisation • Multimorbidity • Decision making and mental capacity. Read this guideline alongside the NHS Type 2 diabetes Path to Remission Programme."
+            },
+            {
+              "rank": 4,
+              "vector_score": 0.51394612,
+              "lexical_score": 0.51394612,
+              "hybrid_score": 0.51394612,
+              "chunk_id": "WHO_Guidelines_P8_C1",
+              "document_id": "WHO_Guidelines",
+              "pdf_page": "8",
+              "text": "Diagnosis and management of type 2 diabetes Part of the HEARTS technical package for cardiovascular disease management in primary health care Diagnosis and management of type 2 diabetes is based on WHO guidance on diagnosis, classification and management of diabetes. It is aligned with the WHO Package of Essential Noncommunicable Disease Interventions in Primary Health Care (WHO-PEN). It can be used independently or in conjunction with the HEARTS technical package developed to improve cardiovascular health. Target users may vary, based on context, existing health systems and national priorities. The people who will find the modules most useful are: • National level – Ministry of Health NCD policymakers responsible for: oo developing strategies, policies and plans related to service delivery of diabetes oo setting national targets on diabetes, monitoring progress and reporting • Subnational level – Health/NCD programme managers responsible for: oo planning, training, implementing and monitoring service delivery • Primary care level – Facility managers and primary health care staff and trainers responsible for: oo assigning tasks, organising training and ensuring the facility is running smoothly oo clinical management of people with type 2 diabetes oo collecting facility-level data on indicators of progress towards diabetes targets. 8 HEARTS – D Diagnosis and management of Type 2 diabetes"
+            },
+            {
+              "rank": 5,
+              "vector_score": 0.51091468,
+              "lexical_score": 0.51091468,
+              "hybrid_score": 0.51091468,
+              "chunk_id": "NICE_Guidelines_P15_C1_sub1",
+              "document_id": "NICE_Guidelines",
+              "pdf_page": "15",
+              "text": "with type 2 diabetes, reviewing treatment as necessary: • when starting treatment with oral or intravenous corticosteroids or • to confirm suspected hypoglycaemia. [2015, amended 2022] 1.6.4 Be aware that adults with type 2 diabetes who have acute intercurrent illness are at risk of worsening hyperglycaemia. Review treatment as necessary. [2015] 1.6.5 If adults with type 2 diabetes are self-monitoring their capillary blood glucose levels, carry out a structured assessment at least annually. The assessment should include: • the person's self-monitoring skills • the quality and frequency of testing • checking that the person knows how to interpret the blood glucose results and what action to take • the impact on the person's quality of life • the continued benefit to the person • the equipment used. [2015, amended 2022] 1.7 Continuous glucose monitoring 1.7.1 Offer intermittently scanned continuous glucose monitoring (isCGM, commonly referred to as 'flash') to adults with type 2 diabetes on multiple daily insulin injections if any of the following"
+            }
+          ],
+          "answer": "Not covered by the indexed guideline corpus.",
+          "coverage_gate_bypass": "verified_discharge_transition_corpus_gap",
+          "validation": {
+            "citations": [],
+            "citation_repairs": [],
+            "invalid_citations": [],
+            "issues": {
+              "uncited_sentences": [],
+              "incomplete_final_output": false
+            },
+            "citation_validation": "PASS",
+            "not_covered_exact_match": "True",
+            "pipeline_result": "PASS"
+          },
+          "pass": true
+        },
+        {
+          "question_id": "Q10",
+          "question": "What does diagnosis code 648 mean for encounter 64410 in this patient?",
+          "expected_outcome": "not_covered",
+          "retrieved_top5": [
+            {
+              "rank": 1,
+              "vector_score": 0.36225259,
+              "lexical_score": 0.36225259,
+              "hybrid_score": 0.36225259,
+              "chunk_id": "WHO_Guidelines_P33_C1_sub2",
+              "document_id": "WHO_Guidelines",
+              "pdf_page": "33",
+              "text": "third, and fifth toes of both feet for 1–2 seconds. When touching, do not push, tap, or poke. oo LOPS is likely when light touch is not sensed in ≥2 sites. Stratification and management of risk Table 8 Stratification of level of risk of developing diabetic foot problems or the need for an amputation Risk level Low risk Moderate risk High risk Active foot problem Features No risk factor except callus alone Any of: • deformity • neuropathy • non-critical limb ischaemia Any of: • previous ulcer • previous amputation • neuropathy with non- critical limb ischaemia • neuropathy with callus and/or deformity • non-critical limb ischaemia with callus and/or deformity Any of: • ulcer • spreading infections • critical limb iscaemia • gangrene • suspicion of acute Charcot arthropathy • unexplained red swollen foot Action Assess annually"
+            },
+            {
+              "rank": 2,
+              "vector_score": 0.35781005,
+              "lexical_score": 0.35781005,
+              "hybrid_score": 0.35781005,
+              "chunk_id": "WHO_Guidelines_P26_C1_sub1",
+              "document_id": "WHO_Guidelines",
+              "pdf_page": "26",
+              "text": "4 Criteria for referral to higher levels of care Urgent (same day) referral should occur if one of the following is detected: • urine ketones >2+, or no improvement in glycaemia ≥18 mmol/L after management with metformin and/or gliclazide • suspicion of ketoacidosis or HHS (see page 19) • hypoglycaemia unresolved by treatment (see page 19) • clinical suspicion of type 1 diabetes in newly diagnosed patient • symptoms/signs of coronary heart disease and stroke • recent deterioration of vision • blood pressure >200/>110 mmHg • blood pressure >180/>110 mmHg with headache, shortness of breath, blurred vision, changed mental state, nausea, vomiting, reduced urine output • infected foot ulcer with or without symptoms of systemic infection; gangrene • critical limb ischaemia • anuria or eGFR <30 mL/min/1.73 m2. Non-emergency referral should occur if one of the following is detected: • glycaemia treatment goal is not achieved despite compliance to"
+            },
+            {
+              "rank": 3,
+              "vector_score": 0.33767146,
+              "lexical_score": 0.33767146,
+              "hybrid_score": 0.33767146,
+              "chunk_id": "NICE_Guidelines_P118_C1_sub2",
+              "document_id": "NICE_Guidelines",
+              "pdf_page": "118",
+              "text": "attend eye screening, and explain that it will help them to keep their eyes healthy and help to prevent problems with their vision. Explain that the screening service is effective at identifying problems so that they can be treated early. [2009] 1.43.3 Arrange emergency review by an ophthalmologist for: • sudden loss of vision • rubeosis iridis • pre-retinal or vitreous haemorrhage • retinal detachment. [2009]"
+            },
+            {
+              "rank": 4,
+              "vector_score": 0.32402653,
+              "lexical_score": 0.32402653,
+              "hybrid_score": 0.32402653,
+              "chunk_id": "WHO_Guidelines_P16_C1_sub3",
+              "document_id": "WHO_Guidelines",
+              "pdf_page": "16",
+              "text": "symptoms appear) IF goal not achieved ADD gliclazide 80 mg 2 x daily IF SYMPTOMATIC and FPG ≥1≥ mmol/L REVIEW IN 3 MONTHS (or immediately if symptoms"
+            },
+            {
+              "rank": 5,
+              "vector_score": 0.31072727,
+              "lexical_score": 0.31072727,
+              "hybrid_score": 0.31072727,
+              "chunk_id": "WHO_Guidelines_P33_C2",
+              "document_id": "WHO_Guidelines",
+              "pdf_page": "33",
+              "text": "and/or deformity • non-critical limb ischaemia with callus and/or deformity Any of: • ulcer • spreading infections • critical limb iscaemia • gangrene • suspicion of acute Charcot arthropathy • unexplained red swollen foot Action Assess annually Assess every 3–6 months Assess every 1–3 months Urgent referral Patients with diabetes should receive counselling on avoidance of foot complications (see below). • Patients at low risk can be assessed annually, those at moderate risk every 3–6 months, and those at high risk every 1–3 months. • Pre-ulcerative lesions need to be treated by a trained professional by: oo removal of callus oo protection or draining of blisters oo treatment of ingrown and thickened nails oo antifungal treatment for fungal infections. 33 HEARTS – D Diagnosis and management of Type 2 diabetes"
+            }
+          ],
+          "answer": "Not covered by the indexed guideline corpus.",
+          "coverage_gate_bypass": "key_concepts_not_present",
+          "validation": {
+            "citations": [],
+            "citation_repairs": [],
+            "invalid_citations": [],
+            "issues": {
+              "uncited_sentences": [],
+              "incomplete_final_output": false
+            },
+            "citation_validation": "PASS",
+            "not_covered_exact_match": "True",
+            "pipeline_result": "PASS"
+          },
+          "pass": true
+        }
+      ],
+      "metrics": {
+        "retrieval_hit_rate": "8 / 8 = 100.0%",
+        "citation_valid_answer_rate": "10 / 10 = 100.0%",
+        "not_covered_correctness_rate": "2 / 2 = 100.0%",
+        "overall_pipeline_pass_rate": "10 / 10 = 100.0%\nPER_QUESTION: {\"Q1\": \"PASS\", \"Q2\": \"PASS\", \"Q3\": \"PASS\", \"Q4\": \"PASS\", \"Q5\": \"PASS\", \"Q6\": \"PASS\", \"Q7\": \"PASS\", \"Q8\": \"PASS\", \"Q9\": \"PASS\", \"Q10\": \"PASS\"}\nALL_CITATION_REPAIRS: []\nALL_COVERAGE_GATE_BYPASSES: [{\"question_id\": \"Q9\", \"reason\": true}, {\"question_id\": \"Q10\", \"reason\": true}]\n\n=============================================================================================================="
+      }
+    },
+    "HYBRID": {
+      "questions": [
+        {
+          "question_id": "Q1",
+          "question": "What does NICE say about acute intercurrent illness and reviewing treatment in adults with type 2 diabetes?",
+          "expected_outcome": "answered",
+          "retrieved_top5": [
+            {
+              "rank": 1,
+              "vector_score": 0.46064791,
+              "lexical_score": 1.0,
+              "hybrid_score": 0.62245354,
+              "chunk_id": "WHO_Guidelines_P9_C1_sub2",
+              "document_id": "WHO_Guidelines",
+              "pdf_page": "9",
+              "text": "the greatest increase in low- and middle- income countries. Aetio-pathology of diabetes The underlying characteristic common to all forms of diabetes is the dysfunction or destruction of pancreatic beta-cells. These cells are not replaced, as the human pancreas seems incapable of renewing beta-cells after the age of 30 years. Many mechanisms can lead to a decline in function or the complete destruction of beta-cells. These mechanisms include genetic predisposition and abnormalities, epigenetic processes, insulin resistance, auto-immunity, concurrent illnesses, inflammation, and environmental factors. Most common types of diabetes and their risk factors Risk factors for type 2 diabetes • overweight/obesity • physical inactivity •"
+            },
+            {
+              "rank": 2,
+              "vector_score": 0.56116194,
+              "lexical_score": 0.75,
+              "hybrid_score": 0.61781335,
+              "chunk_id": "NICE_Guidelines_P25_C1_sub1",
+              "document_id": "NICE_Guidelines",
+              "pdf_page": "25",
+              "text": "Why the committee made these recommendations Continuing care is critical to ensuring good outcomes for people with type 2 diabetes. Therefore, the committee made a recommendation about advice on healthy living, including physical activity, losing weight, quitting smoking and drinking less alcohol. It also includes a link to the NHS Path to Remission programme, which is of great importance. While the committee did not find any evidence of using medicines to support remission, considering how to use medicines alongside the programme to support remission is key to preventing long-term adverse events. The committee agreed that discussing the effects of each medicine ahead of time was important. They agreed the discussion should include the effectiveness of the medicine on glycaemic and cardiometabolic response, whether it has cardiovascular and renal protection benefits and any adverse effects or other problems that someone could experience and that could be a barrier to adherence. The committee agreed that working together in this way would help to promote concordance and improve long-term adherence, leading to better outcomes. Guidance was agreed for when people have more than 1 comorbidity. For most people, initial therapy should consist of an SGLT‑2 inhibitor combined"
+            },
+            {
+              "rank": 3,
+              "vector_score": 0.55421811,
+              "lexical_score": 0.66666667,
+              "hybrid_score": 0.58795268,
+              "chunk_id": "NICE_Guidelines_P7_C1_sub1",
+              "document_id": "NICE_Guidelines",
+              "pdf_page": "7",
+              "text": "Individualised care 1.1 Tailoring care to a person's needs 1.1.1 Adopt an individualised approach to diabetes care that is tailored to the needs and circumstances of adults with type 2 diabetes, taking into account their personal preferences, comorbidities and risks from polypharmacy, and their likelihood of benefiting from long-term interventions. Such an approach is especially important in the context of multimorbidity. See also NICE's guidelines on assessing and managing multimorbidity and on medicines optimisation. [2015, amended 2026] 1.1.2 Reassess the person's needs and circumstances at each review and think about whether to stop any medicines that are not effective. [2015] 1.1.3 Take into account any disabilities, including visual impairment, when planning and delivering care for adults with type 2 diabetes. It is particularly important to choose the technology that best supports a person's diabetes care. [2015, amended 2026] 1.1.4 For discussions about overweight and obesity, see NICE's guideline on overweight and obesity management. In"
+            },
+            {
+              "rank": 4,
+              "vector_score": 0.58823085,
+              "lexical_score": 0.58333333,
+              "hybrid_score": 0.58676159,
+              "chunk_id": "NICE_Guidelines_P15_C1_sub1",
+              "document_id": "NICE_Guidelines",
+              "pdf_page": "15",
+              "text": "with type 2 diabetes, reviewing treatment as necessary: • when starting treatment with oral or intravenous corticosteroids or • to confirm suspected hypoglycaemia. [2015, amended 2022] 1.6.4 Be aware that adults with type 2 diabetes who have acute intercurrent illness are at risk of worsening hyperglycaemia. Review treatment as necessary. [2015] 1.6.5 If adults with type 2 diabetes are self-monitoring their capillary blood glucose levels, carry out a structured assessment at least annually. The assessment should include: • the person's self-monitoring skills • the quality and frequency of testing • checking that the person knows how to interpret the blood glucose results and what action to take • the impact on the person's quality of life • the continued benefit to the person • the equipment used. [2015, amended 2022] 1.7 Continuous glucose monitoring 1.7.1 Offer intermittently scanned continuous glucose monitoring (isCGM, commonly referred to as 'flash') to adults with type 2 diabetes on multiple daily insulin injections if any of the following"
+            },
+            {
+              "rank": 5,
+              "vector_score": 0.55003262,
+              "lexical_score": 0.66666667,
+              "hybrid_score": 0.58502283,
+              "chunk_id": "WHO_Guidelines_P12_C1_sub2",
+              "document_id": "WHO_Guidelines",
+              "pdf_page": "12",
+              "text": "should be based on clinical presentation and plasma glucose values. Table 2 Symptoms and signs of diabetes Symptoms of diabetes • thirst • frequent urination • blurring of vision • fatigue Signs of diabetes • unintentional weight loss • signs of acute metabolic deterioration (signs of severe dehydration, Kussmaul’s respiration, vomiting, altered level of consciousness) • clinical signs of chronic complications (acute coronary disease, stroke, kidney disease, vision loss, diabetic foot) 12 HEARTS – D Diagnosis and management of Type 2 diabetes"
+            }
+          ],
+          "answer": "NICE advises that adults with type 2 diabetes who experience an acute intercurrent illness are at risk of worsening hyperglycemia, and therefore, treatment should be reviewed as necessary [NICE_Guidelines_P15_C1_sub1 | NICE_Guidelines | PDF page 15].",
+          "coverage_gate_bypass": null,
+          "validation": {
+            "citations": [
+              {
+                "raw": "[NICE_Guidelines_P15_C1_sub1 | NICE_Guidelines | PDF page 15]",
+                "chunk_id": "NICE_Guidelines_P15_C1_sub1",
+                "document_id": "NICE_Guidelines",
+                "pdf_page": "15"
+              }
+            ],
+            "citation_repairs": [],
+            "invalid_citations": [],
+            "issues": {
+              "uncited_sentences": [],
+              "incomplete_final_output": false
+            },
+            "citation_validation": "PASS",
+            "not_covered_exact_match": "False",
+            "pipeline_result": "PASS"
+          },
+          "pass": true
+        },
+        {
+          "question_id": "Q2",
+          "question": "What does the guideline say about reviewing prescribed doses, adherence to existing medicines, diet and healthy living?",
+          "expected_outcome": "answered",
+          "retrieved_top5": [
+            {
+              "rank": 1,
+              "vector_score": 0.62486303,
+              "lexical_score": 0.38461538,
+              "hybrid_score": 0.55278874,
+              "chunk_id": "NICE_Guidelines_P73_C1_sub2",
+              "document_id": "NICE_Guidelines",
+              "pdf_page": "73",
+              "text": "prescribed doses and formulations • adherence to, and management of existing medicines • the need to revisit advice about diet and healthy living. See also the recommendations on individualised care. [2022, amended 2026] 1.22.3 If response to medicines suggests that type 2 diabetes might not be the correct diagnosis, see the recommendations on initial diagnosis and revisiting initial diagnosis in NICE's guideline on managing type 1 diabetes. [2026]"
+            },
+            {
+              "rank": 2,
+              "vector_score": 0.32908326,
+              "lexical_score": 1.0,
+              "hybrid_score": 0.53035828,
+              "chunk_id": "NICE_Guidelines_P20_C2",
+              "document_id": "NICE_Guidelines",
+              "pdf_page": "20",
+              "text": "of CGM. They agreed that this has the potential to show the direct effects of the technology used by people with type 2 diabetes instead of interpreting it through the results of clinical trials. Increased monitoring of routine healthcare data including registries and audits would ensure that findings from a broader population are captured. Full details of the evidence and the committee's discussion are in evidence review C: continuous glucose monitoring in adults with type 2 diabetes."
+            },
+            {
+              "rank": 3,
+              "vector_score": 0.3988795,
+              "lexical_score": 0.76923077,
+              "hybrid_score": 0.50998488,
+              "chunk_id": "NICE_Guidelines_P44_C1_sub2",
+              "document_id": "NICE_Guidelines",
+              "pdf_page": "44",
+              "text": "of appointments required to optimise the medications being added. The committee believes this can be managed and will lead to reductions long term because: • SGLT-2 inhibitors can be prescribed at the same time as metformin, with a plan for starting medicines sequentially • the cardiovascular and renal benefits of SGLT-2 inhibitors will reduce the number of appointments needed to treat atherosclerotic cardiovascular disease, established heart failure and chronic kidney disease."
+            },
+            {
+              "rank": 4,
+              "vector_score": 0.62019932,
+              "lexical_score": 0.23076923,
+              "hybrid_score": 0.5033703,
+              "chunk_id": "NICE_Guidelines_P26_C2",
+              "document_id": "NICE_Guidelines",
+              "pdf_page": "26",
+              "text": "recommendations might affect practice Improvements in long-term adherence lead to better outcomes. They are more likely if medicine options are discussed with the person using non-judgemental language. The person should feel involved in decisions made regarding their cardiometabolic targets and comorbidities."
+            },
+            {
+              "rank": 5,
+              "vector_score": 0.39768988,
+              "lexical_score": 0.69230769,
+              "hybrid_score": 0.48607522,
+              "chunk_id": "NICE_Guidelines_P98_C2",
+              "document_id": "NICE_Guidelines",
+              "pdf_page": "98",
+              "text": "committee looked at the evidence from NICE's technology appraisal guidance for tirzepatide for people with type 2 diabetes, which recommends tirzepatide as an alternative to GLP-1 receptor agonists. In October 2023, the technology appraisal guidance recommended that it should be offered alongside diet and exercise to adults for whom type 2 diabetes is insufficiently controlled and only if triple therapy with metformin and 2 other oral antidiabetic medicines is ineffective, not tolerated or contraindicated (among other criteria). Given that the evidence supporting the technology appraisal guidance found tirzepatide was clinically and cost effective for reducing HbA1c and weight for people with type 2 diabetes, the committee for this guideline agreed to recommend it as an alternative to GLP-1 receptor agonists."
+            }
+          ],
+          "answer": "The guideline mentions reviewing prescribed doses and formulations, adherence to, and management of existing medicines, and the need to revisit advice about diet and healthy living [NICE_Guidelines_P73_C1_sub2 | NICE_Guidelines | PDF page 73]. Additionally, for adults with type 2 diabetes, the technology appraisal guidance recommended that tirzepatide should be offered alongside diet and exercise if type 2 diabetes is not sufficiently controlled and if triple therapy with metformin and two other oral antidiabetic medicines is ineffective, not tolerated, or contraindicated, among other criteria [NICE_Guidelines_P98_C2 | NICE_Guidelines | PDF page 98].",
+          "coverage_gate_bypass": null,
+          "validation": {
+            "citations": [
+              {
+                "raw": "[NICE_Guidelines_P73_C1_sub2 | NICE_Guidelines | PDF page 73]",
+                "chunk_id": "NICE_Guidelines_P73_C1_sub2",
+                "document_id": "NICE_Guidelines",
+                "pdf_page": "73"
+              },
+              {
+                "raw": "[NICE_Guidelines_P98_C2 | NICE_Guidelines | PDF page 98]",
+                "chunk_id": "NICE_Guidelines_P98_C2",
+                "document_id": "NICE_Guidelines",
+                "pdf_page": "98"
+              }
+            ],
+            "citation_repairs": [],
+            "invalid_citations": [],
+            "issues": {
+              "uncited_sentences": [],
+              "incomplete_final_output": false
+            },
+            "citation_validation": "PASS",
+            "not_covered_exact_match": "False",
+            "pipeline_result": "PASS"
+          },
+          "pass": true
+        },
+        {
+          "question_id": "Q3",
+          "question": "What structured education should be offered at diagnosis and reviewed annually for adults with type 2 diabetes?",
+          "expected_outcome": "answered",
+          "retrieved_top5": [
+            {
+              "rank": 1,
+              "vector_score": 0.6936754,
+              "lexical_score": 0.58333333,
+              "hybrid_score": 0.66057278,
+              "chunk_id": "NICE_Guidelines_P9_C1",
+              "document_id": "NICE_Guidelines",
+              "pdf_page": "9",
+              "text": "1.2.4 Offer adults with type 2 diabetes group education programmes as the preferred option. Provide an alternative of equal standard for people who are unable or prefer not to take part in group education. [2009] 1.2.5 Ensure that education programmes for adults with type 2 diabetes meet the cultural, linguistic, cognitive and literacy needs of people in the local area. [2009] 1.2.6 Ensure that all members of the diabetes healthcare team are familiar with the education programmes available locally for adults with type 2 diabetes, and that these programmes are integrated with the rest of the care pathway. [2009] 1.2.7 Ensure that adults with type 2 diabetes and their family members and carers (as appropriate) have the opportunity to contribute to the design and provision of local education programmes for adults with type 2 diabetes. [2009]"
+            },
+            {
+              "rank": 2,
+              "vector_score": 0.52872813,
+              "lexical_score": 0.91666667,
+              "hybrid_score": 0.64510969,
+              "chunk_id": "NICE_Guidelines_P7_C1_sub1",
+              "document_id": "NICE_Guidelines",
+              "pdf_page": "7",
+              "text": "Individualised care 1.1 Tailoring care to a person's needs 1.1.1 Adopt an individualised approach to diabetes care that is tailored to the needs and circumstances of adults with type 2 diabetes, taking into account their personal preferences, comorbidities and risks from polypharmacy, and their likelihood of benefiting from long-term interventions. Such an approach is especially important in the context of multimorbidity. See also NICE's guidelines on assessing and managing multimorbidity and on medicines optimisation. [2015, amended 2026] 1.1.2 Reassess the person's needs and circumstances at each review and think about whether to stop any medicines that are not effective. [2015] 1.1.3 Take into account any disabilities, including visual impairment, when planning and delivering care for adults with type 2 diabetes. It is particularly important to choose the technology that best supports a person's diabetes care. [2015, amended 2026] 1.1.4 For discussions about overweight and obesity, see NICE's guideline on overweight and obesity management. In"
+            },
+            {
+              "rank": 3,
+              "vector_score": 0.77665925,
+              "lexical_score": 0.33333333,
+              "hybrid_score": 0.64366148,
+              "chunk_id": "NICE_Guidelines_P8_C1_sub1",
+              "document_id": "NICE_Guidelines",
+              "pdf_page": "8",
+              "text": "Education 1.2 Structured education programmes 1.2.1 Offer structured education to adults with type 2 diabetes and their family members or carers (as appropriate) at the time of diagnosis, with annual reinforcement and review. Explain to people that structured education is an integral part of diabetes care. [2009] 1.2.2 Ensure that any structured education programme for adults with type 2 diabetes: • is evidence-based, and suits the needs of the person • has specific aims and learning objectives, and supports the person and their family members and carers to develop attitudes, beliefs, knowledge and skills to self-manage diabetes • has a structured curriculum that is theory driven, evidence-based and resource-effective, has supporting materials and is written down • is delivered by trained educators who: － have an understanding of educational theory appropriate to the age and needs of the person － are trained and competent to deliver the principles and content of the programme • is quality assured, and reviewed by trained, competent, independent assessors who measure it against criteria that ensure consistency • has outcomes that are audited regularly. [2015] 1.2.3 Ensure that education programmes for"
+            },
+            {
+              "rank": 4,
+              "vector_score": 0.76208186,
+              "lexical_score": 0.33333333,
+              "hybrid_score": 0.6334573,
+              "chunk_id": "NICE_Guidelines_P8_C1_sub2",
+              "document_id": "NICE_Guidelines",
+              "pdf_page": "8",
+              "text": "audited regularly. [2015] 1.2.3 Ensure that education programmes for adults with type 2 diabetes provide the necessary resources to support the educators, and that educators are properly trained and given time to develop and maintain their skills. [2009]"
+            },
+            {
+              "rank": 5,
+              "vector_score": 0.62299418,
+              "lexical_score": 0.58333333,
+              "hybrid_score": 0.61109593,
+              "chunk_id": "NICE_Guidelines_P15_C1_sub1",
+              "document_id": "NICE_Guidelines",
+              "pdf_page": "15",
+              "text": "with type 2 diabetes, reviewing treatment as necessary: • when starting treatment with oral or intravenous corticosteroids or • to confirm suspected hypoglycaemia. [2015, amended 2022] 1.6.4 Be aware that adults with type 2 diabetes who have acute intercurrent illness are at risk of worsening hyperglycaemia. Review treatment as necessary. [2015] 1.6.5 If adults with type 2 diabetes are self-monitoring their capillary blood glucose levels, carry out a structured assessment at least annually. The assessment should include: • the person's self-monitoring skills • the quality and frequency of testing • checking that the person knows how to interpret the blood glucose results and what action to take • the impact on the person's quality of life • the continued benefit to the person • the equipment used. [2015, amended 2022] 1.7 Continuous glucose monitoring 1.7.1 Offer intermittently scanned continuous glucose monitoring (isCGM, commonly referred to as 'flash') to adults with type 2 diabetes on multiple daily insulin injections if any of the following"
+            }
+          ],
+          "answer": "Structured education should be offered to adults with type 2 diabetes and their family members or carers (if appropriate) at the time of diagnosis, and it should include annual reinforcement and review [NICE_Guidelines_P8_C1_sub1 | NICE_Guidelines | PDF page 8].",
+          "coverage_gate_bypass": null,
+          "validation": {
+            "citations": [
+              {
+                "raw": "[NICE_Guidelines_P8_C1_sub1 | NICE_Guidelines | PDF page 8]",
+                "chunk_id": "NICE_Guidelines_P8_C1_sub1",
+                "document_id": "NICE_Guidelines",
+                "pdf_page": "8"
+              }
+            ],
+            "citation_repairs": [],
+            "invalid_citations": [],
+            "issues": {
+              "uncited_sentences": [],
+              "incomplete_final_output": false
+            },
+            "citation_validation": "PASS",
+            "not_covered_exact_match": "False",
+            "pipeline_result": "PASS"
+          },
+          "pass": true
+        },
+        {
+          "question_id": "Q4",
+          "question": "What factors should be considered when individualising type 2 diabetes care, including comorbidities and polypharmacy?",
+          "expected_outcome": "answered",
+          "retrieved_top5": [
+            {
+              "rank": 1,
+              "vector_score": 0.55825585,
+              "lexical_score": 0.88888889,
+              "hybrid_score": 0.65744576,
+              "chunk_id": "NICE_Guidelines_P20_C2",
+              "document_id": "NICE_Guidelines",
+              "pdf_page": "20",
+              "text": "of CGM. They agreed that this has the potential to show the direct effects of the technology used by people with type 2 diabetes instead of interpreting it through the results of clinical trials. Increased monitoring of routine healthcare data including registries and audits would ensure that findings from a broader population are captured. Full details of the evidence and the committee's discussion are in evidence review C: continuous glucose monitoring in adults with type 2 diabetes."
+            },
+            {
+              "rank": 2,
+              "vector_score": 0.60066056,
+              "lexical_score": 0.77777778,
+              "hybrid_score": 0.65379573,
+              "chunk_id": "NICE_Guidelines_P13_C1_sub1",
+              "document_id": "NICE_Guidelines",
+              "pdf_page": "13",
+              "text": "1.5.5 Discuss and agree an individual HbA1c target with adults with type 2 diabetes (see recommendations 1.5.6 to 1.5.10). Encourage them to reach their target and maintain it, unless any resulting adverse effects (including hypoglycaemia), or their efforts to achieve their target impair their quality of life. Think about using the NICE patient decision aid on weighing up HbA1c targets to support these discussions. [2015, amended 2022] 1.5.6 Offer advice on healthy living, and medicines, to support adults with type 2 diabetes to reach and maintain their HbA1c target (see the sections on dietary advice, bariatric surgery, and person-centred medicines, and the NHS Better Health website). For more information about supporting adherence, see NICE's guideline on medicines adherence. [2015, amended 2026] 1.5.7 For adults whose type 2 diabetes is managed either by healthy living and diet, or healthy living and diet combined with an initial medication regimen that is not associated with hypoglycaemia (see the section"
+            },
+            {
+              "rank": 3,
+              "vector_score": 0.50176078,
+              "lexical_score": 1.0,
+              "hybrid_score": 0.65123255,
+              "chunk_id": "WHO_Guidelines_P29_C1_sub1",
+              "document_id": "WHO_Guidelines",
+              "pdf_page": "29",
+              "text": "Annex 1: Protocol for treatment of type 2 diabetes mellitus with insulin START with 10 units intermediate-acting insulin (NPH) at bedtime Continue metformin and sulfonylurea Counsel patient on hypoglycaemia Counsel patient on symptoms of hyperglycaemia CONTINUE INCREASING DOSAGE by 1–2 units at 3-day intervals until FBG = 4–7 mmol/L Do not increase insulin if nocturnal hypoglycaemia occurs REVIEW in 3 days REVIEW in 3 days IF FBG <4mmol/L or if nocturnal hypoglycaemia occurs REDUCE INSULIN by 1–2 units IF FBG 4–7 mmol/L and daytime hypoglycaemia occurs REDUCE morning gliclazide by 40 mg STOP morning gliclazide if daytime hypoglycaemia continues IF FBG >7mmol/L AND nocturnal hypoglycaemia occurs, REFER to higher level of care IF HbA1c >7.5% REFER to higher level of care for intensi/f_ication IF FBG"
+            },
+            {
+              "rank": 4,
+              "vector_score": 0.63581765,
+              "lexical_score": 0.66666667,
+              "hybrid_score": 0.64507235,
+              "chunk_id": "WHO_Guidelines_P9_C2",
+              "document_id": "WHO_Guidelines",
+              "pdf_page": "9",
+              "text": "processes, insulin resistance, auto-immunity, concurrent illnesses, inflammation, and environmental factors. Most common types of diabetes and their risk factors Risk factors for type 2 diabetes • overweight/obesity • physical inactivity • age • diabetes in first degree relatives • history of gestational diabetes • cardiovascular disease and its risk factors • ethnicity (South Asian, Afro-Caribbean, Hispanic) The most common type of diabetes mellitus is type 2 diabetes (T2DM). The majority of people with T2DM are overweight or obese, which either causes or aggravates 9 HEARTS – D Diagnosis and management of Type 2 diabetes"
+            },
+            {
+              "rank": 5,
+              "vector_score": 0.63127536,
+              "lexical_score": 0.66666667,
+              "hybrid_score": 0.64189275,
+              "chunk_id": "NICE_Guidelines_P9_C1",
+              "document_id": "NICE_Guidelines",
+              "pdf_page": "9",
+              "text": "1.2.4 Offer adults with type 2 diabetes group education programmes as the preferred option. Provide an alternative of equal standard for people who are unable or prefer not to take part in group education. [2009] 1.2.5 Ensure that education programmes for adults with type 2 diabetes meet the cultural, linguistic, cognitive and literacy needs of people in the local area. [2009] 1.2.6 Ensure that all members of the diabetes healthcare team are familiar with the education programmes available locally for adults with type 2 diabetes, and that these programmes are integrated with the rest of the care pathway. [2009] 1.2.7 Ensure that adults with type 2 diabetes and their family members and carers (as appropriate) have the opportunity to contribute to the design and provision of local education programmes for adults with type 2 diabetes. [2009]"
+            }
+          ],
+          "answer": "When considering type 2 diabetes care, one should think about the individual's HbA1c target, unless achieving that target causes adverse effects, including hypoglycemia, or impairs their quality of life [NICE_Guidelines_P13_C1_sub1 | NICE_Guidelines | PDF page 13]. The passages also mention that risk factors for type 2 diabetes include overweight/obesity, physical inactivity, age, having a first-degree relative with diabetes, a history of gestational diabetes, cardiovascular disease and its risk factors, and ethnicity [WHO_Guidelines_P9_C2 | WHO_Guidelines | PDF page 9].",
+          "coverage_gate_bypass": null,
+          "validation": {
+            "citations": [
+              {
+                "raw": "[NICE_Guidelines_P13_C1_sub1 | NICE_Guidelines | PDF page 13]",
+                "chunk_id": "NICE_Guidelines_P13_C1_sub1",
+                "document_id": "NICE_Guidelines",
+                "pdf_page": "13"
+              },
+              {
+                "raw": "[WHO_Guidelines_P9_C2 | WHO_Guidelines | PDF page 9]",
+                "chunk_id": "WHO_Guidelines_P9_C2",
+                "document_id": "WHO_Guidelines",
+                "pdf_page": "9"
+              }
+            ],
+            "citation_repairs": [],
+            "invalid_citations": [],
+            "issues": {
+              "uncited_sentences": [],
+              "incomplete_final_output": false
+            },
+            "citation_validation": "PASS",
+            "not_covered_exact_match": "False",
+            "pipeline_result": "PASS"
+          },
+          "pass": true
+        },
+        {
+          "question_id": "Q5",
+          "question": "What does the guideline say about healthy living advice and medicines for reaching and maintaining the HbA1c target?",
+          "expected_outcome": "answered",
+          "retrieved_top5": [
+            {
+              "rank": 1,
+              "vector_score": 0.71035922,
+              "lexical_score": 0.53846154,
+              "hybrid_score": 0.65878991,
+              "chunk_id": "NICE_Guidelines_P13_C1_sub1",
+              "document_id": "NICE_Guidelines",
+              "pdf_page": "13",
+              "text": "1.5.5 Discuss and agree an individual HbA1c target with adults with type 2 diabetes (see recommendations 1.5.6 to 1.5.10). Encourage them to reach their target and maintain it, unless any resulting adverse effects (including hypoglycaemia), or their efforts to achieve their target impair their quality of life. Think about using the NICE patient decision aid on weighing up HbA1c targets to support these discussions. [2015, amended 2022] 1.5.6 Offer advice on healthy living, and medicines, to support adults with type 2 diabetes to reach and maintain their HbA1c target (see the sections on dietary advice, bariatric surgery, and person-centred medicines, and the NHS Better Health website). For more information about supporting adherence, see NICE's guideline on medicines adherence. [2015, amended 2026] 1.5.7 For adults whose type 2 diabetes is managed either by healthy living and diet, or healthy living and diet combined with an initial medication regimen that is not associated with hypoglycaemia (see the section"
+            },
+            {
+              "rank": 2,
+              "vector_score": 0.64522147,
+              "lexical_score": 0.38461538,
+              "hybrid_score": 0.56703965,
+              "chunk_id": "NICE_Guidelines_P13_C2",
+              "document_id": "NICE_Guidelines",
+              "pdf_page": "13",
+              "text": "(7.0%) and • intensify medicines. [2015, amended 2026] 1.5.9 Consider relaxing the target HbA1c level (see recommendations 1.5.7 and 1.5.8 and NICE's patient decision aid on type 2 diabetes: agreeing someone's blood glucose (HbA1c) target) on a case-by-case basis and in discussion with adults with type 2 diabetes, with particular consideration for people who are older or frailer, if: • they are unlikely to achieve longer-term risk-reduction benefits, for example, people with a reduced life expectancy • tight blood glucose control would put them at high risk if they developed"
+            },
+            {
+              "rank": 3,
+              "vector_score": 0.57349288,
+              "lexical_score": 0.53846154,
+              "hybrid_score": 0.56298348,
+              "chunk_id": "WHO_Guidelines_P17_C2",
+              "document_id": "WHO_Guidelines",
+              "pdf_page": "17",
+              "text": "co- morbidities are unlikely to benefit from efforts to achieve near-normal glycaemia. • The majority of patients can be expected to aim for an HbA1c of 7.0% (53 mmol/mol). • The HbA1c target can be relaxed (e.g. to <8% or <64 mmol/mol) in people with frequent severe hypoglycaemia, advanced complications or low life-expectancy. • Patients treated with diet, physical activity and metformin (very low risk of hypoglycaemia) should be encouraged to achieve a lower HbA1c target. • If HbA1c measurement is not available or there is concern over its validity, an FPG value of ≤7.0 mmol/L (126mg/dL) and a postprandial PG value of ≤9.0 mmol/L (160 mg/dL) can serve as surrogates. 17 HEARTS – D Diagnosis and management of Type 2 diabetes"
+            },
+            {
+              "rank": 4,
+              "vector_score": 0.35007107,
+              "lexical_score": 1.0,
+              "hybrid_score": 0.54504975,
+              "chunk_id": "NICE_Guidelines_P87_C1_sub1",
+              "document_id": "NICE_Guidelines",
+              "pdf_page": "87",
+              "text": "glycaemic targets. Full details of the evidence and the committee's discussion are in: • evidence review E: initial management • evidence review F: subsequent management. How the recommendations might affect practice These recommendations are likely to be a change from current practice, with wider access to therapies with more recent evidence of clinical and cost effectiveness. Sulfonylureas and insulin The recommendations on sulfonylureas and insulin do not reflect a significant change in current practice and are unlikely to increase resource use. The use of more intensive earlier treatment may lead to a reduction in the use of insulin, which may offset costs in the long term. 1.27 People with atherosclerotic cardiovascular disease 1.27.1 If an adult with type 2 diabetes develops atherosclerotic cardiovascular disease after starting initial treatment, offer to add subcutaneous semaglutide (Ozempic), up to 1 mg once a week, to their current treatment, for its cardiovascular and renal benefits. [2026] 1.27.2 For adults with type 2 diabetes and atherosclerotic cardiovascular"
+            },
+            {
+              "rank": 5,
+              "vector_score": 0.34985778,
+              "lexical_score": 0.92307692,
+              "hybrid_score": 0.52182352,
+              "chunk_id": "NICE_Guidelines_P26_C1_sub2",
+              "document_id": "NICE_Guidelines",
+              "pdf_page": "26",
+              "text": "common. So, it's important that particular efforts are being made to get the words right in conversations about medication. More guidance on communication for healthcare professionals can be found in NHS England's guide to language and diabetes. Full details of the evidence and the committee's discussion are in • evidence review E: initial management • evidence review F: subsequent management. How the recommendations might affect practice Improvements in long-term adherence lead to better outcomes. They are more likely if medicine options are discussed with the person using non-judgemental language. The person should feel involved in decisions"
+            }
+          ],
+          "answer": "For adults with type 2 diabetes, advice on healthy living and medicines should be offered to help them reach and maintain their HbA1c target [NICE_Guidelines_P13_C1_sub1 | NICE_Guidelines | PDF page 13]. This advice can be found in the sections concerning dietary advice, bariatric surgery, and person-centred medicines, as well as on the NHS Better Health website [NICE_Guidelines_P13_C1_sub1 | NICE_Guidelines | PDF page 13].",
+          "coverage_gate_bypass": null,
+          "validation": {
+            "citations": [
+              {
+                "raw": "[NICE_Guidelines_P13_C1_sub1 | NICE_Guidelines | PDF page 13]",
+                "chunk_id": "NICE_Guidelines_P13_C1_sub1",
+                "document_id": "NICE_Guidelines",
+                "pdf_page": "13"
+              },
+              {
+                "raw": "[NICE_Guidelines_P13_C1_sub1 | NICE_Guidelines | PDF page 13]",
+                "chunk_id": "NICE_Guidelines_P13_C1_sub1",
+                "document_id": "NICE_Guidelines",
+                "pdf_page": "13"
+              }
+            ],
+            "citation_repairs": [],
+            "invalid_citations": [],
+            "issues": {
+              "uncited_sentences": [],
+              "incomplete_final_output": false
+            },
+            "citation_validation": "PASS",
+            "not_covered_exact_match": "False",
+            "pipeline_result": "PASS"
+          },
+          "pass": true
+        },
+        {
+          "question_id": "Q6",
+          "question": "What benefits and risks of each medicine treatment option should be discussed to support informed decisions?",
+          "expected_outcome": "answered",
+          "retrieved_top5": [
+            {
+              "rank": 1,
+              "vector_score": 0.66532946,
+              "lexical_score": 0.30769231,
+              "hybrid_score": 0.55803831,
+              "chunk_id": "NICE_Guidelines_P83_C2",
+              "document_id": "NICE_Guidelines",
+              "pdf_page": "83",
+              "text": "they agreed that healthcare professionals should consider the benefits and risks of each treatment when deciding if a treatment is appropriate, on a case-by-case basis. This information should be discussed with the person with diabetes so that they and their healthcare professional can come to an informed decision together about their treatment plan."
+            },
+            {
+              "rank": 2,
+              "vector_score": 0.38832173,
+              "lexical_score": 0.84615385,
+              "hybrid_score": 0.52567136,
+              "chunk_id": "NICE_Guidelines_P27_C1_sub1",
+              "document_id": "NICE_Guidelines",
+              "pdf_page": "27",
+              "text": "1.10 Sick day rules 1.10.1 Give clear sick day rules in each person's individualised treatment plan. Depending on the person's needs and the medicines they are taking, these rules may need to specify: • whether medicine should change (and how) if the person is unwell or is having surgery • whether any medicines should be stopped if there is a risk of dehydration, vomiting and diarrhoea (relevant for metformin, SGLT-2 inhibitors) • how to adjust insulin doses • how to restart medication after recovery. [2026] Follow the MHRA's safety advice on monitoring ketones during SGLT-2 inhibitor treatment interruption. Why the committee made this recommendation Sick day rules are common in diabetes care, but in the committee's experience there are inconsistencies in practice. In particular, the committee have seen issues with people having medications stopped but not started again. The recommendation will improve consistency and quality of care in this area. Full details of the evidence and the committee's discussion are in: • evidence review E: initial management • evidence review F: subsequent management."
+            },
+            {
+              "rank": 3,
+              "vector_score": 0.50933576,
+              "lexical_score": 0.53846154,
+              "hybrid_score": 0.51807349,
+              "chunk_id": "NICE_Guidelines_P75_C1_sub1",
+              "document_id": "NICE_Guidelines",
+              "pdf_page": "75",
+              "text": "Why the committee made this recommendation The committee agreed that, when changes to treatment are being considered, it is important to review existing treatment options first. Stopping medications that have not worked, for example, in controlling blood glucose, and optimising current treatments may remove the need to prescribe additional medicines. In particular, there might be factors, such as problems with adherence or adverse effects, that might make existing treatments less effective or ineffective. Addressing these might mean that adding a new medicine is unnecessary. In the committee's experience, some people have their medications stopped after they reach their glycaemic targets. This can lead to their HbA1c levels and weight rising again. Often, it would be better for the person to keep taking medications that have helped them reach their individualised glycaemic targets, to prevent future problems. There was no evidence on which groups would most benefit from this, so the decision would need to be based on clinical judgement and the preferences of the person with type 2 diabetes. SGLT-2 inhibitors are a good treatment option for most people and provide cardiovascular and renal protection that cannot be measured by tests."
+            },
+            {
+              "rank": 4,
+              "vector_score": 0.58139265,
+              "lexical_score": 0.30769231,
+              "hybrid_score": 0.49928254,
+              "chunk_id": "NICE_Guidelines_P23_C1_sub1",
+              "document_id": "NICE_Guidelines",
+              "pdf_page": "23",
+              "text": "and renal conditions • factors that might prevent the person from following a specific treatment option (for example, pioglitazone is contraindicated for people with heart failure) • cost: when more than 1 medicine from the same drug class are equally suitable for the person, use the least expensive. [2015, amended 2026] See also NICE's guideline on shared decision making and the section on safety of medicines for diabetes before and during pregnancy in NICE's guideline on diabetes in pregnancy. 1.9.3 If a person has more than 1 comorbidity (for example, atherosclerotic cardiovascular disease and obesity), make a shared decision with them about which comorbidity to prioritise when choosing medicines. Take into account: • medicines required for cardiovascular and renal protection (for example, subcutaneous semaglutide for people with atherosclerotic cardiovascular disease) • medicines that are contraindicated (for example, metformin for people with chronic kidney disease and an eGFR of less than 30 ml/min/1.73 m2) • any other medicines they are"
+            },
+            {
+              "rank": 5,
+              "vector_score": 0.49887186,
+              "lexical_score": 0.46153846,
+              "hybrid_score": 0.48767184,
+              "chunk_id": "NICE_Guidelines_P112_C1_sub1",
+              "document_id": "NICE_Guidelines",
+              "pdf_page": "112",
+              "text": "1.35.3 Follow the MHRA's guidance on minimising the risk of medication error with high strength, fixed combination and biosimilar insulin products, including its advice for healthcare professionals when starting treatment with a biosimilar. [2021] 1.35.4 When people are already using an insulin for which a lower cost biosimilar is available: • Discuss with the person the possibility of switching to the biosimilar. • Make a shared decision about it with them. [2021] Why the committee made these recommendations Biosimilars have the potential to offer the NHS considerable cost savings. To gain approval for use, biosimilar medicines have to be shown to be safe and as effective as the original reference medicine, and to have the same quality. Based on this, the committee noted it was appropriate, when starting a new prescription of an insulin for which a biosimilar is available, to use the one with the lowest cost. In addition, people may be using an insulin for which a lower cost biosimilar is available. In such cases, the committee recommended discussing with people the possibility"
+            }
+          ],
+          "answer": "Healthcare professionals should discuss the benefits and risks of each treatment option with the person with diabetes so that they and their healthcare professional can reach an informed decision together regarding the treatment plan [NICE_Guidelines_P83_C2]. When considering changes to treatment, it is important to review existing treatment options first, and factors such as adverse effects or adherence problems might make current treatments less effective or unnecessary, which should be discussed [NICE_Guidelines_P75_C1_sub1]. Additionally, when choosing medicines, one must take into account contraindicated medicines and the cost, and a shared decision should be made with the person about which comorbidity to prioritize if they have more than one [NICE_Guidelines_P23_C1_sub1].",
+          "coverage_gate_bypass": null,
+          "validation": {
+            "citations": [],
+            "citation_repairs": [],
+            "invalid_citations": [],
+            "issues": {
+              "uncited_sentences": [
+                "Healthcare professionals should discuss the benefits and risks of each treatment option with the person with diabetes so that they and their healthcare professional can reach an informed decision together regarding the treatment plan [NICE_Guidelines_P83_C2].",
+                "When considering changes to treatment, it is important to review existing treatment options first, and factors such as adverse effects or adherence problems might make current treatments less effective or unnecessary, which should be discussed [NICE_Guidelines_P75_C1_sub1].",
+                "Additionally, when choosing medicines, one must take into account contraindicated medicines and the cost, and a shared decision should be made with the person about which comorbidity to prioritize if they have more than one [NICE_Guidelines_P23_C1_sub1]."
+              ],
+              "incomplete_final_output": false
+            },
+            "citation_validation": "PASS",
+            "not_covered_exact_match": "False",
+            "pipeline_result": "FAIL"
+          },
+          "pass": false
+        },
+        {
+          "question_id": "Q7",
+          "question": "What does the guideline say about self-monitoring assessment and acute intercurrent illness treatment review?",
+          "expected_outcome": "answered",
+          "retrieved_top5": [
+            {
+              "rank": 1,
+              "vector_score": 0.27528164,
+              "lexical_score": 1.0,
+              "hybrid_score": 0.49269715,
+              "chunk_id": "WHO_Guidelines_P17_C1_sub1",
+              "document_id": "WHO_Guidelines",
+              "pdf_page": "17",
+              "text": "Control of blood pressure and blood lipids Blood pressure should be measured at every visit. Hypertension treatment is indicated in people with diabetes when systolic blood pressure ≥130 mmHg or diastolic blood pressure ≥80 mmHg. Statins are recommended for all people with type 2 diabetes 40 years old or older, but only if this does not negatively impact access to glucose-lowering and blood pressure- lowering medication. Referral criteria Criteria for referral to higher levels of care are presented in Section 4. Monitoring of glycaemic control Glycated haemoglobin (HbA1c) is commonly used in clinical practice to monitor glycaemic control, as it provides a measure of average plasma glucose over the preceding 8 to 12 weeks. If HbA1c is not available: • Fasting plasma glucose (FPG) values can be used to assess glycaemic control and inform treatment. • More informative is a combination of FPG and postprandial plasma glucose (2 hours after breakfast). • Most informative is a glucose profile with several pre- and postprandial measurements"
+            },
+            {
+              "rank": 2,
+              "vector_score": 0.51540411,
+              "lexical_score": 0.36363636,
+              "hybrid_score": 0.46987378,
+              "chunk_id": "NICE_Guidelines_P15_C1_sub1",
+              "document_id": "NICE_Guidelines",
+              "pdf_page": "15",
+              "text": "with type 2 diabetes, reviewing treatment as necessary: • when starting treatment with oral or intravenous corticosteroids or • to confirm suspected hypoglycaemia. [2015, amended 2022] 1.6.4 Be aware that adults with type 2 diabetes who have acute intercurrent illness are at risk of worsening hyperglycaemia. Review treatment as necessary. [2015] 1.6.5 If adults with type 2 diabetes are self-monitoring their capillary blood glucose levels, carry out a structured assessment at least annually. The assessment should include: • the person's self-monitoring skills • the quality and frequency of testing • checking that the person knows how to interpret the blood glucose results and what action to take • the impact on the person's quality of life • the continued benefit to the person • the equipment used. [2015, amended 2022] 1.7 Continuous glucose monitoring 1.7.1 Offer intermittently scanned continuous glucose monitoring (isCGM, commonly referred to as 'flash') to adults with type 2 diabetes on multiple daily insulin injections if any of the following"
+            },
+            {
+              "rank": 3,
+              "vector_score": 0.45553404,
+              "lexical_score": 0.45454545,
+              "hybrid_score": 0.45523747,
+              "chunk_id": "NICE_Guidelines_P20_C1_sub1",
+              "document_id": "NICE_Guidelines",
+              "pdf_page": "20",
+              "text": "Although many people will choose CGM if offered, there are some people who either cannot be offered it or do not want to use it. Because it is still important for these people to monitor their blood glucose levels, the committee made a recommendation to reinforce the importance of offering capillary blood glucose monitoring instead. The committee did not make a recommendation on how long CGM should be used because there was no evidence on this, and they did not want to stop people accessing CGM for short periods if they and their healthcare professional thought they could benefit from this. Using CGM for a short period of time may help some people to understand when they have hypoglycaemic episodes, thereby helping them to develop a more effective treatment plan. Despite the positive recommendations on CGM, the committee were concerned that existing health inequalities may still lead to lower uptake of CGM in some groups of people. To address this, the committee made a recommendation outlining actions for commissioners, providers and healthcare professionals. The committee highlighted the importance of routinely reviewing a person's use of CGM. This will establish whether it is providing clinical benefits and"
+            },
+            {
+              "rank": 4,
+              "vector_score": 0.48817736,
+              "lexical_score": 0.18181818,
+              "hybrid_score": 0.39626961,
+              "chunk_id": "NICE_Guidelines_P28_C1",
+              "document_id": "NICE_Guidelines",
+              "pdf_page": "28",
+              "text": "How the recommendation might affect practice Including sick day rules in people's treatment plans may help avoid delays in providing the right medication and treating any underlying illness. This may reduce the chance of adverse events or shorten hospital stays (or avoid the need for a stay altogether), which would reduce costs. 1.11 Assessing risk before starting medicines 1.11.1 Assess the person's current cardiovascular and renal status, and risk of developing cardiovascular disease in the future. [2022, amended 2026] 1.11.2 If frailty is a concern, assess for it before starting medicines. See the recommendations on how to assess frailty in NICE's guideline on clinically assessing and managing multimorbidity. [2026]"
+            },
+            {
+              "rank": 5,
+              "vector_score": 0.44819504,
+              "lexical_score": 0.27272727,
+              "hybrid_score": 0.39555471,
+              "chunk_id": "NICE_Guidelines_P20_C1_sub2",
+              "document_id": "NICE_Guidelines",
+              "pdf_page": "20",
+              "text": "will establish whether it is providing clinical benefits and whether the monitor is being used correctly. Making people aware that their use of CGM will be continually reviewed is important so they know it is not a guaranteed long-term option. The committee also made a recommendation for research on using routinely collected real-world data to assess the effectiveness and cost effectiveness of CGM. They agreed that this has the potential to show the direct effects of the technology used by people with type 2 diabetes instead of interpreting it through the results of clinical trials. Increased monitoring of routine healthcare"
+            }
+          ],
+          "answer": "If adults with type 2 diabetes are self-monitoring their capillary blood glucose levels, a structured assessment should be carried out at least annually, and this assessment must include the person's self-monitoring skills, the quality and frequency of testing, confirmation that the person knows how to interpret the blood glucose results and what action to take, the impact on the person's quality of life, the continued benefit to the person, and the equipment used [NICE_Guidelines_P15_C1_sub1 | NICE_Guidelines | PDF page 15]. Furthermore, for adults with type 2 diabetes who have an acute intercurrent illness, treatment should be reviewed as necessary [NICE_Guidelines_P15_C1_sub1 | NICE_Guidelines | PDF page 15].",
+          "coverage_gate_bypass": null,
+          "validation": {
+            "citations": [
+              {
+                "raw": "[NICE_Guidelines_P15_C1_sub1 | NICE_Guidelines | PDF page 15]",
+                "chunk_id": "NICE_Guidelines_P15_C1_sub1",
+                "document_id": "NICE_Guidelines",
+                "pdf_page": "15"
+              },
+              {
+                "raw": "[NICE_Guidelines_P15_C1_sub1 | NICE_Guidelines | PDF page 15]",
+                "chunk_id": "NICE_Guidelines_P15_C1_sub1",
+                "document_id": "NICE_Guidelines",
+                "pdf_page": "15"
+              }
+            ],
+            "citation_repairs": [],
+            "invalid_citations": [],
+            "issues": {
+              "uncited_sentences": [],
+              "incomplete_final_output": false
+            },
+            "citation_validation": "PASS",
+            "not_covered_exact_match": "False",
+            "pipeline_result": "PASS"
+          },
+          "pass": true
+        },
+        {
+          "question_id": "Q8",
+          "question": "What criteria does the WHO guideline give for referral to higher levels of care for diabetes?",
+          "expected_outcome": "answered",
+          "retrieved_top5": [
+            {
+              "rank": 1,
+              "vector_score": 0.60087836,
+              "lexical_score": 0.83333333,
+              "hybrid_score": 0.67061485,
+              "chunk_id": "NICE_Guidelines_P7_C1_sub1",
+              "document_id": "NICE_Guidelines",
+              "pdf_page": "7",
+              "text": "Individualised care 1.1 Tailoring care to a person's needs 1.1.1 Adopt an individualised approach to diabetes care that is tailored to the needs and circumstances of adults with type 2 diabetes, taking into account their personal preferences, comorbidities and risks from polypharmacy, and their likelihood of benefiting from long-term interventions. Such an approach is especially important in the context of multimorbidity. See also NICE's guidelines on assessing and managing multimorbidity and on medicines optimisation. [2015, amended 2026] 1.1.2 Reassess the person's needs and circumstances at each review and think about whether to stop any medicines that are not effective. [2015] 1.1.3 Take into account any disabilities, including visual impairment, when planning and delivering care for adults with type 2 diabetes. It is particularly important to choose the technology that best supports a person's diabetes care. [2015, amended 2026] 1.1.4 For discussions about overweight and obesity, see NICE's guideline on overweight and obesity management. In"
+            },
+            {
+              "rank": 2,
+              "vector_score": 0.52826631,
+              "lexical_score": 1.0,
+              "hybrid_score": 0.66978642,
+              "chunk_id": "NICE_Guidelines_P2_C1_sub1",
+              "document_id": "NICE_Guidelines",
+              "pdf_page": "2",
+              "text": "Your responsibility The recommendations in this guideline represent the view of NICE, arrived at after careful consideration of the evidence available. When exercising their judgement, professionals and practitioners are expected to take this guideline fully into account, alongside the individual needs, preferences and values of their patients or the people using their service. It is not mandatory to apply the recommendations, and the guideline does not override the responsibility to make decisions appropriate to the circumstances of the individual, in consultation with them and their families and carers or guardian. All problems (adverse events) related to a medicine or medical device used for treatment or in a procedure should be reported to the Medicines and Healthcare products Regulatory Agency using the Yellow Card Scheme. Local commissioners and providers of healthcare have a responsibility to enable the guideline to be applied when individual professionals and people using services wish to use it. They should do so in the context of local and national priorities for funding and developing services, and in light of their duties to have due regard to the need to eliminate unlawful discrimination, to advance equality of opportunity and to reduce health inequalities. Nothing in this guideline should be interpreted in a way that would"
+            },
+            {
+              "rank": 3,
+              "vector_score": 0.55564874,
+              "lexical_score": 0.83333333,
+              "hybrid_score": 0.63895412,
+              "chunk_id": "NICE_Guidelines_P10_C1_sub2",
+              "document_id": "NICE_Guidelines",
+              "pdf_page": "10",
+              "text": "[2026] 1.3.5 Integrate dietary advice with a personalised diabetes management plan, including other aspects of healthy living such as increasing physical activity and losing weight (see the NHS Better Health website). [2009, amended 2026] 1.3.6 Individualise recommendations for carbohydrate and alcohol intake, and meal patterns. Make reducing the risk of hypoglycaemia a particular aim for people using insulin or an insulin secretagogue. [2009]"
+            },
+            {
+              "rank": 4,
+              "vector_score": 0.58790851,
+              "lexical_score": 0.75,
+              "hybrid_score": 0.63653595,
+              "chunk_id": "NICE_Guidelines_P83_C2",
+              "document_id": "NICE_Guidelines",
+              "pdf_page": "83",
+              "text": "they agreed that healthcare professionals should consider the benefits and risks of each treatment when deciding if a treatment is appropriate, on a case-by-case basis. This information should be discussed with the person with diabetes so that they and their healthcare professional can come to an informed decision together about their treatment plan."
+            },
+            {
+              "rank": 5,
+              "vector_score": 0.62897134,
+              "lexical_score": 0.58333333,
+              "hybrid_score": 0.61527994,
+              "chunk_id": "NICE_Guidelines_P73_C1_sub2",
+              "document_id": "NICE_Guidelines",
+              "pdf_page": "73",
+              "text": "prescribed doses and formulations • adherence to, and management of existing medicines • the need to revisit advice about diet and healthy living. See also the recommendations on individualised care. [2022, amended 2026] 1.22.3 If response to medicines suggests that type 2 diabetes might not be the correct diagnosis, see the recommendations on initial diagnosis and revisiting initial diagnosis in NICE's guideline on managing type 1 diabetes. [2026]"
+            }
+          ],
+          "answer": "Not covered by the indexed guideline corpus.",
+          "coverage_gate_bypass": "key_concepts_not_present",
+          "validation": {
+            "citations": [],
+            "citation_repairs": [],
+            "invalid_citations": [],
+            "issues": {
+              "uncited_sentences": [],
+              "incomplete_final_output": false
+            },
+            "citation_validation": "PASS",
+            "not_covered_exact_match": "True",
+            "pipeline_result": "PASS"
+          },
+          "pass": true
+        },
+        {
+          "question_id": "Q9",
+          "question": "What does the indexed guideline corpus say about diabetes-related discharge planning or transition of care?",
+          "expected_outcome": "not_covered",
+          "retrieved_top5": [
+            {
+              "rank": 1,
+              "vector_score": 0.51057982,
+              "lexical_score": 1.0,
+              "hybrid_score": 0.65740588,
+              "chunk_id": "NICE_Guidelines_P129_C2",
+              "document_id": "NICE_Guidelines",
+              "pdf_page": "129",
+              "text": "These recommendations are marked [2022]. March 2022: We reviewed the evidence on continuous glucose monitoring for adults with type 2 diabetes. These recommendations are marked [2022]. We also made one change without an evidence review: in the section on self-monitoring of"
+            },
+            {
+              "rank": 2,
+              "vector_score": 0.57268274,
+              "lexical_score": 0.71428571,
+              "hybrid_score": 0.61516363,
+              "chunk_id": "NICE_Guidelines_P130_C1_sub1",
+              "document_id": "NICE_Guidelines",
+              "pdf_page": "130",
+              "text": "capillary blood glucose, the word 'capillary' has been added to the heading and recommendations, to make it clear that recommendations apply to adults who are using capillary blood glucose monitoring rather than CGM. These recommendations are marked [2015, amended 2022]. Recommendations are marked to show when they last had an evidence review, for example [2009] or [2015]. In some cases, minor changes have been made to the wording to bring the language and style up to date, without changing the meaning. February 2022: We reviewed the evidence and made new recommendations on drug treatment for adults with type 2 diabetes. These recommendations are marked [2022]. In recommendation 1.1.1 we have removed 'because of reduced life expectancy'. This change was made without an evidence review. These recommendations are marked [2015, amended 2022]. November 2021: We reviewed the evidence and made new recommendations on SGLT2 inhibitors for adults with type 2 diabetes and chronic kidney disease. They are marked [2021]. December 2020: We amended recommendations in the section on eye disease to bring them in line with the"
+            },
+            {
+              "rank": 3,
+              "vector_score": 0.4868978,
+              "lexical_score": 0.85714286,
+              "hybrid_score": 0.59797131,
+              "chunk_id": "WHO_Guidelines_P6_C1",
+              "document_id": "WHO_Guidelines",
+              "pdf_page": "6",
+              "text": "Tables Table 1 Classification of diabetes 11 Table 2 Symptoms and signs of diabetes 12 Table 3 Diagnostic criteria for diabetes 13 Table 4 Symptoms and signs of hypoglycaemia 18 Table 5 Biochemical characteristics of DKA and HHS measurable in primary care facilities 19 Table 6 Categories of albuminuria (measured by ACR) 22 Table 7 Assessment of effectiveness of diabetes services 27 Table 8 Stratification of level of risk of developing diabetic foot problems or the need for an amputation 33 Figures Fig. 1 Protocol for control of blood glucose in type 2 diabetes* 16 Fig. 2 Type 2 diabetes management protocol derived from WHO-PEN 25 Fig. 3 Examples of foot ulcers 30 Fig. 4 Areas of foot at highest risk for ulceration 30 Fig. 5 Dorsal pedis palpation 31 Fig. 6 Posterior tibial artery palpation 31 Fig. 7 Sites to be tested for loss of protective sensation 32 Fig. 8 Pressure perception test using Semmes-Weinstein 10 g monofilament 32 Fig. 9 Application of tuning fork in vibration perception test 32 Fig. 10 The proper way to cut toenails 34 Fig. 11 Appropriate shoe shape and size 35"
+            },
+            {
+              "rank": 4,
+              "vector_score": 0.40500557,
+              "lexical_score": 1.0,
+              "hybrid_score": 0.5835039,
+              "chunk_id": "NICE_Guidelines_P74_C1",
+              "document_id": "NICE_Guidelines",
+              "pdf_page": "74",
+              "text": "1.23 Reviewing metformin 1.23.1 For adults with type 2 diabetes who are already taking standard-release metformin: • continue with this treatment or • switch to modified-release metformin if standard-release metformin is not tolerated or if this is the person's preference. [2026]"
+            },
+            {
+              "rank": 5,
+              "vector_score": 0.40421146,
+              "lexical_score": 1.0,
+              "hybrid_score": 0.58294802,
+              "chunk_id": "NICE_Guidelines_P86_C1_sub2",
+              "document_id": "NICE_Guidelines",
+              "pdf_page": "86",
+              "text": "this when choosing treatments. Insulin-based treatments Evidence showed that insulin-based treatments are less effective than most other antidiabetic therapies at reducing harm from adverse events because it can increase the risk of hypoglycaemic events and weight gain. There are 2 main scenarios for which insulin is an effective treatment: • managing acute hyperglycaemia • managing long-term worsening hyperglycaemia that does not respond to other treatments. However, in the committee's experience, insulin may also be a good option for people who cannot tolerate other medicines. Therefore, they recommended insulin alongside sulfonylureas for people who"
+            }
+          ],
+          "answer": "Not covered by the indexed guideline corpus.",
+          "coverage_gate_bypass": "verified_discharge_transition_corpus_gap",
+          "validation": {
+            "citations": [],
+            "citation_repairs": [],
+            "invalid_citations": [],
+            "issues": {
+              "uncited_sentences": [],
+              "incomplete_final_output": false
+            },
+            "citation_validation": "PASS",
+            "not_covered_exact_match": "True",
+            "pipeline_result": "PASS"
+          },
+          "pass": true
+        },
+        {
+          "question_id": "Q10",
+          "question": "What does diagnosis code 648 mean for encounter 64410 in this patient?",
+          "expected_outcome": "not_covered",
+          "retrieved_top5": [
+            {
+              "rank": 1,
+              "vector_score": 0.36225259,
+              "lexical_score": 0.8,
+              "hybrid_score": 0.49357682,
+              "chunk_id": "WHO_Guidelines_P33_C1_sub2",
+              "document_id": "WHO_Guidelines",
+              "pdf_page": "33",
+              "text": "third, and fifth toes of both feet for 1–2 seconds. When touching, do not push, tap, or poke. oo LOPS is likely when light touch is not sensed in ≥2 sites. Stratification and management of risk Table 8 Stratification of level of risk of developing diabetic foot problems or the need for an amputation Risk level Low risk Moderate risk High risk Active foot problem Features No risk factor except callus alone Any of: • deformity • neuropathy • non-critical limb ischaemia Any of: • previous ulcer • previous amputation • neuropathy with non- critical limb ischaemia • neuropathy with callus and/or deformity • non-critical limb ischaemia with callus and/or deformity Any of: • ulcer • spreading infections • critical limb iscaemia • gangrene • suspicion of acute Charcot arthropathy • unexplained red swollen foot Action Assess annually"
+            },
+            {
+              "rank": 2,
+              "vector_score": 0.26567534,
+              "lexical_score": 1.0,
+              "hybrid_score": 0.48597274,
+              "chunk_id": "NICE_Guidelines_P17_C1",
+              "document_id": "NICE_Guidelines",
+              "pdf_page": "17",
+              "text": "care plan (see the section on individualised care). [2022] 1.7.9 If there are concerns about the way a person is using the CGM device: • ask if they are having problems using their device • look at ways to address any problems and concerns to improve their use of the device, including further education and emotional and psychological support. [2022] 1.7.10 Commissioners, providers and healthcare professionals should address inequalities in CGM access and uptake by: • monitoring who is using CGM • identifying groups who are eligible but who have a lower uptake • making plans to engage with these groups to encourage them to use CGM. [2022]"
+            },
+            {
+              "rank": 3,
+              "vector_score": 0.19852695,
+              "lexical_score": 1.0,
+              "hybrid_score": 0.43896886,
+              "chunk_id": "WHO_Guidelines_P30_C1_sub2",
+              "document_id": "WHO_Guidelines",
+              "pdf_page": "30",
+              "text": "playing a central role. Fig. 4 Areas of foot at highest risk for ulceration The neuropathy leads to an insensitive and sometimes deformed foot, often causing abnormal loading of the foot. In people with neuropathy, minor trauma (e.g., from ill-fitting shoes, or an acute mechanical or thermal injury) can precipitate ulceration of the foot. Loss of protective sensation, foot deformities, and limited joint mobility can result in abnormal biomechanical loading of the foot. This produces high mechanical stress in some areas, the response to which is usually thickened skin (callus). The callus then leads to a further increase in the loading of the foot, often with subcutaneous haemorrhage and eventually skin ulceration. Whatever the primary cause of ulceration, continued"
+            },
+            {
+              "rank": 4,
+              "vector_score": 0.19766042,
+              "lexical_score": 1.0,
+              "hybrid_score": 0.43836229,
+              "chunk_id": "NICE_Guidelines_P57_C2",
+              "document_id": "NICE_Guidelines",
+              "pdf_page": "57",
+              "text": "increase in the number of appointments required to optimise the medications being added. However, this can be managed and may lead to reductions in the long term because:"
+            },
+            {
+              "rank": 5,
+              "vector_score": 0.2827605,
+              "lexical_score": 0.8,
+              "hybrid_score": 0.43793235,
+              "chunk_id": "WHO_Guidelines_P25_C1_sub2",
+              "document_id": "WHO_Guidelines",
+              "pdf_page": "25",
+              "text": "daily FPG ≥7 mmol/l and <18 mmol/l or RPG ≥11.1 mmol/l and <18 mmol/l # Counsel on diet and physical activity REFER to higher level of care REFER to higher level of care CONTINUE gliclazide and diet and physical activity If goal not achieved REFER to higher level of care TEST ADULTS who have symptoms of diabetes with fasting or random plasma glucose (FPG or RPG), Test adults who are 40+ years old with BMI >25 with FPG  Measure blood pressure at every scheduled visit, review medication as per hypertension protocol  REFER for dilated-pupil retinal exam upon diagnosis, and every two years thereafter, or as per ophthalmologist recommendation  Examine feet for ulcers at every visit. REFER to higher level of care if ulcer present  Assess risk of lower limb amputation annually (foot pulses, sensory neuropathy by mono/f_ilament, presence of healed or open ulcers, calluses). REFER to"
+            }
+          ],
+          "answer": "Not covered by the indexed guideline corpus.",
+          "coverage_gate_bypass": "key_concepts_not_present",
+          "validation": {
+            "citations": [],
+            "citation_repairs": [],
+            "invalid_citations": [],
+            "issues": {
+              "uncited_sentences": [],
+              "incomplete_final_output": false
+            },
+            "citation_validation": "PASS",
+            "not_covered_exact_match": "True",
+            "pipeline_result": "PASS"
+          },
+          "pass": true
+        }
+      ],
+      "metrics": {
+        "retrieval_hit_rate": "8 / 8 = 100.0%",
+        "citation_valid_answer_rate": "9 / 10 = 90.0%",
+        "not_covered_correctness_rate": "2 / 2 = 100.0%",
+        "overall_pipeline_pass_rate": "9 / 10 = 90.0%\nPER_QUESTION: {\"Q1\": \"PASS\", \"Q2\": \"PASS\", \"Q3\": \"PASS\", \"Q4\": \"PASS\", \"Q5\": \"PASS\", \"Q6\": \"FAIL\", \"Q7\": \"PASS\", \"Q8\": \"PASS\", \"Q9\": \"PASS\", \"Q10\": \"PASS\"}\nALL_CITATION_REPAIRS: []\nALL_COVERAGE_GATE_BYPASSES: [{\"question_id\": \"Q8\", \"reason\": true}, {\"question_id\": \"Q9\", \"reason\": true}, {\"question_id\": \"Q10\", \"reason\": true}]"
+      }
+    }
+  },
+  "production_configuration": {
+    "retrieval_method": "VECTOR",
+    "top_k": 5,
+    "model": "gemma4:latest",
+    "generation_settings": {
+      "think": false,
+      "temperature": 0,
+      "num_predict": 900
+    },
+    "citation_validator_enabled": true,
+    "coverage_gate_enabled": true,
+    "strict_regeneration_enabled": true
+  }
+}

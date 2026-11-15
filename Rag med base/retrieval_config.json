@@ -1,0 +1,17 @@
+{
+  "model_id": "sentence-transformers/all-MiniLM-L6-v2",
+  "model_max_seq_length": 256,
+  "splitting_settings": {
+    "chunk_size": 1800,
+    "chunk_overlap": 250,
+    "length_function": "len"
+  },
+  "cleaning_rule": "Remove confirmed repeated PDF footer/license text; preserve originals and flag uncertain passages.",
+  "indexed_text_field": "cleaned_chunk_text",
+  "package_versions": {
+    "python_version": "3.14.6 (tags/v3.14.6:c63aec6, Jun 10 2026, 10:26:10) [MSC v.1944 64 bit (AMD64)]",
+    "sentence_transformers": "6.2.0",
+    "transformers": "5.21.0",
+    "numpy": "2.5.3"
+  }
+}

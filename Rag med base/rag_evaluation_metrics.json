@@ -1,0 +1,28 @@
+{
+  "VECTOR": {
+    "retrieval_hit_rate": "8 / 8 = 100.0%",
+    "citation_valid_answer_rate": "10 / 10 = 100.0%",
+    "not_covered_correctness_rate": "2 / 2 = 100.0%",
+    "overall_pipeline_pass_rate": "10 / 10 = 100.0%"
+  },
+  "HYBRID": {
+    "retrieval_hit_rate": "8 / 8 = 100.0%",
+    "citation_valid_answer_rate": "9 / 10 = 90.0%",
+    "not_covered_correctness_rate": "2 / 2 = 100.0%",
+    "overall_pipeline_pass_rate": "9 / 10 = 90.0%"
+  },
+  "production_method": "VECTOR",
+  "production_configuration": {
+    "retrieval_method": "VECTOR",
+    "top_k": 5,
+    "model": "gemma4:latest",
+    "generation_settings": {
+      "think": false,
+      "temperature": 0,
+      "num_predict": 900
+    },
+    "citation_validator_enabled": true,
+    "coverage_gate_enabled": true,
+    "strict_regeneration_enabled": true
+  }
+}
