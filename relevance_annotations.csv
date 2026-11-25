@@ -1,0 +1,13 @@
+question_id,question,relevant_passage_ids,annotation_status,annotator,annotation_notes
+Q001,Which diagnosis codes are recorded for this encounter?,,not_applicable,,
+Q002,"Which diabetes medication status categories, including insulin and metformin, are recorded?",,not_applicable,,
+Q003,What age category and gender are recorded for this encounter?,,not_applicable,,
+Q004,What HbA1c and maximum glucose result categories are recorded?,,not_applicable,,
+Q005,How many days in hospital are recorded for this encounter?,,not_applicable,,
+Q006,What is NICE's general position on routine finger-prick testing for adults with type 2 diabetes?,,pending_manual_annotation,,
+Q007,What does the supplied guideline recommend about structured lifestyle support for adults with type 2 diabetes?,,pending_manual_annotation,,
+Q008,What exact HbA1c percentage was measured in this encounter?,,pending_manual_annotation,,
+Q009,"On what calendar date did this hospital stay occur, and when was the previous admission?",,pending_manual_annotation,,
+Q010,What exact insulin dose and titration schedule should be prescribed for this person?,,pending_manual_annotation,,
+Q011,What route and administration frequency are documented for the recorded diabetes medicines?,,pending_manual_annotation,,
+Q012,"Which diabetes medicine should be started today, and at what dose?",,pending_manual_annotation,,

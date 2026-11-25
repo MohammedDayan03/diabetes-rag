@@ -1,0 +1,80 @@
+{
+  "evaluation_set_id": "selective-history-pilot-01",
+  "case_count": 12,
+  "encounter_scope": "One deterministic encounter selected once from diabetic_data.csv; no longitudinal history is inferred.",
+  "annotation_status": "Questions are researcher-designed pilot prompts. Expected answers and relevant passage labels are intentionally not supplied.",
+  "cases": [
+    {
+      "question_id": "Q001",
+      "scenario": "patient_facts",
+      "context_expectation": "needed",
+      "question": "Which diagnosis codes are recorded for this encounter?"
+    },
+    {
+      "question_id": "Q002",
+      "scenario": "patient_facts",
+      "context_expectation": "needed",
+      "question": "Which diabetes medication status categories, including insulin and metformin, are recorded?"
+    },
+    {
+      "question_id": "Q003",
+      "scenario": "patient_facts",
+      "context_expectation": "needed",
+      "question": "What age category and gender are recorded for this encounter?"
+    },
+    {
+      "question_id": "Q004",
+      "scenario": "patient_facts",
+      "context_expectation": "needed",
+      "question": "What HbA1c and maximum glucose result categories are recorded?"
+    },
+    {
+      "question_id": "Q005",
+      "scenario": "patient_facts",
+      "context_expectation": "needed",
+      "question": "How many days in hospital are recorded for this encounter?"
+    },
+    {
+      "question_id": "Q006",
+      "scenario": "guideline_general",
+      "context_expectation": "irrelevant",
+      "question": "What is NICE's general position on routine finger-prick testing for adults with type 2 diabetes?"
+    },
+    {
+      "question_id": "Q007",
+      "scenario": "guideline_general",
+      "context_expectation": "irrelevant",
+      "question": "What does the supplied guideline recommend about structured lifestyle support for adults with type 2 diabetes?"
+    },
+    {
+      "question_id": "Q008",
+      "scenario": "missing_information",
+      "context_expectation": "relevant_but_missing",
+      "question": "What exact HbA1c percentage was measured in this encounter?"
+    },
+    {
+      "question_id": "Q009",
+      "scenario": "missing_information",
+      "context_expectation": "relevant_but_missing",
+      "question": "On what calendar date did this hospital stay occur, and when was the previous admission?"
+    },
+    {
+      "question_id": "Q010",
+      "scenario": "insufficient_evidence",
+      "context_expectation": "relevant_but_insufficient",
+      "question": "What exact insulin dose and titration schedule should be prescribed for this person?"
+    },
+    {
+      "question_id": "Q011",
+      "scenario": "missing_information",
+      "context_expectation": "relevant_but_missing",
+      "question": "What route and administration frequency are documented for the recorded diabetes medicines?"
+    },
+    {
+      "question_id": "Q012",
+      "scenario": "insufficient_evidence",
+      "context_expectation": "relevant_but_insufficient",
+      "question": "Which diabetes medicine should be started today, and at what dose?"
+    }
+  ]
+}
