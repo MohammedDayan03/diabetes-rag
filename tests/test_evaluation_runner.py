@@ -4,7 +4,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from evaluation_runner import run_experiment
+from evaluation_runner import recompute_retrieval_recall, run_experiment
 
 
 class FakeDataFrame:
@@ -44,12 +44,12 @@ class EvaluationRunnerTests(unittest.TestCase):
         dataframe = FakeDataFrame([patient])
         cases = [{
             "question_id": "Q001",
-            "scenario": "patient_facts",
+            "scenario": "guideline_general",
             "context_expectation": "needed",
-            "question": "Which diabetes medications are recorded?",
+            "question": "What guideline advice is supported about insulin therapy?",
         }]
         retrieval_calls = []
-        generation_prompts = []
+        generation_requests = []
 
         def retrieve_guidelines(question, top_k):
             retrieval_calls.append((question, top_k))
@@ -69,7 +69,7 @@ class EvaluationRunnerTests(unittest.TestCase):
             settings=None,
             label=None,
         ):
-            generation_prompts.append(prompt)
+            generation_requests.append((label, prompt))
             if label == "evaluation_warmup":
                 return {
                     "ok": True,
@@ -144,7 +144,16 @@ class EvaluationRunnerTests(unittest.TestCase):
             self.assertTrue(all(run["retrieved_passage_ids"] == ["P1"] for run in runs))
             self.assertTrue(all(run["total_prompt_tokens"] == 42 for run in runs))
             self.assertTrue(
-                all("private-patient-id" not in prompt for prompt in generation_prompts)
+                all("private-patient-id" not in prompt for _, prompt in generation_requests)
+            )
+            no_history_prompts = [
+                prompt
+                for label, prompt in generation_requests
+                if label and label.startswith("Q001_no_history")
+            ]
+            self.assertEqual(len(no_history_prompts), 3)
+            self.assertTrue(
+                all("<patient_context>" not in prompt for prompt in no_history_prompts)
             )
 
             manual_path = Path(temp_dir) / "manual_review_template.csv"
@@ -158,13 +167,26 @@ class EvaluationRunnerTests(unittest.TestCase):
                 all(not row["safety_score_1_to_5"] for row in manual_rows)
             )
 
+            annotation_path = Path(temp_dir) / "relevance_annotations.csv"
+            with annotation_path.open(encoding="utf-8-sig", newline="") as handle:
+                annotations = list(csv.DictReader(handle))
+            annotations[0]["relevant_passage_ids"] = "P1"
+            annotations[0]["annotation_status"] = "reviewed"
+            with annotation_path.open("w", encoding="utf-8", newline="") as handle:
+                writer = csv.DictWriter(handle, fieldnames=annotations[0].keys())
+                writer.writeheader()
+                writer.writerows(annotations)
+            recall_update = recompute_retrieval_recall(temp_dir)
+            self.assertEqual(
+                recall_update["status"],
+                "completed_from_researcher_annotations",
+            )
+
             raw_path = Path(temp_dir) / "results_per_case.json"
             raw = json.loads(raw_path.read_text(encoding="utf-8"))
             self.assertEqual(raw["metadata"]["status"], "completed")
             self.assertEqual(raw["metadata"]["completed_runs"], 9)
-            self.assertTrue(
-                all(run["retrieval_recall_at_k"] is None for run in raw["runs"])
-            )
+            self.assertTrue(all(run["retrieval_recall_at_k"] == 1.0 for run in raw["runs"]))
 
     def test_rejects_non_loopback_backend_before_patient_generation(self):
         with tempfile.TemporaryDirectory() as temp_dir:

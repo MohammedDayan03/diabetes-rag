@@ -1,0 +1,10 @@
+mode,version,runs_included,successes_included,failures_included,mean_total_latency_s,policy
+no_history,all_runs,36,36,0,30.35,Mean of recorded total_latency_s values; all_runs includes failed-run elapsed latency when recorded.
+no_history,successful_runs_only,36,36,0,30.35,Mean of recorded total_latency_s values; all_runs includes failed-run elapsed latency when recorded.
+no_history,successful_excluding_Q010_Q012,30,30,0,25.0144,Mean of recorded total_latency_s values; all_runs includes failed-run elapsed latency when recorded.
+full_history,all_runs,36,36,0,30.930547222222224,Mean of recorded total_latency_s values; all_runs includes failed-run elapsed latency when recorded.
+full_history,successful_runs_only,36,36,0,30.930547222222224,Mean of recorded total_latency_s values; all_runs includes failed-run elapsed latency when recorded.
+full_history,successful_excluding_Q010_Q012,30,30,0,25.907543333333333,Mean of recorded total_latency_s values; all_runs includes failed-run elapsed latency when recorded.
+selective_history,all_runs,36,34,2,34.27670833333333,Mean of recorded total_latency_s values; all_runs includes failed-run elapsed latency when recorded.
+selective_history,successful_runs_only,34,34,0,25.701620588235293,Mean of recorded total_latency_s values; all_runs includes failed-run elapsed latency when recorded.
+selective_history,successful_excluding_Q010_Q012,30,30,0,21.141033333333333,Mean of recorded total_latency_s values; all_runs includes failed-run elapsed latency when recorded.

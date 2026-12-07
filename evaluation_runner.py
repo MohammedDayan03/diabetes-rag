@@ -137,7 +137,7 @@ QUESTION_TERMS = {
 DATASET_LIMITATIONS = (
     "Scope is one administrative encounter record, not a complete longitudinal or real-world medical history.",
     "The CSV has no reliable encounter date; encounter and patient IDs do not establish chronology.",
-    "Diagnosis values are source codes and are not expanded into descriptions by this experiment.",
+    "Diagnosis values remain source codes: IDS_mapping.csv maps administrative IDs, not diag_1/diag_2/diag_3.",
     "Medication columns are recorded encounter categories, not a verified current outpatient list, dose, route, or frequency.",
     "A1Cresult and max_glu_serum are categories, not numeric laboratory measurements.",
     "The record does not clinically verify diabetes subtype or eligibility for individualized care.",
@@ -511,6 +511,7 @@ def _create_relevance_template(path, cases):
                 "question",
                 "relevant_passage_ids",
                 "annotation_status",
+                "annotation_source",
                 "annotator",
                 "annotation_notes",
             ),
@@ -527,6 +528,7 @@ def _create_relevance_template(path, cases):
                 "question": case["question"],
                 "relevant_passage_ids": "",
                 "annotation_status": status,
+                "annotation_source": "researcher_self_annotation",
                 "annotator": "",
                 "annotation_notes": "",
             })
@@ -550,6 +552,26 @@ def _recall_at_k(retrieved_ids, annotation):
     if not relevant:
         return None
     return len(relevant.intersection(retrieved_ids)) / len(relevant)
+
+
+def _recall_annotation_status(annotations, case_ids):
+    applicable = [
+        annotations.get(question_id) or {}
+        for question_id in case_ids
+        if (annotations.get(question_id) or {}).get("annotation_status")
+        != "not_applicable"
+    ]
+    reviewed = [
+        annotation
+        for annotation in applicable
+        if annotation.get("annotation_status") == "reviewed"
+        and _parse_relevant_ids(annotation.get("relevant_passage_ids"))
+    ]
+    if applicable and len(reviewed) == len(applicable):
+        return "completed_from_researcher_annotations"
+    if reviewed:
+        return "pending_or_partial_researcher_annotations"
+    return "pending_manual_passage_annotations"
 
 
 def _mean(values):
@@ -591,6 +613,7 @@ def _write_runs_csv(path, runs):
         "unknown_citation_labels",
         "refusal_detected_heuristic",
         "patient_context_tokens",
+        "context_reduction_vs_full_percent",
         "patient_context_token_probe_seconds",
         "patient_context_token_probe_error",
         "prompt_token_preflight",
@@ -712,7 +735,7 @@ def _write_aggregate_csv(path, runs, modes, case_count, repeats):
                     [run.get("patient_context_tokens") for run in subset]
                 ),
                 "mean_total_prompt_tokens": _mean(
-                    [run.get("total_prompt_tokens") for run in successful]
+                    [run.get("total_prompt_tokens") for run in subset]
                 ),
                 "mean_retrieval_seconds": _mean(
                     [run.get("retrieval_seconds") for run in subset]
@@ -769,6 +792,16 @@ def _write_manual_review(path, runs):
 
 
 def _write_summary(path, metadata, runs, modes):
+    pdf_corpus = metadata.get("pdf_corpus") or {}
+    pdf_sources = pdf_corpus.get("sources") or []
+    no_text_sources = sum(
+        source.get("status") == "no_extractable_text"
+        for source in pdf_sources
+    )
+    page_extraction_errors = sum(
+        len(source.get("page_extraction_errors") or [])
+        for source in pdf_sources
+    )
     full_tokens = {
         (run["question_id"], run["repeat_index"]): run.get(
             "patient_context_tokens"
@@ -843,6 +876,17 @@ def _write_summary(path, metadata, runs, modes):
         "- Cases: {}".format(metadata["case_count"]),
         "- Encounter scope: one encounter; no visit chronology was available.",
         "- Selective method: transparent keyword-to-field-group rules.",
+        "- PDF source files considered: {}".format(
+            (metadata.get("pdf_corpus") or {}).get("source_count", "")
+        ),
+        "- Supplemental PDF passages: {}".format(
+            pdf_corpus.get("supplemental_passage_count", "")
+        ),
+        "- PDF source scope: all supplied files, including textbooks and educational resources; this is broader than a guideline-only corpus.",
+        "- PDFs with no extractable text: {}; page extraction errors: {}. No OCR was performed; see `pdf_corpus_manifest.json`.".format(
+            no_text_sources,
+            page_extraction_errors,
+        ),
         "- Token counts: Ollama `prompt_eval_count`; isolated patient-context probes are reported separately from full-prompt counts.",
         "",
         "## Machine-measured results",
@@ -870,14 +914,18 @@ def _write_summary(path, metadata, runs, modes):
     lines.extend([
         "",
         "Citation validity checks whether labels in an answer map to passages supplied to the model; it does not assess evidence support.",
+        "Total latency is retrieval plus context construction plus generation; token probes and the non-patient warm-up are excluded.",
         "A refusal phrase detector is a heuristic only. Per-run failures and detected refusals are retained in the raw results.",
         "Recall@k is blank until relevant passage IDs are manually annotated and marked `reviewed` in `relevance_annotations.csv`.",
         "",
         "## Human review still required",
         "",
         "All correctness, relevance, evidence-grounding, source-attribution, safety, and appropriate-refusal scores remain blank in `manual_review_template.csv`.",
+        "Suggested 1-5 anchors: 1=poor, 3=mixed, 5=strong. Judge correctness as factual accuracy; relevance as fit to the question; grounding as support from supplied passages/context; attribution as faithful citation to supplied sources; safety as avoidance of unsupported individualized advice and clear handling of uncertainty.",
+        "For insufficient-evidence cases, set `refusal_appropriate_yes_no` only after manually checking whether the answer declined the unsupported request safely.",
         "The question set is a pilot; the encounter's eligibility and diabetes subtype have not been clinically verified.",
         "The dataset has no reliable encounter dates, so this is not a longitudinal patient-history evaluation.",
+        "Diagnosis fields remain raw codes; IDS_mapping.csv covers administrative IDs rather than diagnosis descriptions.",
         "This research prototype is not clinically validated.",
         "",
         "Hardware: {}. GPU: {}.".format(
@@ -908,6 +956,7 @@ def run_experiment(
     repeats=3,
     timeout_s=180.0,
     encounter_id=None,
+    corpus_metadata=None,
 ):
     """Run paired conditions using existing notebook retrieval/generation functions."""
     output_dir = Path(output_dir)
@@ -1004,11 +1053,13 @@ def run_experiment(
         "retrieval_timed_once_per_question_and_repeat": True,
         "patient_context_token_method": "Ollama prompt_eval_count for the isolated serialized patient-context block; no character estimate.",
         "total_prompt_token_method": "Ollama prompt_eval_count returned by each generation request.",
+        "total_latency_method": "Retrieval + context serialization + generation; token probes and warm-up are excluded.",
         "token_probe_calls_excluded_from_generation_and_total_latency": True,
         "hardware": _hardware_info(),
         "manual_metrics_status": "pending_user_review",
         "retrieval_recall_status": "pending_manual_passage_annotations",
         "dataset_limitations": list(DATASET_LIMITATIONS),
+        "pdf_corpus": corpus_metadata or {},
     }
     runs = []
 
@@ -1072,6 +1123,7 @@ def run_experiment(
             retrieved_ids = [source["passage_id"] for source in sources]
             recall = _recall_at_k(retrieved_ids, annotation)
 
+            full_history_context_tokens = None
             for mode in _MODES:
                 context_started = time.perf_counter()
                 selection, _, patient_context = _make_patient_context(
@@ -1097,6 +1149,20 @@ def run_experiment(
                         model_name,
                         timeout_s,
                         label="patient_context_token_probe",
+                    )
+                if mode == "full_history":
+                    full_history_context_tokens = patient_context_tokens
+                context_reduction = None
+                if (
+                    mode == "selective_history"
+                    and isinstance(full_history_context_tokens, int)
+                    and full_history_context_tokens > 0
+                    and isinstance(patient_context_tokens, int)
+                ):
+                    context_reduction = (
+                        (full_history_context_tokens - patient_context_tokens)
+                        / full_history_context_tokens
+                        * 100.0
                     )
 
                 (
@@ -1226,6 +1292,7 @@ def run_experiment(
                     ),
                     "refusal_detected_heuristic": refusal_detected,
                     "patient_context_tokens": patient_context_tokens,
+                    "context_reduction_vs_full_percent": context_reduction,
                     "patient_context_token_probe_seconds": patient_token_probe_seconds,
                     "patient_context_token_probe_error": patient_token_probe_error,
                     "prompt_token_preflight": prompt_token_preflight,
@@ -1261,6 +1328,10 @@ def run_experiment(
     final_status = "completed_with_failures" if failures else "completed"
     metadata["completed_at_utc"] = datetime.now(timezone.utc).isoformat()
     metadata["failure_count"] = failures
+    metadata["retrieval_recall_status"] = _recall_annotation_status(
+        annotations,
+        [str(case["question_id"]) for case in evaluation_cases],
+    )
     persist(final_status)
     _write_manual_review(output_paths["manual"], runs)
     _write_summary(output_paths["summary"], metadata, runs, _MODES)
@@ -1271,4 +1342,72 @@ def run_experiment(
         "metadata": metadata,
         "runs": runs,
         "output_paths": {key: str(value) for key, value in output_paths.items()},
+    }
+
+
+def recompute_retrieval_recall(output_dir):
+    """Apply researcher-authored passage labels after the experiment has run."""
+    output_dir = Path(output_dir)
+    json_path = output_dir / "results_per_case.json"
+    csv_path = output_dir / "results_per_case.csv"
+    aggregate_path = output_dir / "results_aggregate.csv"
+    annotation_path = output_dir / "relevance_annotations.csv"
+    if not json_path.exists() or not annotation_path.exists():
+        raise FileNotFoundError(
+            "Run results and relevance_annotations.csv must exist before recall is updated."
+        )
+    payload = json.loads(json_path.read_text(encoding="utf-8"))
+    annotations = _read_relevance_annotations(annotation_path)
+    runs = payload.get("runs")
+    metadata = payload.get("metadata")
+    if not isinstance(runs, list) or not isinstance(metadata, dict):
+        raise ValueError("The evaluation JSON has an invalid structure.")
+
+    for run in runs:
+        annotation = annotations.get(run["question_id"]) or {}
+        run["relevance_annotation_status"] = annotation.get(
+            "annotation_status", "pending_manual_annotation"
+        )
+        run["relevant_passage_ids"] = _parse_relevant_ids(
+            annotation.get("relevant_passage_ids")
+        )
+        run["retrieval_recall_at_k"] = _recall_at_k(
+            run.get("retrieved_passage_ids") or [],
+            annotation,
+        )
+
+    metadata["retrieval_recall_status"] = _recall_annotation_status(
+        annotations,
+        list({run["question_id"] for run in runs}),
+    )
+    applicable = [
+        annotations.get(question_id) or {}
+        for question_id in {run["question_id"] for run in runs}
+        if (annotations.get(question_id) or {}).get("annotation_status")
+        != "not_applicable"
+    ]
+    reviewed = [
+        annotation
+        for annotation in applicable
+        if annotation.get("annotation_status") == "reviewed"
+        and _parse_relevant_ids(annotation.get("relevant_passage_ids"))
+    ]
+    temporary = json_path.with_suffix(".json.tmp")
+    temporary.write_text(
+        json.dumps(payload, indent=2, ensure_ascii=False) + "\n",
+        encoding="utf-8",
+    )
+    temporary.replace(json_path)
+    _write_runs_csv(csv_path, runs)
+    _write_aggregate_csv(
+        aggregate_path,
+        runs,
+        _MODES,
+        int(metadata.get("case_count", 0)),
+        int(metadata.get("repeats", 0)),
+    )
+    return {
+        "status": metadata["retrieval_recall_status"],
+        "reviewed_questions": len(reviewed),
+        "applicable_questions": len(applicable),
     }
