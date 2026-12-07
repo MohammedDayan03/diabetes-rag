@@ -525,6 +525,34 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 .retry:hover { background: #fff5ea; }
 
+/* answer controls ------------------------------------------ */
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.ctrl {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink-soft);
+  border-radius: 8px;
+  padding: 4px 11px;
+  font-size: 12px;
+  font-weight: 600;
+  transition: background .15s, border-color .15s, color .15s;
+}
+.ctrl:hover { background: var(--surface-2); border-color: var(--line-strong); }
+.ctrl.ok { color: var(--brand-dark); background: var(--brand-tint); border-color: #cfe6e2; }
+
+.ctrl.active-up   { color: #15803d; background: #f0fdf4; border-color: #bbf7d0; }
+.ctrl.active-down { color: #b91c1c; background: #fef2f2; border-color: #fecaca; }
+
+.send.stop { background: #b91c1c; }
+.send.stop:hover:not(:disabled) { background: #991b1b; }
+
 /* ── composer ───────────────────────────────────────────── */
 
 .composer-wrap {

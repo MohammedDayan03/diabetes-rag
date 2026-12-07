@@ -2,9 +2,11 @@
 
 Serves the static site in this folder and exposes two endpoints:
 
-    POST /api/ask      run the same retrieval chain as app.py in the parent dir
-    GET  /api/health   report whether Ollama and the Chroma DB are reachable
-    GET  /api/models   list the local Ollama models (model picker in the UI)
+    POST /api/ask          run the retrieval chain (one JSON response)
+    POST /api/ask/stream   same, as server-sent events (streamed answer)
+    POST /api/feedback     append thumbs up/down to feedback.jsonl
+    GET  /api/health       report whether Ollama and the Chroma DB are reachable
+    GET  /api/models       list the local Ollama models (model picker in the UI)
 
 /api/ask accepts an optional {"model": "..."} to answer with a different local
 model; one chain is cached per model (the embedding model and vector store are
@@ -40,7 +42,7 @@ from urllib.request import urlopen
 import uvicorn
 from starlette.applications import Starlette
 from starlette.requests import Request
-from starlette.responses import JSONResponse
+from starlette.responses import JSONResponse, StreamingResponse
 from starlette.routing import Mount, Route
 from starlette.staticfiles import StaticFiles
 
@@ -73,6 +75,10 @@ Rules:
 
 Format the answer in plain markdown: **bold** for key terms, simple
 "- " bullet lists, and blank lines between paragraphs. No headings.
+
+Recent conversation (use it only to interpret follow-up questions; answer the
+latest question on its own from the context):
+{history}
 
 Context:
 {context}
@@ -160,6 +166,23 @@ def citation(doc):
     return {"source": source, "page": page, "snippet": text[:400]}
 
 
+def format_history(raw) -> str:
+    """Turn the UI's [{role, content}...] into a short text block for the prompt."""
+    if isinstance(raw, str):
+        return raw[:4000]
+    if not isinstance(raw, list):
+        return ""
+    lines = []
+    for entry in raw[-8:]:
+        if not isinstance(entry, dict):
+            continue
+        role = "Assistant" if entry.get("role") == "assistant" else "User"
+        text = " ".join(str(entry.get("content") or "").split())[:1200]
+        if text:
+            lines.append(f"{role}: {text}")
+    return "\n".join(lines)
+
+
 async def api_ask(request: Request) -> JSONResponse:
     try:
         payload = await request.json()
@@ -201,7 +224,10 @@ async def api_ask(request: Request) -> JSONResponse:
     started = time.perf_counter()
     try:
         # Keep the event loop free: the local 8B model can take a while.
-        response = await asyncio.to_thread(chain.invoke, {"input": question})
+        response = await asyncio.to_thread(
+            chain.invoke,
+            {"input": question, "history": format_history(payload.get("history"))},
+        )
     except Exception as exc:
         traceback.print_exc()
         return JSONResponse(
@@ -226,6 +252,152 @@ async def api_ask(request: Request) -> JSONResponse:
             "model": model,
         }
     )
+
+
+async def api_ask_stream(request: Request) -> JSONResponse | StreamingResponse:
+    """SSE version of /api/ask: sources first, then answer deltas.
+
+    Event shapes:
+      {"type": "sources", "sources": [...]}
+      {"type": "delta",   "text": "..."}
+      {"type": "done",    "model": "...", "elapsed": 3.2}
+      {"type": "error",   "error": "..."}
+    """
+    try:
+        payload = await request.json()
+    except Exception:
+        return JSONResponse(
+            {"ok": False, "error": "Expected a JSON body."}, status_code=400
+        )
+
+    question = str(payload.get("question") or "").strip()
+    if not question:
+        return JSONResponse(
+            {"ok": False, "error": "Please type a question first."}, status_code=400
+        )
+    if len(question) > 600:
+        return JSONResponse(
+            {"ok": False, "error": "Question is too long (600 characters max)."},
+            status_code=400,
+        )
+
+    model = str(payload.get("model") or MODEL).strip()
+    if not MODEL_RE.match(model):
+        return JSONResponse(
+            {"ok": False, "error": "Invalid model name."}, status_code=400
+        )
+
+    history = format_history(payload.get("history"))
+
+    try:
+        chain = await asyncio.to_thread(get_chain, model)
+    except Exception as exc:
+        traceback.print_exc()
+        return JSONResponse(
+            {"ok": False, "error": f"Could not load the RAG chain: {exc}"},
+            status_code=503,
+        )
+
+    def sse(obj) -> str:
+        return f"data: {json.dumps(obj, ensure_ascii=False)}\n\n"
+
+    async def events():
+        started = time.perf_counter()
+        sent = 0
+        sources_sent = False
+        try:
+            async for chunk in chain.astream({"input": question, "history": history}):
+                if isinstance(chunk, dict):
+                    docs = chunk.get("context")
+                    if docs is not None and not sources_sent:
+                        sources_sent = True
+                        yield sse({
+                            "type": "sources",
+                            "sources": [citation(d) for d in docs],
+                        })
+                    answer = chunk.get("answer")
+                    # langchain yields one token per chunk (not an accumulated
+                    # string), so every non-empty chunk is appended as-is.
+                    if isinstance(answer, str) and answer:
+                        yield sse({"type": "delta", "text": answer})
+                        sent += len(answer)
+                elif isinstance(chunk, str) and chunk:
+                    # some chains stream plain strings instead of dicts
+                    yield sse({"type": "delta", "text": chunk})
+                    sent += len(chunk)
+
+            if not sources_sent:
+                yield sse({"type": "sources", "sources": []})
+
+            if sent == 0:
+                yield sse({
+                    "type": "error",
+                    "error": "The model returned an empty answer.",
+                })
+                return
+
+            yield sse({
+                "type": "done",
+                "model": model,
+                "elapsed": round(time.perf_counter() - started, 2),
+            })
+        except asyncio.CancelledError:
+            raise                      # client pressed Stop / closed the tab
+        except Exception as exc:
+            traceback.print_exc()
+            yield sse({"type": "error", "error": str(exc)})
+
+    return StreamingResponse(
+        events(),
+        media_type="text/event-stream",
+        headers={
+            "Cache-Control": "no-cache",
+            "Connection": "keep-alive",
+            "X-Accel-Buffering": "no",
+        },
+    )
+
+
+FEEDBACK_FILE = HERE / "feedback.jsonl"
+
+
+async def api_feedback(request: Request) -> JSONResponse:
+    """Record thumbs up/down so answers can be reviewed later."""
+    try:
+        payload = await request.json()
+    except Exception:
+        return JSONResponse(
+            {"ok": False, "error": "Expected a JSON body."}, status_code=400
+        )
+
+    vote = payload.get("vote")
+    if vote not in ("up", "down"):
+        return JSONResponse(
+            {"ok": False, "error": "vote must be 'up' or 'down'."},
+            status_code=400,
+        )
+
+    record = {
+        "at": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
+        "vote": vote,
+        "model": str(payload.get("model") or ""),
+        "question": str(payload.get("question") or "")[:600],
+        "answer": str(payload.get("answer") or "")[:4000],
+    }
+
+    def append():
+        with open(FEEDBACK_FILE, "a", encoding="utf-8") as fh:
+            fh.write(json.dumps(record, ensure_ascii=False) + "\n")
+
+    try:
+        await asyncio.to_thread(append)
+    except Exception as exc:
+        return JSONResponse(
+            {"ok": False, "error": f"Could not save feedback: {exc}"},
+            status_code=500,
+        )
+
+    return JSONResponse({"ok": True})
 
 
 async def api_models(_request: Request) -> JSONResponse:
@@ -289,6 +461,8 @@ static = StaticFiles(directory=str(HERE), html=True)
 app = Starlette(
     routes=[
         Route("/api/ask", api_ask, methods=["POST"]),
+        Route("/api/ask/stream", api_ask_stream, methods=["POST"]),
+        Route("/api/feedback", api_feedback, methods=["POST"]),
         Route("/api/health", api_health, methods=["GET"]),
         Route("/api/models", api_models, methods=["GET"]),
         Mount("/", app=static, name="static"),

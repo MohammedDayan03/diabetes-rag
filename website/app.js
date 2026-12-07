@@ -1,34 +1,64 @@
 /* ============================================================
    CareQuery front-end
    ------------------------------------------------------------
-   Set API_ENDPOINT to "/api/ask" once the backend from
-   fun_web/server.py (or any equivalent) is running, and the
-   page will call it instead of the built-in mock responder.
+   API_ENDPOINT = "/api/ask"  -> talk to server.py (streaming)
+   API_ENDPOINT = null        -> built-in mock, no backend
    ============================================================ */
 
-const API_ENDPOINT = "/api/ask";   // set to null to run against the built-in mock
+const API_ENDPOINT = "/api/ask";
+const STREAM_ENDPOINT = API_ENDPOINT ? `${API_ENDPOINT}/stream` : null;
 const HEALTH_ENDPOINT = API_ENDPOINT ? "/api/health" : null;
 const MAX_CHARS = 600;
+const STORE_KEY = "carequery.conversation";
+const HISTORY_TURNS = 6;          // previous messages sent with each question
+
+const SEND_ICON = `<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+  <path d="M4 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor"
+        stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const STOP_ICON = `<svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true">
+  <rect x="5" y="5" width="14" height="14" rx="2.5" fill="currentColor"/></svg>`;
 
 /* ── elements ─────────────────────────────────────────────── */
 
-const chat      = document.getElementById("chat");
-const messages  = document.getElementById("messages");
-const welcome   = document.getElementById("welcome");
-const composer  = document.getElementById("composer");
-const input     = document.getElementById("input");
-const sendBtn   = document.getElementById("send");
-const counter   = document.getElementById("counter");
-const newChat   = document.getElementById("newChat");
-const sidebar   = document.getElementById("sidebar");
-const scrim     = document.getElementById("scrim");
+const chat        = document.getElementById("chat");
+const messages    = document.getElementById("messages");
+const welcome     = document.getElementById("welcome");
+const composer    = document.getElementById("composer");
+const input       = document.getElementById("input");
+const sendBtn     = document.getElementById("send");
+const counter     = document.getElementById("counter");
+const newChat     = document.getElementById("newChat");
+const sidebar     = document.getElementById("sidebar");
+const scrim       = document.getElementById("scrim");
 const modelSelect = document.getElementById("modelSelect");
 const modelHint   = document.getElementById("modelHint");
 const modelPicker = document.getElementById("modelPicker");
 
+/* ── state ────────────────────────────────────────────────── */
+
+let conversation = loadConversation();   // [{id, role, ...}]
 let busy = false;
+let controller = null;                   // AbortController for the live stream
+let following = true;                    // auto-scroll stickiness
+let selectedModel = "";                  // "" = backend default
 let lastQuestion = "";
-let selectedModel = "";   // "" = backend default
+
+const uid = () => `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
+
+function loadConversation() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(STORE_KEY) || "[]");
+    return Array.isArray(raw) ? raw.filter((e) => e && e.role) : [];
+  } catch {
+    return [];
+  }
+}
+
+function saveConversation() {
+  try {
+    localStorage.setItem(STORE_KEY, JSON.stringify(conversation.slice(-40)));
+  } catch { /* storage full — not fatal */ }
+}
 
 /* ── mock knowledge base (demo mode) ──────────────────────── */
 
@@ -42,8 +72,7 @@ const MOCK = [
       "is inexpensive, and has long-term safety data.\n" +
       "- If metformin is contraindicated (for example impaired renal function) or not " +
       "tolerated, the guidelines allow choosing an alternative agent according to the " +
-      "patient's comorbidities — heart failure, chronic kidney disease and " +
-      "atherosclerotic cardiovascular disease each point toward a different class.\n" +
+      "patient's comorbidities.\n" +
       "- Metformin is then continued, or escalated to combination therapy, when " +
       "glycaemic targets are not reached after an adequate trial.",
     sources: [
@@ -54,89 +83,31 @@ const MOCK = [
     ]
   },
   {
-    match: /hba1c|glycated haemoglobin|glycated hemoglobin|target/i,
+    match: /hba1c|glycated|target/i,
     answer:
       "**HbA1c should be measured roughly every three months** while therapy is being " +
       "adjusted, and every six months once the patient is stable at target.\n\n" +
       "- Most guidelines set a general target of **below 7% (53 mmol/mol)** for many " +
-      "adults, individualised upward for older patients or those prone to hypoglycaemia, " +
-      "and downward for young patients with a short duration of disease.\n" +
+      "adults, individualised upward for older patients or those prone to hypoglycaemia.\n" +
       "- A result above target prompts review of adherence, diet, activity and the " +
-      "current regimen before intensification.\n" +
-      "- HbA1c does not replace self-monitoring of blood glucose in patients on " +
-      "insulin, and it can be unreliable in haemoglobinopathies, anaemia and pregnancy.",
+      "current regimen before intensification.",
     sources: [
       { source: "ICMR_GuidelinesType2diabetes2018_0.pdf", page: 51,
-        snippet: "Glycaemic control should be assessed with HbA1c every three months until the target is reached, and every six months thereafter in stable patients." },
-      { source: "Diabetes Care Booklet.pdf", page: 7,
-        snippet: "An HbA1c below 7% is the usual goal for most adults; your clinician may set a different target depending on age, duration of diabetes and hypoglycaemia risk." }
+        snippet: "Glycaemic control should be assessed with HbA1c every three months until the target is reached, and every six months thereafter in stable patients." }
     ]
   },
   {
     match: /hypoglyc|hypoglyca|low blood sugar/i,
     answer:
       "Hypoglycaemia is generally defined as a glucose reading **below 70 mg/dL " +
-      "(3.9 mmol/L)**, with neuroglycopenic symptoms appearing below 54 mg/dL.\n\n" +
-      "- **Early warning signs:** sweating, trembling, palpitations, hunger, " +
-      "anxiety, pallor.\n" +
-      "- **Neuroglycopenic signs:** confusion, blurred vision, drowsiness, slurred " +
-      "speech, seizure or loss of consciousness.\n" +
-      "- **Treatment — the 15/15 rule:** take 15 g of fast-acting carbohydrate " +
-      "(glucose tablets, fruit juice, sugar), wait 15 minutes, re-check, and repeat " +
-      "if still low. Follow with a longer-acting snack if the next meal is not due.\n" +
-      "- Severe episodes requiring third-party help are an emergency: use glucagon " +
-      "and seek medical attention, then review the regimen that caused it.",
+      "(3.9 mmol/L)**.\n\n" +
+      "- **Early warning signs:** sweating, trembling, palpitations, hunger, anxiety.\n" +
+      "- **Neuroglycopenic signs:** confusion, blurred vision, drowsiness, slurred speech.\n" +
+      "- **Treatment — the 15/15 rule:** take 15 g of fast-acting carbohydrate, wait " +
+      "15 minutes, re-check, and repeat if still low.",
     sources: [
       { source: "T1DSelfCareManual.pdf", page: 34,
-        snippet: "Recognise the early signs — shakiness, sweating, hunger, palpitations. Treat a low with 15 grams of fast-acting carbohydrate, wait 15 minutes and re-check." },
-      { source: "DiabetesEducation.pdf", page: 22,
-        snippet: "Hypoglycaemia is blood glucose below 70 mg/dL. Neuroglycopenic symptoms occur as glucose falls further and may progress to confusion, seizure or coma." }
-    ]
-  },
-  {
-    match: /diet|nutrition|exercise|physical activity|lifestyle|pyramid/i,
-    answer:
-      "**Diet and physical activity are the foundation of management** and continue " +
-      "at every stage of treatment.\n\n" +
-      "- **Eating pattern:** a balanced, portion-controlled diet rich in fibre — " +
-      "whole grains, vegetables, legumes and pulses — with limited refined " +
-      "carbohydrates, added sugars, salt and saturated fat. Carbohydrate amount and " +
-      "distribution should be consistent across meals.\n" +
-      "- **Activity:** at least **150 minutes per week** of moderate-intensity " +
-      "aerobic activity spread over at least three days, with no more than two " +
-      "consecutive days without activity, plus resistance training twice a week.\n" +
-      "- **Weight:** a sustained loss of 5–10% of body weight improves glycaemic " +
-      "control and cardiovascular risk factors.\n" +
-      "- Reduce prolonged sitting by breaking up sitting time every 30 minutes, and " +
-      "check glucose before and after exercise if you are on insulin or a " +
-      "sulfonylurea.",
-    sources: [
-      { source: "Living-Well-eith-Type-2-with-updated-Pyramid-June-2017.pdf", page: 12,
-        snippet: "The diabetes plate and food pyramid emphasise non-starchy vegetables, whole grains and lean protein while limiting added sugars and refined starches." },
-      { source: "ICMR_GuidelinesType2diabetes2018_0.pdf", page: 29,
-        snippet: "Adults with type 2 diabetes should perform at least 150 minutes per week of moderate-intensity aerobic activity, spread over at least three days, with no more than two consecutive days without activity." }
-    ]
-  },
-  {
-    match: /kidney|renal|contraindicat|hold|stop|withhold/i,
-    answer:
-      "**Metformin should be reviewed or withheld** in the following situations:\n\n" +
-      "- **Renal impairment** — eGFR below 30 mL/min/1.73m² is a contraindication; " +
-      "between 30 and 45 the dose is reduced and the drug used with caution. Renal " +
-      "function should be checked before starting and at least annually afterwards.\n" +
-      "- **Acute illness** with dehydration, sepsis, or hypoxic states — stop " +
-      "temporarily and restart when the patient is stable.\n" +
-      "- **Before contrast-enhanced imaging** or major surgery, metformin is paused " +
-      "because of the small risk of lactic acidosis.\n" +
-      "- **Severe hepatic impairment** and conditions predisposing to lactic " +
-      "acidosis are also reasons to avoid it.\n\n" +
-      "Gastrointestinal intolerance is common at initiation; slow titration or a " +
-      "modified-release formulation usually resolves it.",
-    sources: [
-      { source: "ICMR_GuidelinesType2diabetes2018_0.pdf", page: 45,
-        snippet: "Metformin is contraindicated when eGFR is below 30 mL/min/1.73m² and should be used with dose reduction at eGFR 30–45. Withhold during acute illness, iodinated contrast exposure and hypoxic states." },
-      { source: "BTN_D1_Diabetes Management guidelines.pdf", page: 21,
-        snippet: "Review renal function before initiating metformin and at least annually; temporarily discontinue in patients with acute kidney injury or dehydration." }
+        snippet: "Recognise the early signs — shakiness, sweating, hunger, palpitations. Treat a low with 15 grams of fast-acting carbohydrate, wait 15 minutes and re-check." }
     ]
   }
 ];
@@ -144,18 +115,15 @@ const MOCK = [
 const MOCK_FALLBACK = {
   answer:
     "I could not find enough in the indexed guidelines to answer that confidently, so I " +
-    "would rather not guess.\n\n" +
-    "Try rephrasing with more specific terminology — for example naming a drug class, " +
-    "a complication, or a measurement such as HbA1c, blood pressure or eGFR. In demo " +
-    "mode only a handful of topics are mocked; connect the backend for the full " +
-    "knowledge base.",
+    "would rather not guess.\n\nTry rephrasing with more specific terminology.",
   sources: []
 };
 
 function mockRespond(question) {
   const hit = MOCK.find((m) => m.match.test(question)) || MOCK_FALLBACK;
-  const delay = 550 + Math.random() * 500;
-  return new Promise((resolve) => setTimeout(() => resolve(hit), delay));
+  return new Promise((resolve) =>
+    setTimeout(() => resolve(hit), 550 + Math.random() * 500)
+  );
 }
 
 /* ── DOM helpers ──────────────────────────────────────────── */
@@ -176,11 +144,12 @@ function escapeHtml(str) {
 /** Minimal, safe markdown: **bold**, *italic*, line breaks, bullet lists. */
 function renderRich(text) {
   const safe = escapeHtml(text);
-  const blocks = safe.split(/\n{2,}/);
-  return blocks.map((block) => {
+  return safe.split(/\n{2,}/).map((block) => {
     const lines = block.split("\n");
-    if (lines.every((l) => /^[-•]\s+/.test(l.trim()))) {
-      const items = lines.map((l) => `<li>${inline(l.trim().replace(/^[-•]\s+/, ""))}</li>`).join("");
+    if (lines.length && lines.every((l) => /^[-•]\s+/.test(l.trim()))) {
+      const items = lines
+        .map((l) => `<li>${inline(l.trim().replace(/^[-•]\s+/, ""))}</li>`)
+        .join("");
       return `<ul>${items}</ul>`;
     }
     return `<p>${lines.map(inline).join("<br>")}</p>`;
@@ -193,9 +162,7 @@ function inline(str) {
     .replace(/(^|[^*])\*([^*\n]+)\*/g, "$1<em>$2</em>");
 }
 
-/* Auto-scroll only while the reader is already at the bottom. Once you scroll
-   up to read, the page never yanks itself back down. */
-let following = true;
+/* ── scrolling: follow only when already at the bottom ────── */
 
 function atBottom() {
   return chat.scrollHeight - chat.scrollTop - chat.clientHeight < 160;
@@ -206,46 +173,12 @@ function scrollDown(force = false) {
   chat.scrollTop = chat.scrollHeight;
 }
 
-chat.addEventListener("scroll", () => {
-  if (atBottom()) following = true;
-});
-
+chat.addEventListener("scroll", () => { if (atBottom()) following = true; });
 ["wheel", "touchmove"].forEach((evt) =>
-  chat.addEventListener(evt, () => {
-    if (!atBottom()) following = false;
-  }, { passive: true })
+  chat.addEventListener(evt, () => { if (!atBottom()) following = false; }, { passive: true })
 );
 
-/* ── message rendering ────────────────────────────────────── */
-
-function addUserMessage(text) {
-  const node = el("div", "msg user");
-  node.innerHTML = `
-    <div class="avatar" aria-hidden="true">You</div>
-    <div class="body">
-      <p class="who">You</p>
-      <div class="bubble">${escapeHtml(text).replace(/\n/g, "<br>")}</div>
-    </div>`;
-  messages.appendChild(node);
-  scrollDown(true);
-  return node;
-}
-
-function addBotShell() {
-  const node = el("div", "msg bot");
-  node.innerHTML = `
-    <div class="avatar" aria-hidden="true">✚</div>
-    <div class="body">
-      <p class="who">CareQuery</p>
-      <div class="bubble thinking">
-        <span class="dots"><i></i><i></i><i></i></span>
-        <span class="thinking-label">Searching the knowledge base…</span>
-      </div>
-    </div>`;
-  messages.appendChild(node);
-  scrollDown(true);
-  return node;
-}
+/* ── message nodes ────────────────────────────────────────── */
 
 function sourceMarkup(sources) {
   if (!sources || !sources.length) return "";
@@ -265,24 +198,72 @@ function sourceMarkup(sources) {
     </details>`;
 }
 
-function fillBotMessage(node, data, elapsed) {
-  const body = node.querySelector(".body");
-  const sources = data.sources || [];
-  body.innerHTML = `
-    <p class="who">CareQuery</p>
-    <div class="bubble">${renderRich(data.answer)}</div>
-    <div class="meta-line">
-      <span>${elapsed != null ? elapsed.toFixed(1) + "s" : ""}</span>
-      <span>·</span>
-      <span>${sources.length} source${sources.length === 1 ? "" : "s"}</span>
-      <span>·</span>
-      <span>${escapeHtml(data.model || "gemma4")}</span>
-    </div>
-    ${sourceMarkup(sources)}`;
-  scrollDown();
+function controlsMarkup(entry) {
+  const up = entry.vote === "up" ? " active-up" : "";
+  const down = entry.vote === "down" ? " active-down" : "";
+  const last = conversation[conversation.length - 1] === entry;
+  return `
+    <div class="controls">
+      <button class="ctrl" data-act="copy" type="button">Copy</button>
+      ${last ? `<button class="ctrl" data-act="regen" type="button">↻ Regenerate</button>` : ""}
+      <button class="ctrl${up}" data-act="up" type="button">👍 Helpful</button>
+      <button class="ctrl${down}" data-act="down" type="button">👎 Not helpful</button>
+    </div>`;
 }
 
-function addErrorMessage(text, onRetry) {
+function buildUserNode(entry) {
+  const node = el("div", "msg user");
+  node.dataset.id = entry.id;
+  node.innerHTML = `
+    <div class="avatar" aria-hidden="true">You</div>
+    <div class="body">
+      <p class="who">You</p>
+      <div class="bubble">${escapeHtml(entry.text).replace(/\n/g, "<br>")}</div>
+    </div>`;
+  return node;
+}
+
+function buildAssistantNode(entry) {
+  const node = el("div", "msg bot");
+  node.dataset.id = entry.id;
+  const sources = entry.sources || [];
+  const bits = [];
+  if (entry.elapsed != null) bits.push(`${entry.elapsed}s`);
+  if (entry.stopped) bits.push("stopped");
+  bits.push(`${sources.length} source${sources.length === 1 ? "" : "s"}`);
+  if (entry.model) bits.push(entry.model);
+
+  node.innerHTML = `
+    <div class="avatar" aria-hidden="true">✚</div>
+    <div class="body">
+      <p class="who">CareQuery</p>
+      <div class="bubble">${renderRich(entry.answer)}</div>
+      <div class="meta-line">
+        ${bits.map((b) => `<span>${escapeHtml(String(b))}</span>`).join('<span>·</span>')}
+      </div>
+      ${sourceMarkup(sources)}
+      ${controlsMarkup(entry)}
+    </div>`;
+  return node;
+}
+
+function appendShell() {
+  const node = el("div", "msg bot");
+  node.innerHTML = `
+    <div class="avatar" aria-hidden="true">✚</div>
+    <div class="body">
+      <p class="who">CareQuery</p>
+      <div class="bubble thinking">
+        <span class="dots"><i></i><i></i><i></i></span>
+        <span class="thinking-label">Searching the knowledge base…</span>
+      </div>
+    </div>`;
+  messages.appendChild(node);
+  scrollDown(true);
+  return node;
+}
+
+function appendError(text, question) {
   const node = el("div", "msg error");
   node.innerHTML = `
     <div class="avatar" aria-hidden="true" style="background:#fed7aa;color:#9a3412">!</div>
@@ -293,71 +274,245 @@ function addErrorMessage(text, onRetry) {
         <button class="retry" type="button">Try again</button>
       </div>
     </div>`;
-  node.querySelector(".retry").addEventListener("click", onRetry);
+  node.querySelector(".retry").addEventListener("click", () => {
+    node.remove();
+    runAnswer(question);
+  });
   messages.appendChild(node);
   scrollDown(true);
 }
 
-/* ── asking ───────────────────────────────────────────────── */
-
-async function ask(question) {
-  if (busy) return;
-  busy = true;
-  lastQuestion = question;
-  setBusyUI(true);
-
-  welcome.hidden = true;
-  addUserMessage(question);
-  const shell = addBotShell();
-
-  try {
-    let data, elapsed;
-
-    if (API_ENDPOINT) {
-      const started = performance.now();
-      const res = await fetch(API_ENDPOINT, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ question, model: selectedModel || undefined })
-      });
-      const payload = await res.json().catch(() => ({}));
-      elapsed = (performance.now() - started) / 1000;
-
-      if (!res.ok || !payload.ok) {
-        throw new Error(payload.error || `Request failed (${res.status}).`);
-      }
-      data = { answer: payload.answer, sources: payload.sources, model: payload.model };
-    } else {
-      const started = performance.now();
-      data = await mockRespond(question);
-      elapsed = (performance.now() - started) / 1000;
-    }
-
-    if (!data.answer || !data.answer.trim()) {
-      throw new Error("The model returned an empty answer.");
-    }
-
-    fillBotMessage(shell, data, elapsed);
-  } catch (err) {
-    shell.remove();
-    addErrorMessage(err.message || "Something went wrong.", () => {
-      const retry = document.querySelector(".msg.error");
-      if (retry) retry.remove();
-      ask(lastQuestion);
-    });
-  } finally {
-    busy = false;
-    setBusyUI(false);
-    input.focus();
+function renderMessages() {
+  messages.innerHTML = "";
+  welcome.hidden = conversation.length > 0;
+  for (const entry of conversation) {
+    messages.appendChild(
+      entry.role === "user" ? buildUserNode(entry) : buildAssistantNode(entry)
+    );
   }
 }
 
-function setBusyUI(state) {
-  sendBtn.disabled = state || !input.value.trim();
-  input.disabled = state;
+/* ── answer controls (copy / regenerate / vote) ───────────── */
+
+messages.addEventListener("click", async (e) => {
+  const btn = e.target.closest(".ctrl");
+  if (!btn || busy) return;
+
+  const node = btn.closest(".msg");
+  const entry = conversation.find((x) => x.id === node?.dataset.id);
+  if (!entry) return;
+
+  const act = btn.dataset.act;
+
+  if (act === "copy") {
+    try {
+      await navigator.clipboard.writeText(entry.answer);
+      const old = btn.textContent;
+      btn.textContent = "Copied ✓";
+      btn.classList.add("ok");
+      setTimeout(() => { btn.textContent = old; btn.classList.remove("ok"); }, 1400);
+    } catch {
+      btn.textContent = "Copy failed";
+    }
+    return;
+  }
+
+  if (act === "up" || act === "down") {
+    entry.vote = entry.vote === act ? null : act;
+    saveConversation();
+
+    node.querySelectorAll(".ctrl").forEach((b) => {
+      if (b.dataset.act === "up") b.classList.toggle("active-up", entry.vote === "up");
+      if (b.dataset.act === "down") b.classList.toggle("active-down", entry.vote === "down");
+    });
+
+    if (entry.vote) {
+      fetch("/api/feedback", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          vote: entry.vote,
+          model: entry.model,
+          question: questionBefore(entry),
+          answer: entry.answer
+        })
+      }).catch(() => {});
+    }
+    return;
+  }
+
+  if (act === "regen") {
+    const idx = conversation.indexOf(entry);
+    const userEntry = [...conversation.slice(0, idx)].reverse()
+      .find((x) => x.role === "user");
+    if (!userEntry) return;
+
+    // Keep everything up to and including the question, drop the old answer.
+    conversation = conversation.slice(0, idx);
+    saveConversation();
+    renderMessages();
+    runAnswer(userEntry.text);
+  }
+});
+
+/** The question that produced `entry` (its nearest preceding user message). */
+function questionBefore(entry) {
+  const idx = conversation.indexOf(entry);
+  for (let i = idx - 1; i >= 0; i--) {
+    if (conversation[i].role === "user") return conversation[i].text;
+  }
+  return "";
 }
 
-/* ── composer behaviour ───────────────────────────────────── */
+/* ── asking ───────────────────────────────────────────────── */
+
+/** Question text sent as the current turn: everything except the live question. */
+function historyFor() {
+  return conversation.slice(0, -1).slice(-HISTORY_TURNS).map((e) => ({
+    role: e.role,
+    content: e.role === "user" ? e.text : e.answer
+  }));
+}
+
+async function ask(question) {
+  if (busy) return;
+  const userEntry = { id: uid(), role: "user", text: question };
+  conversation.push(userEntry);
+  saveConversation();
+
+  welcome.hidden = true;
+  const node = buildUserNode(userEntry);
+  messages.appendChild(node);
+  scrollDown(true);
+
+  await runAnswer(question);
+}
+
+async function runAnswer(question) {
+  busy = true;
+  controller = new AbortController();
+  setBusyUI(true);
+  lastQuestion = question;
+
+  const shell = appendShell();
+  const bubble = shell.querySelector(".bubble");
+
+  let partial = "";
+  let sources = [];
+  let model = selectedModel || "";
+  let elapsed = null;
+  let frame = 0;
+
+  const paint = () => {
+    frame = 0;
+    bubble.classList.remove("thinking");
+    bubble.innerHTML = renderRich(partial);
+    scrollDown();
+  };
+
+  const finish = (stopped) => {
+    const entry = {
+      id: uid(),
+      role: "assistant",
+      answer: partial,
+      sources,
+      model,
+      elapsed,
+      stopped: !!stopped
+    };
+    conversation.push(entry);
+    saveConversation();
+    shell.replaceWith(buildAssistantNode(entry));
+    scrollDown();
+  };
+
+  try {
+    if (!STREAM_ENDPOINT) {
+      const data = await mockRespond(question);
+      partial = data.answer;
+      sources = data.sources;
+      model = "mock";
+      elapsed = 0.8;
+    } else {
+      const res = await fetch(STREAM_ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          question,
+          model: selectedModel || undefined,
+          history: historyFor()
+        }),
+        signal: controller.signal
+      });
+
+      const type = res.headers.get("content-type") || "";
+      if (!res.ok || !type.includes("text/event-stream")) {
+        const err = await res.json().catch(() => ({}));
+        throw new Error(err.error || `Request failed (${res.status}).`);
+      }
+
+      const reader = res.body.getReader();
+      const decoder = new TextDecoder();
+      let buffer = "";
+
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        buffer += decoder.decode(value, { stream: true });
+
+        const frames = buffer.split("\n\n");
+        buffer = frames.pop();
+
+        for (const part of frames) {
+          const line = part.split("\n").find((l) => l.startsWith("data:"));
+          if (!line) continue;
+          let ev;
+          try { ev = JSON.parse(line.slice(5).trim()); } catch { continue; }
+
+          if (ev.type === "sources") {
+            sources = ev.sources || [];
+          } else if (ev.type === "delta") {
+            partial += ev.text || "";
+            if (!frame) frame = requestAnimationFrame(paint);
+          } else if (ev.type === "done") {
+            model = ev.model || model;
+            elapsed = ev.elapsed;
+          } else if (ev.type === "error") {
+            throw new Error(ev.error || "The stream failed.");
+          }
+        }
+      }
+    }
+
+    if (!partial.trim()) throw new Error("The model returned an empty answer.");
+    finish(false);
+  } catch (err) {
+    if (err.name === "AbortError") {
+      if (partial.trim()) finish(true);
+      else shell.remove();
+    } else {
+      shell.remove();
+      appendError(err.message || "Something went wrong.", question);
+    }
+  } finally {
+    busy = false;
+    controller = null;
+    setBusyUI(false);
+  }
+}
+
+function stopStream() {
+  if (controller) controller.abort();
+}
+
+/* ── composer ─────────────────────────────────────────────── */
+
+function setBusyUI(state) {
+  sendBtn.classList.toggle("stop", state);
+  sendBtn.innerHTML = state ? STOP_ICON : SEND_ICON;
+  sendBtn.setAttribute("aria-label", state ? "Stop generating" : "Send question");
+  sendBtn.disabled = state ? false : !input.value.trim();
+}
 
 function autosize() {
   input.style.height = "auto";
@@ -367,33 +522,35 @@ function autosize() {
 input.addEventListener("input", () => {
   autosize();
   counter.textContent = `${input.value.length} / ${MAX_CHARS}`;
-  sendBtn.disabled = busy || !input.value.trim();
+  sendBtn.disabled = busy ? false : !input.value.trim();
 });
 
 input.addEventListener("keydown", (e) => {
   if (e.key === "Enter" && !e.shiftKey) {
     e.preventDefault();
-    if (!sendBtn.disabled) composer.requestSubmit();
+    if (!busy && !sendBtn.disabled) composer.requestSubmit();
   }
 });
 
 composer.addEventListener("submit", (e) => {
   e.preventDefault();
+  if (busy) { stopStream(); return; }      // the button acts as Stop while busy
   const q = input.value.trim();
-  if (!q || busy) return;
+  if (!q) return;
   input.value = "";
   autosize();
   counter.textContent = `0 / ${MAX_CHARS}`;
   ask(q);
 });
 
-/* ── suggestions & cards ──────────────────────────────────── */
+/* ── suggestions, cards, new question ─────────────────────── */
 
 function pick(text) {
+  if (busy) return;
   input.value = text;
   autosize();
   counter.textContent = `${text.length} / ${MAX_CHARS}`;
-  sendBtn.disabled = busy;
+  sendBtn.disabled = false;
   input.focus();
   if (window.innerWidth <= 900) closeSidebar();
 }
@@ -409,14 +566,16 @@ document.getElementById("cards").addEventListener("click", (e) => {
 });
 
 newChat.addEventListener("click", () => {
-  if (busy) return;
-  messages.innerHTML = "";
-  welcome.hidden = false;
+  if (busy) stopStream();
+  conversation = [];
+  saveConversation();
+  renderMessages();
   input.value = "";
   autosize();
   counter.textContent = `0 / ${MAX_CHARS}`;
   sendBtn.disabled = true;
   chat.scrollTop = 0;
+  following = true;
   input.focus();
   if (window.innerWidth <= 900) closeSidebar();
 });
@@ -431,17 +590,7 @@ document.getElementById("sidebarClose").addEventListener("click", closeSidebar);
 scrim.addEventListener("click", closeSidebar);
 window.addEventListener("keydown", (e) => { if (e.key === "Escape") closeSidebar(); });
 
-/* ── backend status ───────────────────────────────────────── */
-
-const statusDot  = document.getElementById("statusDot");
-const statusText = document.getElementById("statusText");
-const modelPill  = document.getElementById("modelPill");
-const dbPill     = document.getElementById("dbPill");
-
-function setStatus(kind, text) {
-  statusDot.className = `dot ${kind}`;
-  statusText.textContent = text;
-}
+/* ── model picker ─────────────────────────────────────────── */
 
 function formatBytes(n) {
   if (typeof n !== "number") return "";
@@ -449,7 +598,6 @@ function formatBytes(n) {
   return gb >= 1 ? `${gb.toFixed(1)} GB` : `${Math.round(n / 1024 ** 2)} MB`;
 }
 
-/** Fill the sidebar dropdown with the models installed in Ollama. */
 async function loadModels() {
   modelSelect.disabled = true;
   modelSelect.innerHTML = '<option value="">Loading models…</option>';
@@ -470,7 +618,6 @@ async function loadModels() {
       return;
     }
 
-    // Prefer the saved choice, then the last used one, then the backend default.
     const saved = localStorage.getItem("carequery.model");
     const chosen = [saved, selectedModel, data.default].find(
       (m) => m && usable.some((x) => x.name === m)
@@ -504,6 +651,18 @@ modelSelect.addEventListener("change", () => {
   modelHint.textContent = "Saved — used for your next question.";
 });
 
+/* ── backend status ───────────────────────────────────────── */
+
+const statusDot  = document.getElementById("statusDot");
+const statusText = document.getElementById("statusText");
+const modelPill  = document.getElementById("modelPill");
+const dbPill     = document.getElementById("dbPill");
+
+function setStatus(kind, text) {
+  statusDot.className = `dot ${kind}`;
+  statusText.textContent = text;
+}
+
 async function checkHealth() {
   if (!HEALTH_ENDPOINT) {
     setStatus("warn", "Demo mode — mock answers");
@@ -519,13 +678,9 @@ async function checkHealth() {
     const data = await res.json();
     if (data.database) dbPill.textContent = data.database;
 
-    if (!data.ollama) {
-      setStatus("off", "Ollama is not running");
-    } else if (!data.database_present) {
-      setStatus("warn", "Vector database missing");
-    } else {
-      setStatus("ok", `Ready · ${selectedModel || data.model || "model loaded"}`);
-    }
+    if (!data.ollama) setStatus("off", "Ollama is not running");
+    else if (!data.database_present) setStatus("warn", "Vector database missing");
+    else setStatus("ok", `Ready · ${selectedModel || data.model || "model loaded"}`);
 
     await loadModels();
     if (data.ollama && data.database_present) {
@@ -540,6 +695,7 @@ async function checkHealth() {
 
 /* ── init ─────────────────────────────────────────────────── */
 
+renderMessages();
 autosize();
 checkHealth();
 input.focus();

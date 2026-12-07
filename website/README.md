@@ -3,10 +3,27 @@
 Static chat UI for the diabetes/clinical-guidelines RAG assistant.
 
 ```
-index.html   markup: sidebar, welcome screen, chat, composer
-styles.css   design system (light, teal, responsive)
-app.js       chat logic + mock responder
+index.html     markup: sidebar, welcome screen, chat, composer
+styles.css     design system (light, teal, responsive)
+app.js         chat logic, streaming client, controls, mock responder
+server.py      static file server + RAG API (streaming, history, feedback)
+feedback.jsonl created on demand: thumbs up/down votes
 ```
+
+## Features
+
+- **Streaming answers** — `POST /api/ask/stream` sends the sources first, then
+  one SSE event per token, so text starts appearing in seconds.
+- **Multi-turn chat** — the last 6 messages are sent as `history` and injected
+  into the prompt, so follow-up questions work. The whole conversation is
+  persisted in `localStorage` and restored on reload.
+- **Answer controls** — Copy, Regenerate (re-runs the last question), and
+  👍/👎 votes. Votes are appended to `feedback.jsonl`.
+- **Stop button** — the send button turns into ■ while an answer is generating
+  and aborts the request; partial text is kept.
+- **Model picker** — choose any local Ollama model per question.
+- **Scroll that behaves** — auto-scroll only follows when you are at the
+  bottom; scrolling up to read is never interrupted.
 
 ## Run
 
@@ -60,9 +77,9 @@ as `"/api/ask"` (the current value) for the real chain.
 The sidebar status light reads `GET /api/health` on load and reports whether
 Ollama and the Chroma database are reachable.
 
-### Expected API shape
+### API shapes
 
-`POST /api/ask` — body `{"question": "..."}`
+`POST /api/ask` — body `{"question": "...", "model": "...", "history": [...]}`
 
 ```json
 {
@@ -70,8 +87,22 @@ Ollama and the Chroma database are reachable.
   "answer": "…markdown…",
   "sources": [{ "source": "file.pdf", "page": 42, "snippet": "…" }],
   "elapsed": 3.2,
-  "model": "gemma4:latest"
+  "model": "qwen3.5:4b"
 }
 ```
 
-Errors: `{"ok": false, "error": "…"}` with a 4xx/5xx status.
+`POST /api/ask/stream` — same body, replies `text/event-stream`:
+
+```
+data: {"type":"sources","sources":[…]}
+data: {"type":"delta","text":"Bas"}
+data: {"type":"delta","text":"ed on"}
+…
+data: {"type":"done","model":"qwen3.5:4b","elapsed":87.3}
+```
+
+`POST /api/feedback` — `{"vote":"up"|"down","question":"…","answer":"…","model":"…"}`
+appends a JSON line to `feedback.jsonl`.
+
+Errors on the JSON endpoints: `{"ok": false, "error": "…"}` with a 4xx/5xx
+status; errors inside the stream arrive as `{"type":"error","error":"…"}`.
