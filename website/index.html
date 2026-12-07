@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CareQuery — Healthcare RAG Assistant</title>
+<meta name="description" content="Ask questions about the diabetes and clinical guideline knowledge base. Answers are grounded in retrieved source documents.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%230f766e'/><path d='M50 24v52M24 50h52' stroke='white' stroke-width='14' stroke-linecap='round'/></svg>">
+</head>
+<body>
+
+<div class="app">
+
+  <!-- ───────────────────────── sidebar ───────────────────────── -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">✚</span>
+      <span class="brand-name">CareQuery</span>
+      <button class="icon-btn sidebar-close" id="sidebarClose" aria-label="Close menu">✕</button>
+    </div>
+
+    <button class="new-chat" id="newChat">
+      <span aria-hidden="true">＋</span> New question
+    </button>
+
+    <nav class="section">
+      <p class="section-title">Try asking</p>
+      <ul class="suggestions" id="suggestions">
+        <li><button class="suggestion">What is the first-line medication for type 2 diabetes?</button></li>
+        <li><button class="suggestion">How should HbA1c be monitored after starting treatment?</button></li>
+        <li><button class="suggestion">What are the warning signs of hypoglycaemia?</button></li>
+        <li><button class="suggestion">Describe the diet and physical activity advice for diabetes.</button></li>
+        <li><button class="suggestion">When should metformin be withheld or stopped?</button></li>
+      </ul>
+    </nav>
+
+    <div class="sidebar-foot">
+      <div class="model-picker" id="modelPicker">
+        <label for="modelSelect">Local model</label>
+        <select id="modelSelect" aria-label="Choose which local model answers">
+          <option value="">Loading models…</option>
+        </select>
+        <p class="model-hint" id="modelHint"></p>
+      </div>
+
+      <div class="status" id="status" role="status">
+        <span class="dot" id="statusDot"></span>
+        <span id="statusText">Checking backend…</span>
+      </div>
+      <p class="disclaimer">
+        Educational information retrieved from published guidelines.
+        Not a diagnosis or a substitute for professional medical advice.
+      </p>
+    </div>
+  </aside>
+
+  <!-- ───────────────────────── main ───────────────────────── -->
+  <main class="main">
+
+    <header class="topbar">
+      <button class="icon-btn sidebar-open" id="sidebarOpen" aria-label="Open menu">☰</button>
+      <div class="topbar-title">
+        <h1>Healthcare RAG Assistant</h1>
+        <p id="topbarSub">Diabetes &amp; clinical guidelines knowledge base</p>
+      </div>
+      <div class="topbar-meta">
+        <span class="pill" id="modelPill" title="Answer model">gemma4</span>
+        <span class="pill pill-ghost" id="dbPill" title="Vector store">clinical DB</span>
+      </div>
+    </header>
+
+    <section class="chat" id="chat" aria-live="polite">
+
+      <!-- welcome -->
+      <div class="welcome" id="welcome">
+        <div class="welcome-badge">Retrieval-augmented · grounded answers</div>
+        <h2>Ask anything about the <em>guidelines</em> in the knowledge base.</h2>
+        <p class="lede">
+          Every answer is built from passages retrieved out of the indexed PDFs,
+          and each one lists the source documents it came from.
+        </p>
+        <div class="cards" id="cards">
+          <button class="card" data-q="What is the first-line medication for type 2 diabetes?">
+            <span class="card-icon">💊</span>
+            <span class="card-title">First-line treatment</span>
+            <span class="card-text">Metformin, when to start, and what comes next.</span>
+          </button>
+          <button class="card" data-q="How often should HbA1c be measured?">
+            <span class="card-icon">📈</span>
+            <span class="card-title">Monitoring HbA1c</span>
+            <span class="card-text">Target ranges and testing frequency.</span>
+          </button>
+          <button class="card" data-q="What are the warning signs of hypoglycaemia?">
+            <span class="card-icon">⚠️</span>
+            <span class="card-title">Hypoglycaemia</span>
+            <span class="card-text">Recognising and responding to low blood glucose.</span>
+          </button>
+          <button class="card" data-q="What physical activity is recommended for adults with diabetes?">
+            <span class="card-icon">🏃</span>
+            <span class="card-title">Lifestyle advice</span>
+            <span class="card-text">Diet, weight and activity recommendations.</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- messages injected here -->
+      <div class="messages" id="messages"></div>
+
+    </section>
+
+    <!-- ───────────────────────── composer ───────────────────────── -->
+    <footer class="composer-wrap">
+      <form class="composer" id="composer">
+        <textarea id="input" rows="1" maxlength="600"
+                  placeholder="Ask a question about the guidelines…"
+                  aria-label="Your question"></textarea>
+        <button type="submit" class="send" id="send" aria-label="Send question" disabled>
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+            <path d="M4 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor"
+                  stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </form>
+      <div class="composer-meta">
+        <span id="counter">0 / 600</span>
+        <span>Answers may be incomplete — check the cited sources.</span>
+      </div>
+    </footer>
+
+  </main>
+</div>
+
+<div class="scrim" id="scrim"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
