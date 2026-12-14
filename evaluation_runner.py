@@ -957,8 +957,23 @@ def run_experiment(
     timeout_s=180.0,
     encounter_id=None,
     corpus_metadata=None,
+    system_instructions=None,
+    context_builder=None,
+    protocol_overrides=None,
 ):
-    """Run paired conditions using existing notebook retrieval/generation functions."""
+    """Run paired conditions using existing notebook retrieval/generation functions.
+
+    v2 opt-in parameters (added in the 2026-12 audit; defaults preserve the
+    original experiment exactly):
+      system_instructions — prompt text to use; default ``SYSTEM_INSTRUCTIONS``
+          (the original prompt, byte-for-byte).
+      context_builder — callable(row, question, mode, columns) returning
+          ``(selection, values, rendered)``; default ``_make_patient_context``
+          (the original selector path).
+      protocol_overrides — dict merged into run metadata for auditability
+          (e.g. ``{"prompt_version": "v2_audited", "timeout_s": 300.0}``).
+    See docs/experiment_protocol.md.
+    """
     output_dir = Path(output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
     output_paths = {
@@ -973,6 +988,13 @@ def run_experiment(
         raise FileExistsError(
             "Evaluation result files already exist; archive them before starting a new run."
         )
+    # v2 opt-ins; falling back to the originals keeps legacy behaviour intact.
+    if system_instructions is None:
+        system_instructions = SYSTEM_INSTRUCTIONS
+    if context_builder is None:
+        context_builder = _make_patient_context
+    if protocol_overrides is not None and not isinstance(protocol_overrides, dict):
+        raise TypeError("protocol_overrides must be a dict or None.")
     if not _is_local_endpoint(ollama_host):
         raise PermissionError(
             "Patient-context evaluation requires a loopback Ollama endpoint; "
@@ -1061,6 +1083,9 @@ def run_experiment(
         "dataset_limitations": list(DATASET_LIMITATIONS),
         "pdf_corpus": corpus_metadata or {},
     }
+    if protocol_overrides:
+        # Audit trail for v2 runs: which prompt/selector/timeout was used.
+        metadata["protocol_overrides"] = dict(protocol_overrides)
     runs = []
 
     def persist(status):
@@ -1126,7 +1151,7 @@ def run_experiment(
             full_history_context_tokens = None
             for mode in _MODES:
                 context_started = time.perf_counter()
-                selection, _, patient_context = _make_patient_context(
+                selection, _, patient_context = context_builder(
                     encounter_row, question, mode, columns
                 )
                 context_build_seconds = round(
@@ -1174,7 +1199,7 @@ def run_experiment(
                     prompt,
                     model_name,
                     timeout_s,
-                    system=SYSTEM_INSTRUCTIONS,
+                    system=system_instructions,
                     label="full_prompt_token_probe",
                 )
 
@@ -1217,7 +1242,7 @@ def run_experiment(
                         model_name,
                         settings,
                         timeout_s,
-                        system=SYSTEM_INSTRUCTIONS,
+                        system=system_instructions,
                         label=run_id,
                     )
                     if isinstance(generation, dict):
@@ -1269,6 +1294,10 @@ def run_experiment(
                     "omitted_fields": list(selection["omitted_fields"]),
                     "excluded_fields": list(selection["excluded_fields"]),
                     "selection_rationale": list(selection["selection_rationale"]),
+                    "selector_version": selection.get(
+                        "selector_version",
+                        "v1_rule_based_keyword_to_field_group",
+                    ),
                     "retrieved_passage_ids": retrieved_ids,
                     "sources": [
                         {
@@ -1300,7 +1329,7 @@ def run_experiment(
                     "prompt_token_probe_error": prompt_token_probe_error,
                     "total_prompt_tokens": total_prompt_tokens,
                     "completion_tokens": completion_tokens,
-                    "prompt_characters": len(SYSTEM_INSTRUCTIONS) + len(prompt),
+                    "prompt_characters": len(system_instructions) + len(prompt),
                     "retrieval_seconds": retrieval_seconds,
                     "context_build_seconds": context_build_seconds,
                     "generation_seconds": generation_seconds,
