@@ -699,6 +699,7 @@ function statusChip(field) {
 
 async function loadPatients() {
   patientSelect.disabled = true;
+  patientSelect.innerHTML = '<option value="">Loading patients…</option>';
   try {
     const res = await fetch("/api/patients", { cache: "no-store" });
     const data = await res.json();
@@ -706,6 +707,7 @@ async function loadPatients() {
 
     const patients = data.patients || [];
     if (!patients.length) {
+      patientSelect.innerHTML = '<option value="">No encounters</option>';
       patientHint.textContent = "No encounters found in diabetic_data.csv.";
       return;
     }
@@ -721,6 +723,7 @@ async function loadPatients() {
     patientHint.textContent =
       `${patients.length} adult diabetes encounter${patients.length > 1 ? "s" : ""} available.`;
   } catch {
+    patientSelect.innerHTML = '<option value="">unavailable</option>';
     patientHint.textContent = "Could not load the patient list.";
   }
 }

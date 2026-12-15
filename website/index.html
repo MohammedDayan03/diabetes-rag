@@ -27,7 +27,26 @@
       <span aria-hidden="true">＋</span> New question
     </button>
 
-    
+    <div class="patient-picker">
+      <label for="patientSelect">Patient context</label>
+      <select id="patientSelect" aria-label="Choose which encounter to attach" disabled>
+        <option value="">Loading patients…</option>
+      </select>
+      <p class="model-hint" id="patientHint"></p>
+    </div>
+
+    <div class="patient-card" id="patientCard" hidden>
+      <div class="patient-card-head">
+        <span class="patient-avatar" aria-hidden="true">👤</span>
+        <div>
+          <p class="patient-id" id="patientId">—</p>
+          <p class="patient-sub" id="patientSub"></p>
+        </div>
+        <button type="button" class="patient-clear" id="patientClear"
+                aria-label="Clear patient context">✕</button>
+      </div>
+      <div class="patient-groups" id="patientGroups"></div>
+    </div>
 
     <nav class="section">
       <p class="section-title">Try asking</p>
