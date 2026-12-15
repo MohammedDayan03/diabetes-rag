@@ -33,6 +33,14 @@ const scrim       = document.getElementById("scrim");
 const modelSelect = document.getElementById("modelSelect");
 const modelHint   = document.getElementById("modelHint");
 const modelPicker = document.getElementById("modelPicker");
+const patientSelect = document.getElementById("patientSelect");
+const patientHint   = document.getElementById("patientHint");
+const patientCard   = document.getElementById("patientCard");
+const patientId     = document.getElementById("patientId");
+const patientSub    = document.getElementById("patientSub");
+const patientGroups = document.getElementById("patientGroups");
+const patientClear  = document.getElementById("patientClear");
+const patientPill   = document.getElementById("patientPill");
 
 /* ── state ────────────────────────────────────────────────── */
 
@@ -41,7 +49,31 @@ let busy = false;
 let controller = null;                   // AbortController for the live stream
 let following = true;                    // auto-scroll stickiness
 let selectedModel = "";                  // "" = backend default
+let selectedPatient = "";                // "" = no patient context
 let lastQuestion = "";
+
+const FIELD_LABELS = {
+  age: "Age group", gender: "Gender", race: "Race", weight: "Weight",
+  diag_1: "Primary diagnosis", diag_2: "Secondary diagnosis",
+  diag_3: "Tertiary diagnosis", number_diagnoses: "Diagnosis count",
+  A1Cresult: "A1C result", max_glu_serum: "Max glucose",
+  time_in_hospital: "Days in hospital", num_lab_procedures: "Lab procedures",
+  num_procedures: "Procedures", number_outpatient: "Outpatient visits",
+  number_emergency: "Emergency visits", number_inpatient: "Inpatient visits",
+  num_medications: "Medication count", change: "Medication change",
+  diabetesMed: "Diabetes medication",
+};
+const FIELD_GROUPS_LABELS = {
+  demographics: "Demographics",
+  diagnoses: "Diagnoses",
+  medications: "Medications",
+  lab_result_categories: "Lab categories",
+  utilization: "Utilization",
+};
+const STATUS_LABELS = {
+  recorded: "", explicit_negative: "no", unknown: "?",
+  missing: "not recorded",
+};
 
 const uid = () => `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
 
@@ -440,6 +472,7 @@ async function runAnswer(question) {
         body: JSON.stringify({
           question,
           model: selectedModel || undefined,
+          encounter_id: selectedPatient || undefined,
           history: historyFor()
         }),
         signal: controller.signal
@@ -651,6 +684,100 @@ modelSelect.addEventListener("change", () => {
   modelHint.textContent = "Saved — used for your next question.";
 });
 
+/* ── patient context panel ─────────────────────────────────── */
+
+function statusChip(field) {
+  const info = field.status === "recorded"
+    ? { text: escapeHtml(field.value), cls: "" }
+    : { text: STATUS_LABELS[field.status] || field.status, cls: " is-blank" };
+  return `
+    <div class="pfield${info.cls}">
+      <span class="pfield-name">${escapeHtml(FIELD_LABELS[field.field] || field.field)}</span>
+      <span class="pfield-value">${info.text}</span>
+    </div>`;
+}
+
+async function loadPatients() {
+  patientSelect.disabled = true;
+  try {
+    const res = await fetch("/api/patients", { cache: "no-store" });
+    const data = await res.json();
+    if (!res.ok || !data.ok) throw new Error(data.error || "unavailable");
+
+    const patients = data.patients || [];
+    if (!patients.length) {
+      patientHint.textContent = "No encounters found in diabetic_data.csv.";
+      return;
+    }
+
+    patientSelect.innerHTML = '<option value="">No patient selected</option>';
+    for (const p of patients) {
+      const opt = document.createElement("option");
+      opt.value = p.encounter_id;
+      opt.textContent = p.label;
+      patientSelect.appendChild(opt);
+    }
+    patientSelect.disabled = false;
+    patientHint.textContent =
+      `${patients.length} adult diabetes encounter${patients.length > 1 ? "s" : ""} available.`;
+  } catch {
+    patientHint.textContent = "Could not load the patient list.";
+  }
+}
+
+async function showPatient(encounterId) {
+  if (!encounterId) {
+    patientCard.hidden = true;
+    patientPill.hidden = true;
+    patientSelect.value = "";
+    return;
+  }
+  patientCard.hidden = false;
+  patientId.textContent = "Loading…";
+  patientSub.textContent = "";
+  patientGroups.innerHTML = "";
+  patientPill.hidden = false;
+  patientPill.textContent = `patient ${encounterId}`;
+
+  try {
+    const res = await fetch(`/api/patients/${encodeURIComponent(encounterId)}`, {
+      cache: "no-store",
+    });
+    const data = await res.json();
+    if (!res.ok || !data.ok) throw new Error(data.error || "unavailable");
+
+    patientId.textContent = data.label;
+    const shown = Object.values(data.groups)
+      .flat()
+      .filter((f) => f.status === "recorded" || f.status === "explicit_negative");
+    patientSub.textContent = `${shown.length} recorded field${shown.length === 1 ? "" : "s"}`;
+
+    patientGroups.innerHTML = Object.entries(data.groups).map(([key, fields]) => {
+      const body = fields.map(statusChip).join("");
+      return `
+        <details class="pgroup" ${key === "diagnoses" ? "open" : ""}>
+          <summary>${escapeHtml(FIELD_GROUPS_LABELS[key] || key)}
+            <span class="pgroup-count">${fields.length}</span></summary>
+          <div class="pgroup-body">${body}</div>
+        </details>`;
+    }).join("");
+  } catch (err) {
+    patientId.textContent = "Could not load encounter";
+    patientSub.textContent = err.message || "";
+  }
+}
+
+patientSelect.addEventListener("change", () => {
+  selectedPatient = patientSelect.value;
+  showPatient(selectedPatient);
+});
+
+patientClear.addEventListener("click", () => {
+  selectedPatient = "";
+  patientSelect.value = "";
+  showPatient("");
+});
+
 /* ── backend status ───────────────────────────────────────── */
 
 const statusDot  = document.getElementById("statusDot");
@@ -698,4 +825,5 @@ async function checkHealth() {
 renderMessages();
 autosize();
 checkHealth();
+loadPatients();
 input.focus();

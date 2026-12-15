@@ -1,0 +1,18 @@
+{
+  "repeat_unit": {
+    "unit": "repeat",
+    "n_scheduled": 108,
+    "n_completed": 108,
+    "completion_rate": 1.0,
+    "failed_run_ids": [],
+    "policy": "non-empty answer and no error_kind"
+  },
+  "question_unit": {
+    "unit": "question",
+    "n_scheduled": 12,
+    "n_completed": 12,
+    "completion_rate": 1.0,
+    "failed_run_ids": [],
+    "policy": "all repeats of the question must complete"
+  }
+}

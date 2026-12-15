@@ -1,0 +1,7 @@
+{
+  "n_rows": 108,
+  "n_scored": 0,
+  "violations": [],
+  "provenance_missing": [],
+  "policy": "failed generations must never be scored; scored rows require annotator_id, annotated_at_utc, judgment_origin"
+}

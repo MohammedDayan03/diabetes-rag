@@ -104,5 +104,26 @@ data: {"type":"done","model":"qwen3.5:4b","elapsed":87.3}
 `POST /api/feedback` — `{"vote":"up"|"down","question":"…","answer":"…","model":"…"}`
 appends a JSON line to `feedback.jsonl`.
 
+`GET /api/patients` — encounters offered by the sidebar patient panel:
+
+```json
+{
+  "ok": true,
+  "count": 500,
+  "patients": [{ "encounter_id": "28236", "label": "28236 · [40-50) · Female · diag 250.7" }]
+}
+```
+
+`GET /api/patients/{encounter_id}` — one encounter's fields grouped for
+display, plus `limitations` and `excluded_fields`. The list is the adult
+diabetes subset of `diabetic_data.csv` (age band ≥ 20, `diag_1` starting
+`250`, `diabetesMed=Yes`), capped at 500; identifiers such as `patient_nbr`
+are dropped at load time and never sent to the browser or the model.
+
+Pass `"encounter_id": "…"` in an `/api/ask` or `/api/ask/stream` body and the
+encounter is serialized into the prompt as a `<patient_context>` block; an
+unknown id is rejected with 400. Without it the model is told no patient
+context was supplied.
+
 Errors on the JSON endpoints: `{"ok": false, "error": "…"}` with a 4xx/5xx
 status; errors inside the stream arrive as `{"type":"error","error":"…"}`.

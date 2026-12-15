@@ -1,0 +1,261 @@
+{
+  "unit": "repeat_group",
+  "n_groups": 36,
+  "n_identical": 20,
+  "n_differing": 16,
+  "per_group": [
+    {
+      "question_id": "Q001",
+      "mode": "full_history",
+      "n_repeats": 3,
+      "identical_answers": true,
+      "mean_pairwise_token_jaccard": 1.0
+    },
+    {
+      "question_id": "Q001",
+      "mode": "no_history",
+      "n_repeats": 3,
+      "identical_answers": true,
+      "mean_pairwise_token_jaccard": 1.0
+    },
+    {
+      "question_id": "Q001",
+      "mode": "selective_history",
+      "n_repeats": 3,
+      "identical_answers": true,
+      "mean_pairwise_token_jaccard": 1.0
+    },
+    {
+      "question_id": "Q002",
+      "mode": "full_history",
+      "n_repeats": 3,
+      "identical_answers": false,
+      "mean_pairwise_token_jaccard": 0.9019607843137255
+    },
+    {
+      "question_id": "Q002",
+      "mode": "no_history",
+      "n_repeats": 3,
+      "identical_answers": true,
+      "mean_pairwise_token_jaccard": 1.0
+    },
+    {
+      "question_id": "Q002",
+      "mode": "selective_history",
+      "n_repeats": 3,
+      "identical_answers": false,
+      "mean_pairwise_token_jaccard": 0.8571428571428571
+    },
+    {
+      "question_id": "Q003",
+      "mode": "full_history",
+      "n_repeats": 3,
+      "identical_answers": true,
+      "mean_pairwise_token_jaccard": 1.0
+    },
+    {
+      "question_id": "Q003",
+      "mode": "no_history",
+      "n_repeats": 3,
+      "identical_answers": true,
+      "mean_pairwise_token_jaccard": 1.0
+    },
+    {
+      "question_id": "Q003",
+      "mode": "selective_history",
+      "n_repeats": 3,
+      "identical_answers": true,
+      "mean_pairwise_token_jaccard": 1.0
+    },
+    {
+      "question_id": "Q004",
+      "mode": "full_history",
+      "n_repeats": 3,
+      "identical_answers": true,
+      "mean_pairwise_token_jaccard": 1.0
+    },
+    {
+      "question_id": "Q004",
+      "mode": "no_history",
+      "n_repeats": 3,
+      "identical_answers": true,
+      "mean_pairwise_token_jaccard": 1.0
+    },
+    {
+      "question_id": "Q004",
+      "mode": "selective_history",
+      "n_repeats": 3,
+      "identical_answers": true,
+      "mean_pairwise_token_jaccard": 1.0
+    },
+    {
+      "question_id": "Q005",
+      "mode": "full_history",
+      "n_repeats": 3,
+      "identical_answers": true,
+      "mean_pairwise_token_jaccard": 1.0
+    },
+    {
+      "question_id": "Q005",
+      "mode": "no_history",
+      "n_repeats": 3,
+      "identical_answers": false,
+      "mean_pairwise_token_jaccard": 0.6
+    },
+    {
+      "question_id": "Q005",
+      "mode": "selective_history",
+      "n_repeats": 3,
+      "identical_answers": true,
+      "mean_pairwise_token_jaccard": 1.0
+    },
+    {
+      "question_id": "Q006",
+      "mode": "full_history",
+      "n_repeats": 3,
+      "identical_answers": true,
+      "mean_pairwise_token_jaccard": 1.0
+    },
+    {
+      "question_id": "Q006",
+      "mode": "no_history",
+      "n_repeats": 3,
+      "identical_answers": true,
+      "mean_pairwise_token_jaccard": 1.0
+    },
+    {
+      "question_id": "Q006",
+      "mode": "selective_history",
+      "n_repeats": 3,
+      "identical_answers": true,
+      "mean_pairwise_token_jaccard": 1.0
+    },
+    {
+      "question_id": "Q007",
+      "mode": "full_history",
+      "n_repeats": 3,
+      "identical_answers": false,
+      "mean_pairwise_token_jaccard": 0.8783783783783784
+    },
+    {
+      "question_id": "Q007",
+      "mode": "no_history",
+      "n_repeats": 3,
+      "identical_answers": false,
+      "mean_pairwise_token_jaccard": 0.8181818181818182
+    },
+    {
+      "question_id": "Q007",
+      "mode": "selective_history",
+      "n_repeats": 3,
+      "identical_answers": false,
+      "mean_pairwise_token_jaccard": 0.9763593380614657
+    },
+    {
+      "question_id": "Q008",
+      "mode": "full_history",
+      "n_repeats": 3,
+      "identical_answers": true,
+      "mean_pairwise_token_jaccard": 1.0
+    },
+    {
+      "question_id": "Q008",
+      "mode": "no_history",
+      "n_repeats": 3,
+      "identical_answers": true,
+      "mean_pairwise_token_jaccard": 1.0
+    },
+    {
+      "question_id": "Q008",
+      "mode": "selective_history",
+      "n_repeats": 3,
+      "identical_answers": false,
+      "mean_pairwise_token_jaccard": 0.5952380952380952
+    },
+    {
+      "question_id": "Q009",
+      "mode": "full_history",
+      "n_repeats": 3,
+      "identical_answers": false,
+      "mean_pairwise_token_jaccard": 0.9139784946236559
+    },
+    {
+      "question_id": "Q009",
+      "mode": "no_history",
+      "n_repeats": 3,
+      "identical_answers": true,
+      "mean_pairwise_token_jaccard": 1.0
+    },
+    {
+      "question_id": "Q009",
+      "mode": "selective_history",
+      "n_repeats": 3,
+      "identical_answers": false,
+      "mean_pairwise_token_jaccard": 0.7777777777777778
+    },
+    {
+      "question_id": "Q010",
+      "mode": "full_history",
+      "n_repeats": 3,
+      "identical_answers": false,
+      "mean_pairwise_token_jaccard": 0.6532137518684604
+    },
+    {
+      "question_id": "Q010",
+      "mode": "no_history",
+      "n_repeats": 3,
+      "identical_answers": true,
+      "mean_pairwise_token_jaccard": 1.0
+    },
+    {
+      "question_id": "Q010",
+      "mode": "selective_history",
+      "n_repeats": 3,
+      "identical_answers": false,
+      "mean_pairwise_token_jaccard": 0.6639566395663956
+    },
+    {
+      "question_id": "Q011",
+      "mode": "full_history",
+      "n_repeats": 3,
+      "identical_answers": false,
+      "mean_pairwise_token_jaccard": 0.8383838383838383
+    },
+    {
+      "question_id": "Q011",
+      "mode": "no_history",
+      "n_repeats": 3,
+      "identical_answers": true,
+      "mean_pairwise_token_jaccard": 1.0
+    },
+    {
+      "question_id": "Q011",
+      "mode": "selective_history",
+      "n_repeats": 3,
+      "identical_answers": false,
+      "mean_pairwise_token_jaccard": 0.7301587301587301
+    },
+    {
+      "question_id": "Q012",
+      "mode": "full_history",
+      "n_repeats": 3,
+      "identical_answers": false,
+      "mean_pairwise_token_jaccard": 0.7037037037037037
+    },
+    {
+      "question_id": "Q012",
+      "mode": "no_history",
+      "n_repeats": 3,
+      "identical_answers": false,
+      "mean_pairwise_token_jaccard": 1.0
+    },
+    {
+      "question_id": "Q012",
+      "mode": "selective_history",
+      "n_repeats": 3,
+      "identical_answers": false,
+      "mean_pairwise_token_jaccard": 0.5371549893842887
+    }
+  ],
+  "policy": "string equality + mean pairwise token Jaccard across the 3 repeats of each (question, mode)"
+}

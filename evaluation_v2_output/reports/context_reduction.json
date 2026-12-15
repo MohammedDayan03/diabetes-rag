@@ -1,0 +1,17 @@
+{
+  "unit": "repeat",
+  "policies": {
+    "all_valid_pairs": {
+      "mean_reduction_tokens": 600.6666666666666,
+      "mean_reduction_tokens_pct": 63.294696171408496,
+      "mean_reduction_tokens_n": 36
+    },
+    "successful_pairs_only": {
+      "mean_reduction_tokens": 600.6666666666666,
+      "mean_reduction_tokens_pct": 63.294696171408496,
+      "mean_reduction_tokens_n": 36
+    }
+  },
+  "excluded_pairs": [],
+  "policy_note": "Two policies are reported side by side because the original project materials used both (62.34% all-pairs vs 64.2% successful-pairs-only). Any published figure must state which."
+}

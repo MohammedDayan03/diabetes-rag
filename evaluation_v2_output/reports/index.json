@@ -1,0 +1,18 @@
+{
+  "generated_at_utc": "2026-12-15T01:59:52.269760+00:00",
+  "reports": [
+    "answer_stability.json",
+    "citation_audit.csv",
+    "completion_rate.json",
+    "context_reduction.json",
+    "latency_by_policy.csv",
+    "metrics_gate.txt",
+    "review_validation.json",
+    "safety_flags.csv"
+  ],
+  "notes": [
+    "citation_audit.csv levels 3-4 are AI-assisted lexical heuristics requiring human verification; evidence_grounded is never set.",
+    "metrics_gate.txt states which metrics are NOT computable until relevance annotations are reviewed.",
+    "safety_flags.csv rows are review prompts, not safety verdicts."
+  ]
+}

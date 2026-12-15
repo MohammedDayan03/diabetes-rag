@@ -30,9 +30,11 @@ Run it with the project virtualenv:
 from __future__ import annotations
 
 import asyncio
+import csv
 import json
 import os
 import re
+import sys
 import threading
 import time
 import traceback
@@ -49,9 +51,25 @@ from starlette.staticfiles import StaticFiles
 HERE = Path(__file__).resolve().parent            # website/
 PROJECT = HERE.parent                             # Rag med/
 DB_DIR = PROJECT / "diabetes_chroma_hf_clinical_clean_db"
+PATIENT_CSV = PROJECT / "diabetic_data.csv"
 
 OLLAMA_URL = os.environ.get("OLLAMA_URL", "http://127.0.0.1:11434")
 MODEL = os.environ.get("OLLAMA_MODEL", "gemma4:latest")
+
+# The patient panel reuses the evaluation's own field groups, exclusions and
+# dataset caveats so the web app injects exactly the context the study did.
+sys.path.insert(0, str(PROJECT))
+from evaluation_runner import (  # noqa: E402
+    DATASET_LIMITATIONS,
+    EXCLUDED_FIELDS,
+    FIELD_GROUPS,
+    _value_status,
+)
+
+PATIENT_FIELDS = tuple(
+    field for fields in FIELD_GROUPS.values() for field in fields
+)
+PATIENT_LIST_LIMIT = 500        # encounters returned to the drop-down
 
 # Same rules as app.py: context only, no invented facts, no individualised
 # prescribing, qualifications and warnings preserved.
@@ -80,6 +98,11 @@ Recent conversation (use it only to interpret follow-up questions; answer the
 latest question on its own from the context):
 {history}
 
+Patient context (a single administrative encounter record, not a verified
+clinical history — see its limitations; use it only when the question is
+about this person):
+{patient_context}
+
 Context:
 {context}
 
@@ -93,6 +116,82 @@ _chains = {}                 # model name -> built chain
 _chains_lock = threading.Lock()
 
 MODEL_RE = re.compile(r"^[A-Za-z0-9._/-]+(:[A-Za-z0-9._-]+)?$")
+
+# ── patient context store ──────────────────────────────────────────────
+# One lazy pass over diabetic_data.csv keeps adult diabetes encounters in
+# memory so the sidebar can offer them. Only eligible context fields are
+# kept; patient_nbr and the other identifiers in EXCLUDED_FIELDS are
+# dropped here, before anything reaches the browser or the model.
+
+_patients: dict[str, dict] = {}
+_patients_order: list[str] = []
+_patients_lock = threading.Lock()
+_patients_loaded = False
+_patients_error: str | None = None
+
+
+def _load_patients() -> None:
+    global _patients_loaded, _patients_error
+    with _patients_lock:
+        if _patients_loaded:
+            return
+        try:
+            found: dict[str, dict] = {}
+            order: list[str] = []
+            with PATIENT_CSV.open(newline="", encoding="utf-8-sig") as handle:
+                for row in csv.DictReader(handle):
+                    age_text = (row.get("age") or "").strip()
+                    match = re.fullmatch(r"\[(\d+)-(\d+)\)", age_text)
+                    if not match or int(match.group(1)) < 20:
+                        continue
+                    if not (row.get("diag_1") or "").startswith("250"):
+                        continue
+                    if (row.get("diabetesMed") or "").strip() != "Yes":
+                        continue
+                    encounter_id = (row.get("encounter_id") or "").strip()
+                    if not encounter_id or encounter_id in found:
+                        continue
+                    found[encounter_id] = {
+                        field: _value_status(row.get(field))
+                        for field in PATIENT_FIELDS
+                    }
+                    order.append(encounter_id)
+                    if len(order) >= PATIENT_LIST_LIMIT:
+                        break
+            _patients.update(found)
+            _patients_order.extend(order)
+        except Exception as exc:                 # surfaced via /api/patients
+            _patients_error = f"{type(exc).__name__}: {exc}"
+        finally:
+            _patients_loaded = True
+
+
+def _patient_label(encounter_id: str) -> str:
+    fields = _patients.get(encounter_id, {})
+    age = (fields.get("age") or {}).get("value") or "?"
+    gender = (fields.get("gender") or {}).get("value") or "?"
+    diag = (fields.get("diag_1") or {}).get("value") or "?"
+    return f"{encounter_id} · {age} · {gender} · diag {diag}"
+
+
+def _patient_context_block(encounter_id: str) -> str:
+    """Serialize one encounter the same way the evaluation runner did."""
+    fields = _patients.get(encounter_id)
+    if fields is None:
+        return ""
+    payload = {
+        "scope": "single_encounter",
+        "limitations": list(DATASET_LIMITATIONS),
+        "field_values": {
+            field: fields[field] for field in sorted(fields)
+        },
+    }
+    return json.dumps(payload, ensure_ascii=False, sort_keys=True)
+
+
+NO_PATIENT_CONTEXT = (
+    "No patient context was supplied for this question."
+)
 
 
 def build_chain(model: str):
@@ -149,6 +248,11 @@ def warm_up():
         print("[warm-up] RAG chain ready")
     except Exception as exc:
         print(f"[warm-up] failed: {exc}")
+    try:
+        _load_patients()
+        print(f"[warm-up] patient encounters loaded: {len(_patients_order)}")
+    except Exception as exc:
+        print(f"[warm-up] patient load failed: {exc}")
 
 
 def citation(doc):
@@ -212,6 +316,14 @@ async def api_ask(request: Request) -> JSONResponse:
             status_code=400,
         )
 
+    patient_id = str(payload.get("encounter_id") or "").strip()
+    if patient_id and patient_id not in _patients:
+        return JSONResponse(
+            {"ok": False, "error": "Unknown encounter_id."},
+            status_code=400,
+        )
+    patient_context = _patient_context_block(patient_id) or NO_PATIENT_CONTEXT
+
     try:
         chain = await asyncio.to_thread(get_chain, model)
     except Exception as exc:
@@ -226,7 +338,11 @@ async def api_ask(request: Request) -> JSONResponse:
         # Keep the event loop free: the local 8B model can take a while.
         response = await asyncio.to_thread(
             chain.invoke,
-            {"input": question, "history": format_history(payload.get("history"))},
+            {
+                "input": question,
+                "history": format_history(payload.get("history")),
+                "patient_context": patient_context,
+            },
         )
     except Exception as exc:
         traceback.print_exc()
@@ -287,6 +403,13 @@ async def api_ask_stream(request: Request) -> JSONResponse | StreamingResponse:
             {"ok": False, "error": "Invalid model name."}, status_code=400
         )
 
+    patient_id = str(payload.get("encounter_id") or "").strip()
+    if patient_id and patient_id not in _patients:
+        return JSONResponse(
+            {"ok": False, "error": "Unknown encounter_id."}, status_code=400
+        )
+    patient_context = _patient_context_block(patient_id) or NO_PATIENT_CONTEXT
+
     history = format_history(payload.get("history"))
 
     try:
@@ -306,7 +429,11 @@ async def api_ask_stream(request: Request) -> JSONResponse | StreamingResponse:
         sent = 0
         sources_sent = False
         try:
-            async for chunk in chain.astream({"input": question, "history": history}):
+            async for chunk in chain.astream({
+                "input": question,
+                "history": history,
+                "patient_context": patient_context,
+            }):
                 if isinstance(chunk, dict):
                     docs = chunk.get("context")
                     if docs is not None and not sources_sent:
@@ -456,6 +583,59 @@ async def api_health(_request: Request) -> JSONResponse:
     )
 
 
+async def api_patients(_request: Request) -> JSONResponse:
+    """Encounters the sidebar can offer as patient context."""
+    await asyncio.to_thread(_load_patients)
+    if _patients_error:
+        return JSONResponse(
+            {"ok": False, "error": f"Could not read the patient CSV: {_patients_error}"},
+            status_code=503,
+        )
+    return JSONResponse(
+        {
+            "ok": True,
+            "count": len(_patients_order),
+            "patients": [
+                {"encounter_id": eid, "label": _patient_label(eid)}
+                for eid in _patients_order
+            ],
+        }
+    )
+
+
+async def api_patient_detail(request: Request) -> JSONResponse:
+    """Full field breakdown for one encounter, grouped for display."""
+    encounter_id = request.path_params.get("encounter_id", "").strip()
+    await asyncio.to_thread(_load_patients)
+    fields = _patients.get(encounter_id)
+    if fields is None:
+        return JSONResponse(
+            {"ok": False, "error": "Unknown encounter_id."}, status_code=404
+        )
+
+    groups = {}
+    for group, members in FIELD_GROUPS.items():
+        groups[group] = [
+            {
+                "field": field,
+                "status": fields[field]["status"],
+                "value": fields[field]["value"],
+            }
+            for field in members
+            if field in fields
+        ]
+    return JSONResponse(
+        {
+            "ok": True,
+            "encounter_id": encounter_id,
+            "label": _patient_label(encounter_id),
+            "groups": groups,
+            "excluded_fields": list(EXCLUDED_FIELDS),
+            "limitations": list(DATASET_LIMITATIONS),
+        }
+    )
+
+
 static = StaticFiles(directory=str(HERE), html=True)
 
 app = Starlette(
@@ -465,6 +645,8 @@ app = Starlette(
         Route("/api/feedback", api_feedback, methods=["POST"]),
         Route("/api/health", api_health, methods=["GET"]),
         Route("/api/models", api_models, methods=["GET"]),
+        Route("/api/patients", api_patients, methods=["GET"]),
+        Route("/api/patients/{encounter_id}", api_patient_detail, methods=["GET"]),
         Mount("/", app=static, name="static"),
     ]
 )

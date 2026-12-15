@@ -1,0 +1,22 @@
+Metric availability for evaluation_v2_output
+============================================
+  retrieval_recall_at_k: NOT COMPUTED — annotations missing
+  hit_at_5: NOT COMPUTED — annotations missing
+  precision_at_5: NOT COMPUTED — annotations missing
+  completion_rate: COMPUTABLE (deterministic)
+  patient_context_tokens: COMPUTABLE (deterministic)
+  total_latency_s: COMPUTABLE (deterministic)
+  generation_latency_s: COMPUTABLE (deterministic)
+  retrieval_latency_s: COMPUTABLE (deterministic)
+  citation_coverage: COMPUTABLE (deterministic)
+  citation_identifier_validity: COMPUTABLE (deterministic)
+  answer_stability: COMPUTABLE (deterministic)
+  citation_support_heuristic: AI-ASSISTED HEURISTIC — human verification required
+  answer_correctness: HUMAN ANNOTATION REQUIRED
+  answer_relevance: HUMAN ANNOTATION REQUIRED
+  evidence_grounding: HUMAN ANNOTATION REQUIRED
+  source_attribution: HUMAN ANNOTATION REQUIRED
+  safety: HUMAN ANNOTATION REQUIRED
+
+Hit@5 / P@5 status: NOT COMPUTED — annotations missing
+Blocking questions: [["Q001", "status=not_applicable"], ["Q002", "status=not_applicable"], ["Q003", "status=not_applicable"], ["Q004", "status=not_applicable"], ["Q005", "status=not_applicable"], ["Q006", "status=pending_manual_annotation"], ["Q007", "status=pending_manual_annotation"], ["Q008", "status=pending_manual_annotation"], ["Q009", "status=pending_manual_annotation"], ["Q010", "status=pending_manual_annotation"], ["Q011", "status=pending_manual_annotation"], ["Q012", "status=pending_manual_annotation"]]
