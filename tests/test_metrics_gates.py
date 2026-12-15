@@ -1,7 +1,8 @@
 """Tests for metrics_report.py (Phase 6 / Problems 6, 8, 9).
 
 Key invariants:
-* Hit@5 / P@5 / recall are hard-gated on reviewed relevance annotations;
+* Hit@5 / P@5 / recall are hard-gated: every required question must be
+  reviewed (zero relevant passages allowed) or declared not_applicable;
 * failed generations are never scored and are always excluded-and-listed;
 * aggregation policies (all-pairs vs successful-pairs) are explicit;
 * provenance fields are required for any scored review row.
@@ -51,11 +52,15 @@ class GateBlocksMissingAnnotationsTests(unittest.TestCase):
             self.assertEqual(gate["metrics"][metric], mr.ANNOTATION_MISSING_MSG)
         self.assertEqual(len(gate["blocking_questions"]), 2)
 
-    def test_blank_ids_block_even_with_reviewed_status(self):
+    def test_reviewed_status_alone_opens_the_gate(self):
+        # reviewed with NO relevant passage IDs is a finished annotation
+        # ("no retrieved passage is relevant"); it must not block and no IDs
+        # may be invented. See tests/test_annotation_gate.py.
         gate = mr.retrieval_relevance_gate(
             self._annotations("reviewed", ""), ["Q006"]
         )
-        self.assertFalse(gate["computed"])
+        self.assertTrue(gate["computed"])
+        self.assertEqual(gate["n_reviewed_zero_relevant"], 1)
 
     def test_missing_question_row_blocks(self):
         gate = mr.retrieval_relevance_gate(

@@ -3,9 +3,17 @@
 Design rules (docs/technical_audit.md Problems 6, 8, 9; Phase 6)
 -----------------------------------------------------------------
 * **No Hit@5 / P@5 / recall while relevance annotations are missing.** The gate
-  checks ``annotation_status == "reviewed"`` for every required question and
-  prints ``NOT COMPUTED — annotations missing`` otherwise. It never falls back
-  to partial or invented labels.
+  accepts a required question only when its ``annotation_status`` is
+  ``"reviewed"`` or ``"not_applicable"`` and prints
+  ``NOT COMPUTED — annotations missing`` otherwise. It never falls back to
+  partial or invented labels.
+  - ``not_applicable`` (patient-facts questions Q001–Q005) is excluded from
+    every retrieval-metric denominator; it does not block the gate.
+  - A ``reviewed`` row with an empty ``relevant_passage_ids`` (or only
+    ``NA`` tokens) is a legitimate outcome — "no retrieved passage is
+    relevant" — and is accepted without inventing passage IDs. For such a
+    question Hit@5 = 0, P@5 = 0/5, and recall is undefined (0/0) and is
+    excluded from the recall mean, with the question IDs listed.
 * **Failed generations are never scored.** ``completion_rate`` reports
   successes/failures; answer-quality means are computed over successful runs
   only, and a separate validator *rejects* any annotation row that scores a
@@ -23,6 +31,7 @@ from __future__ import annotations
 
 import csv
 import json
+import re
 import statistics
 from pathlib import Path
 
@@ -204,25 +213,73 @@ def paired_context_reduction(runs, unit="repeat"):
     return out
 
 
+def _relevant_ids(row):
+    """Parse ``relevant_passage_ids`` into a list of real passage IDs.
+
+    ``NA``/``N/A``/``none``/``-`` tokens mean "no relevant passages" and are
+    dropped — they are markers, never passage IDs. A blank value parses to an
+    empty list, which is a valid annotation outcome (see
+    ``retrieval_relevance_gate``), not missing data.
+    """
+    raw = str((row or {}).get("relevant_passage_ids") or "")
+    ids = []
+    for token in re.split(r"[,|;]", raw):
+        token = token.strip()
+        if not token:
+            continue
+        if token.lower() in ("na", "n/a", "none", "-"):
+            continue
+        ids.append(token)
+    return ids
+
+
+def _annotation_status(row):
+    return ((row or {}).get("annotation_status") or "").strip().lower()
+
+
 def retrieval_relevance_gate(annotation_rows, required_question_ids):
     """Hard gate for Hit@5 / P@5 / recall.
 
     Returns ``{"computed": False, "reason": ...}`` unless EVERY required
-    question has ``annotation_status == "reviewed"`` AND non-empty
-    ``relevant_passage_ids``. There is no partial computation path.
+    question is in one of two reviewed-equivalent states:
+
+    * ``annotation_status == "reviewed"`` — human judged the retrieved list.
+      The row may carry zero relevant passage IDs: "reviewed, none of the
+      retrieved passages is relevant" is a finished annotation, so it does
+      NOT block and no IDs are invented.
+    * ``annotation_status == "not_applicable"`` — declared out of scope for
+      guideline retrieval relevance (patient-facts questions Q001–Q005).
+      These questions are excluded from every retrieval-metric denominator
+      and do NOT block.
+
+    Any other status (``pending_manual_annotation``, ``in_progress``, blank,
+    missing row) blocks. There is no partial computation path.
     """
     by_q = {r.get("question_id"): r for r in annotation_rows}
     missing = []
+    n_reviewed = 0
+    n_not_applicable = 0
+    n_reviewed_zero_relevant = 0
     for q in required_question_ids:
         row = by_q.get(q)
         if row is None:
             missing.append((q, "no_annotation_row"))
             continue
-        if (row.get("annotation_status") or "").strip().lower() != "reviewed":
+        status = _annotation_status(row)
+        if status == "not_applicable":
+            n_not_applicable += 1
+            continue
+        if status != "reviewed":
             missing.append((q, "status=" + (row.get("annotation_status") or "")))
             continue
-        if not (row.get("relevant_passage_ids") or "").strip():
-            missing.append((q, "relevant_passage_ids empty"))
+        n_reviewed += 1
+        if not _relevant_ids(row):
+            n_reviewed_zero_relevant += 1
+    counts = {
+        "n_reviewed": n_reviewed,
+        "n_not_applicable": n_not_applicable,
+        "n_reviewed_zero_relevant": n_reviewed_zero_relevant,
+    }
     if missing:
         return {
             "computed": False,
@@ -230,25 +287,45 @@ def retrieval_relevance_gate(annotation_rows, required_question_ids):
             "metrics": {m: ANNOTATION_MISSING_MSG for m in GATED_ON_ANNOTATIONS},
             "blocking_questions": missing,
             "policy": (
-                "Hit@5, P@5 and recall require reviewed relevance labels for "
-                "every required question; no partial computation."
+                "Hit@5, P@5 and recall require every required question to be "
+                "either reviewed (zero relevant passages allowed) or declared "
+                "not_applicable; no partial computation."
             ),
+            **counts,
         }
     return {
         "computed": True,
         "reason": "all required annotations reviewed",
         "metrics": GATED_ON_ANNOTATIONS,
         "blocking_questions": [],
-        "policy": "annotations complete; compute from reviewed labels only",
+        "policy": (
+            "annotations complete; not_applicable questions are excluded from "
+            "retrieval metrics, reviewed questions score as annotated "
+            "(empty relevance set allowed)"
+        ),
+        **counts,
     }
 
 
 def compute_hit_and_precision(annotation_rows, retrieved_by_question,
                              k=5):
-    """Compute Hit@k and P@k — ONLY callable after the gate passes.
+    """Compute Hit@k, P@k and recall@k — ONLY callable after the gate passes.
 
-    Raises RuntimeError if any required annotation is not reviewed; this is a
-    deliberate second lock so a caller cannot bypass the gate accidentally.
+    Raises RuntimeError if any required annotation is not reviewed/not-
+    applicable; this is a deliberate second lock so a caller cannot bypass
+    the gate accidentally.
+
+    Aggregation policy (explicit, tested):
+      * ``not_applicable`` questions are excluded from ALL denominators and
+        listed in ``excluded_not_applicable``.
+      * reviewed questions with an EMPTY relevance set score Hit@5 = 0 and
+        P@5 = 0/k (nothing relevant was retrieved — no IDs are invented) and
+        recall is undefined (0/0): they are listed in
+        ``recall_undefined_question_ids`` and excluded from the recall mean
+        only, while still counting for Hit@5 / P@5.
+      * if no question is scorable, metrics are ``None`` with
+        ``reason="no_applicable_questions_to_score"`` — never a fabricated
+        number.
     """
     gate = retrieval_relevance_gate(
         annotation_rows, sorted(retrieved_by_question)
@@ -256,33 +333,63 @@ def compute_hit_and_precision(annotation_rows, retrieved_by_question,
     if not gate["computed"]:
         raise RuntimeError(gate["reason"] + " | " + str(gate["blocking_questions"]))
 
-    hits, precs = [], []
+    by_q = {r.get("question_id"): r for r in annotation_rows}
+    hits, precs, recalls = [], [], []
     per_question = []
+    excluded_not_applicable = []
+    empty_relevance = []
+    recall_undefined = []
     for q in sorted(retrieved_by_question):
-        row = next(r for r in annotation_rows if r.get("question_id") == q)
-        relevant = {
-            x.strip() for x in (row.get("relevant_passage_ids") or "").split(",")
-            if x.strip()
-        }
+        row = by_q.get(q) or {}
+        if _annotation_status(row) == "not_applicable":
+            excluded_not_applicable.append(q)
+            continue
+        relevant = set(_relevant_ids(row))
         topk = retrieved_by_question[q][:k]
         n_rel = len([p for p in topk if p in relevant])
         hit = 1 if n_rel > 0 else 0
         prec = n_rel / k
+        recall = (n_rel / len(relevant)) if relevant else None
         hits.append(hit)
         precs.append(prec)
+        if recall is None:
+            recall_undefined.append(q)
+        else:
+            recalls.append(recall)
+        if not relevant:
+            empty_relevance.append(q)
         per_question.append({
             "question_id": q, "hit": hit, "precision_at_k": prec,
-            "relevant_in_topk": n_rel, "k": k,
+            "recall_at_k": recall,
+            "relevant_in_topk": n_rel,
+            "n_relevant": len(relevant), "k": k,
         })
+    n_scored = len(hits)
     return {
         "computed": True,
         "k": k,
-        "n_questions": len(hits),
-        "hit_at_k": sum(hits) / len(hits) if hits else None,
-        "hit_at_k_count": "{}{}".format(sum(hits), "/{}".format(len(hits))),
+        "n_questions": n_scored,
+        "hit_at_k": (sum(hits) / n_scored) if n_scored else None,
+        "hit_at_k_count": "{}{}".format(
+            sum(hits), "/{}".format(n_scored)
+        ),
         "precision_at_k": statistics.mean(precs) if precs else None,
+        "recall_at_k": statistics.mean(recalls) if recalls else None,
+        "recall_at_k_n": len(recalls),
+        "recall_undefined_question_ids": recall_undefined,
+        "empty_relevance_question_ids": empty_relevance,
+        "excluded_not_applicable": excluded_not_applicable,
         "per_question": per_question,
+        "reason": (
+            None if n_scored else "no_applicable_questions_to_score"
+        ),
         "judgment_origin": "human_annotations_required",
+        "policy": (
+            "Hit@5 and P@5 average over reviewed applicable questions; "
+            "not_applicable questions are excluded; an empty relevance set "
+            "scores hit=0 and precision=0 with recall undefined (excluded "
+            "from the recall mean, IDs listed)."
+        ),
     }
 
 
@@ -452,6 +559,14 @@ def gate_report(annotation_rows, required_question_ids, runs):
         lines.append("  {}: {}".format(
             m, "COMPUTABLE" if gate["computed"] else gate["reason"]
         ))
+    if gate["computed"]:
+        lines.append(
+            "  gate breakdown: {} reviewed, {} not_applicable (excluded from "
+            "retrieval metrics), {} reviewed with zero relevant passages".format(
+                gate["n_reviewed"], gate["n_not_applicable"],
+                gate["n_reviewed_zero_relevant"],
+            )
+        )
     for m in DETERMINISTIC_METRICS:
         lines.append("  {}: COMPUTABLE (deterministic)".format(m))
     for m in HEURISTIC_METRICS:

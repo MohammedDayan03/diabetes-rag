@@ -561,11 +561,13 @@ def _recall_annotation_status(annotations, case_ids):
         if (annotations.get(question_id) or {}).get("annotation_status")
         != "not_applicable"
     ]
+    # A reviewed row counts even with zero relevant IDs: "reviewed, none
+    # relevant" is a finished annotation (recall is then undefined per
+    # _recall_at_k, which is reported as an excluded undefined recall).
     reviewed = [
         annotation
         for annotation in applicable
         if annotation.get("annotation_status") == "reviewed"
-        and _parse_relevant_ids(annotation.get("relevant_passage_ids"))
     ]
     if applicable and len(reviewed) == len(applicable):
         return "completed_from_researcher_annotations"
@@ -791,17 +793,64 @@ def _write_manual_review(path, runs):
             })
 
 
+def _load_corpus_manifest(path, metadata):
+    """Load the ACTUAL corpus manifest for summary reporting.
+
+    Prefers ``pdf_corpus_manifest.json`` sitting next to the summary (the
+    file the run itself wrote), then a full manifest embedded in metadata
+    (how the original notebook run passed it). Returns ``None`` when neither
+    exists so the summary reports "not recorded" instead of inventing 0s.
+    """
+    manifest_path = Path(path).parent / "pdf_corpus_manifest.json"
+    if manifest_path.exists():
+        try:
+            with manifest_path.open(encoding="utf-8") as fh:
+                loaded = json.load(fh)
+            if isinstance(loaded, dict) and loaded.get("sources") is not None:
+                return loaded
+        except (OSError, ValueError):
+            pass
+    embedded = metadata.get("pdf_corpus") or {}
+    if embedded.get("source_count") and isinstance(embedded.get("sources"), list):
+        return embedded
+    return None
+
+
+def _fmt_count(value):
+    """Thousands-separated count, or a 'not recorded' marker for None."""
+    if value is None:
+        return "not recorded (pdf_corpus_manifest.json unavailable)"
+    if isinstance(value, bool):
+        return str(value)
+    if isinstance(value, int):
+        return "{:,}".format(value)
+    return str(value)
+
+
 def _write_summary(path, metadata, runs, modes):
-    pdf_corpus = metadata.get("pdf_corpus") or {}
-    pdf_sources = pdf_corpus.get("sources") or []
-    no_text_sources = sum(
-        source.get("status") == "no_extractable_text"
-        for source in pdf_sources
+    manifest = _load_corpus_manifest(path, metadata)
+    pdf_sources = (manifest or {}).get("sources") or []
+    source_count = manifest.get("source_count") if manifest else None
+    supplemental = (
+        manifest.get("supplemental_passage_count") if manifest else None
     )
-    page_extraction_errors = sum(
-        len(source.get("page_extraction_errors") or [])
-        for source in pdf_sources
+    base = manifest.get("base_passage_count") if manifest else None
+    combined = manifest.get("combined_passage_count") if manifest else None
+    empty_pages = (
+        sum(len(source.get("empty_pages") or []) for source in pdf_sources)
+        if manifest else None
     )
+    no_text_sources = [
+        source.get("source_filename") or "?"
+        for source in pdf_sources
+        if source.get("status") == "no_extractable_text"
+    ]
+    extraction_errors = [
+        (source.get("source_filename") or "?",
+         error.get("page"), error.get("error_kind") or "unknown")
+        for source in pdf_sources
+        for error in (source.get("page_extraction_errors") or [])
+    ]
     full_tokens = {
         (run["question_id"], run["repeat_index"]): run.get(
             "patient_context_tokens"
@@ -876,16 +925,27 @@ def _write_summary(path, metadata, runs, modes):
         "- Cases: {}".format(metadata["case_count"]),
         "- Encounter scope: one encounter; no visit chronology was available.",
         "- Selective method: transparent keyword-to-field-group rules.",
-        "- PDF source files considered: {}".format(
-            (metadata.get("pdf_corpus") or {}).get("source_count", "")
+        "- PDF source files considered: {}".format(_fmt_count(source_count)),
+        "- Supplemental PDF passages: {}".format(_fmt_count(supplemental)),
+        "- Combined passages: {} ({} base + {} supplemental)".format(
+            _fmt_count(combined), _fmt_count(base), _fmt_count(supplemental)
         ),
-        "- Supplemental PDF passages: {}".format(
-            pdf_corpus.get("supplemental_passage_count", "")
-        ),
+        "- Empty pages across sources: {}".format(_fmt_count(empty_pages)),
         "- PDF source scope: all supplied files, including textbooks and educational resources; this is broader than a guideline-only corpus.",
-        "- PDFs with no extractable text: {}; page extraction errors: {}. No OCR was performed; see `pdf_corpus_manifest.json`.".format(
-            no_text_sources,
-            page_extraction_errors,
+        "- PDFs with no extractable text: {}{}".format(
+            _fmt_count(len(no_text_sources)) if manifest
+            else _fmt_count(None),
+            (" — " + "; ".join(no_text_sources)) if no_text_sources else "",
+        ),
+        "- Page extraction errors: {}{}. No OCR was performed; see `pdf_corpus_manifest.json`.".format(
+            _fmt_count(len(extraction_errors)) if manifest
+            else _fmt_count(None),
+            (" — " + "; ".join(
+                "{} page {}: {}".format(filename, page, kind)
+                for filename, page, kind in extraction_errors
+            )) if extraction_errors else (
+                "" if not manifest else " (none recorded in the manifest)"
+            ),
         ),
         "- Token counts: Ollama `prompt_eval_count`; isolated patient-context probes are reported separately from full-prompt counts.",
         "",

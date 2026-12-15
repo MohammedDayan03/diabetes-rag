@@ -30,9 +30,14 @@ document.** Every label must be entered by a named human annotator.
    when (`annotated_at_utc`, ISO-8601), what origin
    (`judgment_origin=human`), and status.
 5. **Metrics stay gated.** Hit@5, P@5 and recall are computed only after
-   `annotation_status=reviewed` with non-empty `relevant_passage_ids` for
-   *every* required question — `metrics_report.retrieval_relevance_gate`
-   enforces this and prints `NOT COMPUTED — annotations missing` otherwise.
+   *every* required question is either `annotation_status=reviewed` **or**
+   `annotation_status=not_applicable` —
+   `metrics_report.retrieval_relevance_gate` enforces this and prints
+   `NOT COMPUTED — annotations missing` otherwise. A `reviewed` row may carry
+   **zero** relevant passage IDs: "reviewed, none of the retrieved passages is
+   relevant" is a finished annotation and must never be blocked or repaired
+   with invented IDs (reconciled 2026-12-15 with the NA procedure below;
+   `tests/test_annotation_gate.py` pins this).
 
 ## 2. Two annotation tracks
 
@@ -46,8 +51,8 @@ the template directly).
 | Column | Who fills it | Rules |
 |---|---|---|
 | `question_id`, `question` | copied from run output | do not edit |
-| `relevant_passage_ids` | annotator | comma-separated `chunk_id`s **that actually appear in that question's retrieved list** (see `results_per_case.json` → `retrieved_passage_ids`). Use `NA` if the question is not applicable (patient-facts questions Q001–Q005 in the original design) |
-| `annotation_status` | annotator | `pending_manual_annotation` → `in_progress` → `reviewed`. Only `reviewed` opens the metric gate |
+| `relevant_passage_ids` | annotator | comma-separated `chunk_id`s **that actually appear in that question's retrieved list** (see `results_per_case.json` → `retrieved_passage_ids`). Leave **blank** (or write `NA`) when none of the retrieved passages is relevant — a legitimate finished judgment for missing-information questions (Q008–Q011). Never invent IDs to fill the cell |
+| `annotation_status` | annotator | `pending_manual_annotation` → `in_progress` → `reviewed`, **or** `not_applicable` for questions outside guideline-retrieval scope (patient-facts Q001–Q005 only). Both `reviewed` and `not_applicable` open the metric gate; everything else blocks |
 | `annotator_id` | annotator | stable ID or pseudonym (e.g. `ANN-01`); never blank on a reviewed row |
 | `annotated_at_utc` | annotator | ISO-8601 UTC timestamp |
 | `annotation_source` | annotator | e.g. `human_manual_review` |
@@ -68,6 +73,24 @@ the template directly).
 
    Only if the gate reports `COMPUTABLE` for `hit_at_5` / `precision_at_5`
    may `mr.compute_hit_and_precision(...)` be called (it raises otherwise).
+
+### Metrics when annotations are complete (empty-relevance-set policy)
+
+Reconciled 2026-12-15 (gates: `metrics_report.retrieval_relevance_gate` /
+`compute_hit_and_precision`; pinned by `tests/test_annotation_gate.py`):
+
+| Annotation state | Gate | Effect on Hit@5 / P@5 / recall |
+|---|---|---|
+| `reviewed`, ≥1 relevant ID | open | scored normally: hit = 1 if any gold in top-5, precision = hits/5, recall = retrieved∩gold / \|gold\| |
+| `reviewed`, **zero** relevant IDs (blank or `NA`) | open | **Hit@5 = 0**, **P@5 = 0/5**; **recall undefined (0/0)** — excluded from the recall mean and listed in `recall_undefined_question_ids`; the question still counts for Hit/P |
+| `not_applicable` (Q001–Q005 patient facts) | open | excluded from **all** denominators, listed in `excluded_not_applicable`; never blocks guideline metrics |
+| `pending_manual_annotation` / `in_progress` / missing row | **closed** | `NOT COMPUTED — annotations missing`; blocking question IDs listed. No partial computation, no fallback, no invented IDs |
+| all required questions `not_applicable` | open | metrics `None`, `reason=no_applicable_questions_to_score` — never a fabricated number |
+
+`compute_hit_and_precision` reports `excluded_not_applicable`,
+`empty_relevance_question_ids`, `recall_undefined_question_ids`,
+`recall_at_k_n` (the n the recall mean was taken over), and `per_question`
+rows where `n_relevant=0` is visible.
 
 ### Track B — Answer quality (correctness / relevance / grounding / attribution / safety)
 

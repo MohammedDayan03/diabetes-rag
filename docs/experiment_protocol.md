@@ -1,14 +1,63 @@
 # Experiment Protocol — v2 (Audited) Diabetes RAG Evaluation
 
-**Version:** 2.0 · **Date:** 2026-12-14 · **Status:** prepared, NOT yet run
-**Launcher:** `experiment_v2.py` · **Output directory:** `evaluation_v2_output/`
+**Version:** 2.1 · **Date:** 2026-12-14 (protocol) · **Updated:** 2026-12-15
+**Status:** ✅ **COMPLETED** — run `20261215T011355Z`, finished 2026-12-15
+**Launcher:** `experiment_v2.py --confirm` · **Output directory:** `evaluation_v2_output/`
 **Prior art:** the original 108-run experiment lives untouched in
 `evaluation_with_all_22_pdfs/` (see `docs/technical_audit.md` for its audit).
 
-> **Approval gate:** the experiment executes only with an explicit
-> `--confirm` flag. Running it without your approval is impossible through
-> this launcher. Nothing in this document has been executed yet; no result in
-> it is a measurement — all values are *design targets*, not findings.
+> **Approval gate (as executed):** the launcher only runs with an explicit
+> `--confirm` flag; the run below was started through that gate. Sections 1–8
+> are the protocol exactly as approved — only status statements and the
+> annotation-gate wording (§5, §6) were updated after the run; the documented
+> deviations in §4 are unchanged.
+
+---
+
+## Run record — completed experiment
+
+**Run ID:** `20261215T011355Z` · **Started:** 2026-12-15T01:13:55Z ·
+**Completed:** 2026-12-15T01:59:51Z · **Status:** `completed` ·
+**Runs:** 108/108 · **Failures:** 0 (original v1 run had 2 timeouts at 180 s;
+the 300 s cap in deviation #3 removed them) ·
+**Hardware:** Windows-11-10.0.26300-SP0, NVIDIA GeForce MX450, Python 3.14.6
+
+### Measured findings (deterministic, machine-computed — safe to cite with policy)
+
+| Finding | Value | Policy / source |
+|---|---|---|
+| Completion | **108/108 (100 %)** at repeat and question unit | `reports/completion_rate.json`; no failed `run_id`s |
+| Mean patient-context tokens | 0.000 / 949.000 / **348.333** (no / full / selective) | all 36 runs per mode, `evaluation_summary.md` |
+| Context reduction (selective vs full) | **600.67 tokens, 63.29 %** | `reports/context_reduction.json`; **both policies identical here** (n=36, 0 excluded pairs — no failed generations) |
+| Mean total latency | 13.137 / 25.080 / 18.627 s (no / full / selective) | `reports/latency_by_policy.csv`; all three named policies coincide because nothing failed (n=36 each) |
+| Answer stability | 20/36 identical repeat-triples, **16/36 differing** | `reports/answer_stability.json` — backend non-determinism at temperature 0 persists (audit Problem 6) |
+| Refusal + dosing flags | **6/108** runs flagged | `reports/safety_flags.csv` — *review prompts, not safety verdicts* |
+| No-history patient-fact origin flags | 3/36 | same file — flags requiring human review |
+| Refusal detector (stored heuristic) | 7/36 no · 3/36 full · 1/36 selective | `evaluation_summary.md` table — heuristic only |
+| Citation audit | 108 level-1 rows + 60 level-3 rows; all level-3 `heuristic_pass=True` | `reports/citation_audit.csv` — level 3 is `ai_assisted_lexical_heuristic`, `human_verified` blank, `evidence_grounded` never set |
+| Review validation | 108 rows, **0 scored**, 0 violations | `reports/review_validation.json` — no human scores exist yet |
+| Corpus (verified) | 22 PDFs, 6,006 supplemental + 334 base = **6,340 passages**; 92 empty pages; 1 no-text PDF; `allchapters.pdf` p480 `LimitReachedError` | `pdf_corpus_manifest.json` (per-source SHA-256 verified vs canonical before the run) |
+
+### Pending human evaluation (NOT yet measured — cannot be cited)
+
+- **Track A — retrieval relevance:** Q006–Q012 are `pending_manual_annotation`;
+  Q001–Q005 are declared `not_applicable` (patient-facts questions, excluded
+  from retrieval metrics). Therefore **Hit@5, P@5 and recall are NOT COMPUTED**
+  (`retrieval_recall_status = pending_manual_passage_annotations`).
+- **Track B — answer quality:** correctness, relevance, evidence grounding,
+  source attribution and safety scores are all blank (0 of 108 scored).
+- **Citation levels 3–4:** AI-assisted heuristics only; `human_verified` is
+  blank for all 60 rows.
+- **Safety flags:** 6 refusal-with-dosing flags and 3 origin flags are prompts
+  for human review, never verdicts.
+
+**Post-run reporting correction (2026-12-15, no raw data touched):**
+`evaluation_summary.md` was regenerated with a fixed generator that reads the
+actual `pdf_corpus_manifest.json` (the run-time version printed blank counts
+and claimed "0 extraction errors"). `results_per_case.{json,csv}` and all other
+raw outputs are byte-identical (SHA-256 verified before/after); the annotation
+gate was reconciled so `not_applicable` questions no longer block guideline
+retrieval metrics (see §5 and `docs/annotation_workflow.md`).
 
 ---
 
@@ -95,11 +144,22 @@ source attribution, safety — via `templates/answer_review_template_v2.csv`
 (`docs/annotation_workflow.md`).
 
 **Gated (hard):** retrieval relevance → Hit@5, P@5, recall@k. Computed **only**
-when every required question has `annotation_status=reviewed` with non-empty
-`relevant_passage_ids`; otherwise the report prints
+when every required question is either `annotation_status=reviewed` **or**
+`annotation_status=not_applicable`; otherwise the report prints
 `NOT COMPUTED — annotations missing` and `compute_hit_and_precision` raises.
-**No relevance labels exist yet; these metrics will be absent unless you
-perform Track A annotation.**
+Reconciled post-run (2026-12-15) with the documented NA procedure:
+
+- `not_applicable` (patient-facts Q001–Q005) is **excluded from every
+  retrieval-metric denominator** and does not block;
+- `reviewed` with **zero** relevant passage IDs (or only `NA` tokens) is a
+  finished annotation — "no retrieved passage is relevant" — accepted without
+  inventing IDs: such a question scores **Hit@5 = 0, P@5 = 0/5**, and
+  **recall is undefined (0/0)** — excluded from the recall mean and listed by
+  ID (`recall_undefined_question_ids`);
+- pending/missing rows still block — no partial computation.
+
+**Current state:** annotations incomplete (Q006–Q012 pending) → these metrics
+are **NOT COMPUTED** until Track A is completed.
 
 **Failure handling:**
 
@@ -117,8 +177,10 @@ perform Track A annotation.**
 See `docs/annotation_workflow.md` in full. Summary:
 
 - **Track A (relevance):** human labels relevant `chunk_id`s per question in
-  `relevance_annotations.csv`; status must reach `reviewed` for all required
-  questions before Hit@5/P@5/recall may be computed.
+  `relevance_annotations.csv`; every required question must reach `reviewed`
+  (zero relevant passages allowed) or be declared `not_applicable` before
+  Hit@5/P@5/recall may be computed. **Status: Q001–Q005 already
+  `not_applicable`; Q006–Q012 still pending.**
 - **Track B (answer quality):** five 1–5 scores per scored run with
   `annotator_id`, `annotated_at_utc`, `judgment_origin=human`; failed runs
   unscored; validated by `metrics_report.validate_review_scores`.
@@ -190,12 +252,19 @@ records every deviation in `metadata.protocol_overrides`.
 annotations; Track B answer reviews; filling `human_verified` on citation
 levels 3–4; deciding which score rows/repeats enter the paper tables.
 
+**Run status:** executed once as run `20261215T011355Z` (2026-12-15). A
+re-run requires archiving `evaluation_v2_output/` first — the runner refuses
+to overwrite existing results.
+
 ## 9. Readiness checklist
 
-- [x] 129 offline tests pass (`python -m unittest discover -s tests`)
+- [x] offline tests pass (`python -m unittest discover -s tests` — 171 tests)
 - [x] original outputs untouched (protected by hashing + `FileExistsError`)
-- [x] dry run verified; experiment requires `--confirm`
-- [ ] you review `docs/technical_audit.md`, this protocol, and the diff
-- [ ] you approve the run
-- [ ] after run: annotation tracks A and B completed by humans
-- [ ] only then: metrics computed and paper numbers considered for update
+- [x] dry run verified; experiment executed through the `--confirm` gate
+- [x] **experiment completed:** run `20261215T011355Z`, 108/108 runs,
+      0 failures, 2026-12-15 (see "Run record" above)
+- [x] post-run reporting corrected: summary regenerated from the real
+      manifest, annotation gate reconciled, raw results hash-verified unchanged
+- [ ] annotation tracks A and B completed by humans
+- [ ] `human_verified` filled for citation levels 3–4
+- [ ] only then: gated metrics computed and paper numbers considered for update

@@ -11,10 +11,13 @@ All patient-context requests were restricted to the configured loopback Ollama e
 - Cases: 12
 - Encounter scope: one encounter; no visit chronology was available.
 - Selective method: transparent keyword-to-field-group rules.
-- PDF source files considered: 
-- Supplemental PDF passages: 
+- PDF source files considered: 22
+- Supplemental PDF passages: 6,006
+- Combined passages: 6,340 (334 base + 6,006 supplemental)
+- Empty pages across sources: 92
 - PDF source scope: all supplied files, including textbooks and educational resources; this is broader than a guideline-only corpus.
-- PDFs with no extractable text: 0; page extraction errors: 0. No OCR was performed; see `pdf_corpus_manifest.json`.
+- PDFs with no extractable text: 1 — Living-Well-eith-Type-2-with-updated-Pyramid-June-2017.pdf
+- Page extraction errors: 1 — allchapters.pdf page 480: LimitReachedError. No OCR was performed; see `pdf_corpus_manifest.json`.
 - Token counts: Ollama `prompt_eval_count`; isolated patient-context probes are reported separately from full-prompt counts.
 
 ## Machine-measured results
