@@ -92,6 +92,15 @@ Reconciled 2026-12-15 (gates: `metrics_report.retrieval_relevance_gate` /
 `recall_at_k_n` (the n the recall mean was taken over), and `per_question`
 rows where `n_relevant=0` is visible.
 
+**Completeness lock:** pass the expected question set explicitly as
+`required_question_ids` (e.g. every `question_id` in `results_per_case.json`).
+The gate is evaluated against that set — a **pending** question omitted from
+`retrieved_by_question` still blocks — and a **reviewed** question missing
+from `retrieved_by_question` raises `RuntimeError` instead of silently
+shrinking the denominators. Keys outside the required set raise too. The
+`None` default (inferred = annotations ∪ retrieval) exists only for simple
+callers and cannot see a question absent from both inputs.
+
 ### Track B — Answer quality (correctness / relevance / grounding / attribution / safety)
 
 **File to copy:** `templates/answer_review_template_v2.csv`

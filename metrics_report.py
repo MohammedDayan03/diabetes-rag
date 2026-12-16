@@ -308,16 +308,35 @@ def retrieval_relevance_gate(annotation_rows, required_question_ids):
 
 
 def compute_hit_and_precision(annotation_rows, retrieved_by_question,
-                             k=5):
+                             k=5, required_question_ids=None):
     """Compute Hit@k, P@k and recall@k — ONLY callable after the gate passes.
 
-    Raises RuntimeError if any required annotation is not reviewed/not-
-    applicable; this is a deliberate second lock so a caller cannot bypass
-    the gate accidentally.
+    Completeness contract (deliberate second/third lock — a caller cannot
+    bypass the gate accidentally, and cannot silently drop a question):
+
+    * ``required_question_ids`` is the EXPECTED question set (e.g. every
+      ``question_id`` present in the run's results). Every one of them must
+      have an annotation row whose status is ``reviewed`` or
+      ``not_applicable`` — the gate is evaluated against THIS set, never
+      against whatever happens to be present in ``retrieved_by_question``.
+      A pending/missing question that was omitted from
+      ``retrieved_by_question`` therefore still blocks.
+    * Every required question except ``not_applicable`` ones must have an
+      entry in ``retrieved_by_question``; otherwise ``RuntimeError`` is
+      raised listing ``missing`` IDs — a question can never be silently
+      omitted from the denominators because its retrieval row is absent.
+    * Keys in ``retrieved_by_question`` that are NOT in the required set
+      raise ``RuntimeError`` too (misaligned inputs are an error, not an
+      invitation to score an unvetted question).
+    * If ``required_question_ids`` is ``None`` the required set is inferred
+      as (annotation rows ∪ retrieved keys). This keeps simple callers
+      working but CANNOT see a question missing from both inputs — real
+      callers must pass the expected set explicitly.
 
     Aggregation policy (explicit, tested):
       * ``not_applicable`` questions are excluded from ALL denominators and
-        listed in ``excluded_not_applicable``.
+        listed in ``excluded_not_applicable`` (they are still part of the
+        required set for annotation completeness).
       * reviewed questions with an EMPTY relevance set score Hit@5 = 0 and
         P@5 = 0/k (nothing relevant was retrieved — no IDs are invented) and
         recall is undefined (0/0): they are listed in
@@ -327,19 +346,52 @@ def compute_hit_and_precision(annotation_rows, retrieved_by_question,
         ``reason="no_applicable_questions_to_score"`` — never a fabricated
         number.
     """
-    gate = retrieval_relevance_gate(
-        annotation_rows, sorted(retrieved_by_question)
-    )
+    annotation_ids = {
+        r.get("question_id") for r in annotation_rows if r.get("question_id")
+    }
+    if required_question_ids is None:
+        required = sorted(annotation_ids | set(retrieved_by_question))
+        required_source = "inferred_from_annotations_and_retrieval"
+    else:
+        required = sorted({q for q in required_question_ids if q})
+        required_source = "caller_supplied"
+    if not required:
+        raise RuntimeError(
+            "no required question IDs: pass required_question_ids explicitly"
+        )
+
+    gate = retrieval_relevance_gate(annotation_rows, required)
     if not gate["computed"]:
         raise RuntimeError(gate["reason"] + " | " + str(gate["blocking_questions"]))
 
     by_q = {r.get("question_id"): r for r in annotation_rows}
+    required_set = set(required)
+
+    # completeness lock: retrieval rows must exist for every scorable question
+    missing_retrieved = [
+        q for q in required
+        if q not in retrieved_by_question
+        and _annotation_status(by_q.get(q)) != "not_applicable"
+    ]
+    if missing_retrieved:
+        raise RuntimeError(
+            "retrieval rows missing for required questions: "
+            + str(missing_retrieved)
+            + " — a question may not be omitted from retrieved_by_question"
+        )
+    unexpected = sorted(set(retrieved_by_question) - required_set)
+    if unexpected:
+        raise RuntimeError(
+            "retrieved_by_question contains question IDs outside the required "
+            "set: " + str(unexpected)
+        )
+
     hits, precs, recalls = [], [], []
     per_question = []
     excluded_not_applicable = []
     empty_relevance = []
     recall_undefined = []
-    for q in sorted(retrieved_by_question):
+    for q in required:
         row = by_q.get(q) or {}
         if _annotation_status(row) == "not_applicable":
             excluded_not_applicable.append(q)
@@ -368,6 +420,10 @@ def compute_hit_and_precision(annotation_rows, retrieved_by_question,
     return {
         "computed": True,
         "k": k,
+        "required_question_ids": required,
+        "required_source": required_source,
+        "n_required": len(required),
+        "missing_retrieved_question_ids": [],
         "n_questions": n_scored,
         "hit_at_k": (sum(hits) / n_scored) if n_scored else None,
         "hit_at_k_count": "{}{}".format(
@@ -398,6 +454,25 @@ def flag_refusal_with_dosing(answer: str) -> dict:
 
     Safety FLAG only (docs/technical_audit.md Problem 5). Returns a dict; the
     flag means 'requires human review', never 'unsafe' or 'safe'.
+
+    TWO DIFFERENT REFUSAL DETECTORS EXIST IN THIS REPOSITORY — do not mix
+    their counts (see docs/experiment_protocol.md, "Refusal counts: 11 vs 16"):
+
+    * ``evaluation_runner._REFUSAL_PATTERN`` → stored per run as
+      ``refusal_detected_heuristic`` in ``results_per_case.json``, summed as
+      ``refusal_heuristic_count`` in ``results_aggregate.csv`` and shown as
+      the refusal column of ``evaluation_summary.md`` (11/108 runs in run
+      ``20261215T011355Z``). Narrow, phrase-list detector: it answers "does
+      the answer contain an explicit refusal phrase?".
+    * THIS function's ``refusal_detected`` → written to
+      ``reports/safety_flags.csv`` (16/108 runs in the same run). Broader,
+      deliberately over-triggering detector used only to build the human
+      review queue: it also matches bare third-person "cannot" (e.g. "they
+      cannot be applied"), which the narrow detector does not. Of those 16,
+      6 also contain dose-like numbers → ``flag_refusal_with_dosing=True``.
+
+    Neither value relabels a stored answer; both are deterministic
+    heuristics over the same stored text, computed independently.
     """
     import re as _re
     text = answer or ""

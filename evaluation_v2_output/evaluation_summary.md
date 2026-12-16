@@ -30,7 +30,7 @@ All patient-context requests were restricted to the configured loopback Ollama e
 
 Citation validity checks whether labels in an answer map to passages supplied to the model; it does not assess evidence support.
 Total latency is retrieval plus context construction plus generation; token probes and the non-patient warm-up are excluded.
-A refusal phrase detector is a heuristic only. Per-run failures and detected refusals are retained in the raw results.
+Two refusal heuristics exist and are not interchangeable: `refusal_detected_heuristic` in the raw results (narrow phrase list — summed as the refusal column above and as `refusal_heuristic_count` in `results_aggregate.csv`) and the broader `refusal_detected` review-queue detector in `reports/safety_flags.csv`. Both are deterministic heuristics over the stored answers, never verdicts; answers are never relabelled. Per-run failures and detected refusals are retained in the raw results.
 Recall@k is blank until relevant passage IDs are manually annotated and marked `reviewed` in `relevance_annotations.csv`.
 
 ## Human review still required

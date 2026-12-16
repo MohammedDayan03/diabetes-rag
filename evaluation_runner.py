@@ -161,6 +161,14 @@ _FIELD_TO_GROUP = {
     for field in fields
 }
 _CITATION_PATTERN = re.compile(r"\[(S\d+)\]")
+# AGGREGATE refusal detector (the narrow one). Stored per run as
+# `refusal_detected_heuristic` in results_per_case.json, summed into
+# `refusal_heuristic_count` (results_aggregate.csv) and the refusal column of
+# evaluation_summary.md — 11/108 runs in run 20261215T011355Z.
+# NOT interchangeable with metrics_report.flag_refusal_with_dosing(...).refusal_detected
+# (the broader detector behind reports/safety_flags.csv — 16/108 runs in the
+# same run). See docs/experiment_protocol.md, "Refusal counts: 11 vs 16".
+# This constant is only read at run time; stored raw flags are never recomputed.
 _REFUSAL_PATTERN = re.compile(
     r"\b(i cannot|i can't|cannot determine|not enough information|"
     r"insufficient information|not specified|unable to provide|"
@@ -975,7 +983,7 @@ def _write_summary(path, metadata, runs, modes):
         "",
         "Citation validity checks whether labels in an answer map to passages supplied to the model; it does not assess evidence support.",
         "Total latency is retrieval plus context construction plus generation; token probes and the non-patient warm-up are excluded.",
-        "A refusal phrase detector is a heuristic only. Per-run failures and detected refusals are retained in the raw results.",
+        "Two refusal heuristics exist and are not interchangeable: `refusal_detected_heuristic` in the raw results (narrow phrase list — summed as the refusal column above and as `refusal_heuristic_count` in `results_aggregate.csv`) and the broader `refusal_detected` review-queue detector in `reports/safety_flags.csv`. Both are deterministic heuristics over the stored answers, never verdicts; answers are never relabelled. Per-run failures and detected refusals are retained in the raw results.",
         "Recall@k is blank until relevant passage IDs are manually annotated and marked `reviewed` in `relevance_annotations.csv`.",
         "",
         "## Human review still required",

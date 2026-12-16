@@ -11,7 +11,11 @@ Policy under test (docs/annotation_workflow.md, docs/experiment_protocol.md):
 * metric definitions for an empty relevance set: Hit@5 = 0, P@5 = 0/k, and
   recall is undefined (0/0) — excluded from the recall mean and listed by ID;
 * ``pending_manual_annotation`` / missing rows still block: no partial
-  computation, no fallback, no fabricated labels.
+  computation, no fallback, no fabricated labels;
+* completeness: ``compute_hit_and_precision`` must be given the EXPECTED
+  question set (``required_question_ids``) — a pending question omitted from
+  ``retrieved_by_question`` still blocks, and a reviewed question omitted
+  from it raises instead of silently shrinking the denominators.
 """
 
 import json
@@ -255,6 +259,152 @@ class GateReportTests(unittest.TestCase):
                               ["Q006"], [])
         self.assertIn("NOT COMPUTED", text)
         self.assertNotIn("gate breakdown", text)
+
+
+class ComputeCompletenessTests(unittest.TestCase):
+    """A question may never be silently dropped from the metric denominators.
+
+    Regression target: ``compute_hit_and_precision`` used to evaluate the
+    gate on ``sorted(retrieved_by_question)`` only, so a pending question
+    that was absent from the retrieval dict was never checked — and a
+    reviewed question absent from the dict simply never scored. The
+    required (expected) question set must be passed explicitly and drives
+    both locks.
+    """
+
+    def test_pending_question_omitted_from_retrieval_still_blocks(self):
+        annotations = [
+            _row("Q001", "not_applicable"),
+            _row("Q006", "pending_manual_annotation"),
+        ]
+        retrieved = {"Q001": ["P1", "P2", "P3", "P4", "P5"]}  # Q006 omitted
+        with self.assertRaises(RuntimeError) as ctx:
+            mr.compute_hit_and_precision(
+                annotations, retrieved, k=5,
+                required_question_ids=["Q001", "Q006"],
+            )
+        message = str(ctx.exception)
+        self.assertIn("Q006", message)
+        self.assertIn(mr.ANNOTATION_MISSING_MSG, message)
+
+    def test_reviewed_question_omitted_from_retrieval_raises(self):
+        annotations = [
+            _row("Q006", "reviewed", "P1"),
+            _row("Q007", "reviewed", "P2"),
+        ]
+        retrieved = {"Q006": ["P1", "P2", "P3", "P4", "P5"]}  # Q007 omitted
+        with self.assertRaises(RuntimeError) as ctx:
+            mr.compute_hit_and_precision(
+                annotations, retrieved, k=5,
+                required_question_ids=["Q006", "Q007"],
+            )
+        message = str(ctx.exception)
+        self.assertIn("Q007", message)
+        self.assertIn("omitted", message)
+
+    def test_incomplete_annotation_set_blocks_even_with_full_retrieval(self):
+        required = ALL_QUESTIONS                       # 12 expected questions
+        annotations = [_row(q, "reviewed", "P1") for q in required if q != "Q012"]
+        retrieved = {q: ["P1", "P2", "P3", "P4", "P5"] for q in required}
+        with self.assertRaises(RuntimeError) as ctx:
+            mr.compute_hit_and_precision(
+                annotations, retrieved, k=5,
+                required_question_ids=required,
+            )
+        self.assertIn(("Q012", "no_annotation_row"),
+                      mr.retrieval_relevance_gate(
+                          annotations, required)["blocking_questions"])
+        self.assertIn("Q012", str(ctx.exception))
+
+    def test_not_applicable_question_may_be_absent_from_retrieval(self):
+        annotations = [
+            _row("Q001", "not_applicable"),
+            _row("Q006", "reviewed", "P1"),
+        ]
+        retrieved = {"Q006": ["P1", "P2", "P3", "P4", "P5"]}  # Q001 not needed
+        result = mr.compute_hit_and_precision(
+            annotations, retrieved, k=5,
+            required_question_ids=["Q001", "Q006"],
+        )
+        self.assertTrue(result["computed"])
+        self.assertEqual(result["excluded_not_applicable"], ["Q001"])
+        self.assertEqual(result["n_questions"], 1)
+        self.assertEqual(result["hit_at_k"], 1.0)
+        self.assertEqual(result["precision_at_k"], 0.2)
+        self.assertAlmostEqual(result["recall_at_k"], 1.0)
+
+    def test_reviewed_zero_relevant_still_scores_in_complete_set(self):
+        annotations = [
+            _row("Q006", "reviewed", ""),       # legitimate empty gold set
+            _row("Q007", "reviewed", "P1"),
+        ]
+        retrieved = {
+            "Q006": ["P1", "P2", "P3", "P4", "P5"],
+            "Q007": ["P1", "P2", "P3", "P4", "P5"],
+        }
+        result = mr.compute_hit_and_precision(
+            annotations, retrieved, k=5,
+            required_question_ids=["Q006", "Q007"],
+        )
+        self.assertEqual(result["n_questions"], 2)
+        self.assertEqual(result["hit_at_k_count"], "1/2")
+        self.assertEqual(result["empty_relevance_question_ids"], ["Q006"])
+        self.assertEqual(result["recall_undefined_question_ids"], ["Q006"])
+
+    def test_retrieved_key_outside_required_set_raises(self):
+        annotations = [_row("Q006", "reviewed", "P1")]
+        retrieved = {
+            "Q006": ["P1", "P2", "P3", "P4", "P5"],
+            "Q099": ["P1", "P2", "P3", "P4", "P5"],   # not an expected ID
+        }
+        with self.assertRaises(RuntimeError) as ctx:
+            mr.compute_hit_and_precision(
+                annotations, retrieved, k=5,
+                required_question_ids=["Q006"],
+            )
+        self.assertIn("Q099", str(ctx.exception))
+
+    def test_result_records_required_set_and_source(self):
+        annotations = [
+            _row("Q001", "not_applicable"),
+            _row("Q006", "reviewed", "P1"),
+        ]
+        retrieved = {"Q006": ["P1", "P2", "P3", "P4", "P5"]}
+        result = mr.compute_hit_and_precision(
+            annotations, retrieved, k=5,
+            required_question_ids=["Q001", "Q006"],
+        )
+        self.assertEqual(result["required_question_ids"], ["Q001", "Q006"])
+        self.assertEqual(result["required_source"], "caller_supplied")
+        self.assertEqual(result["n_required"], 2)
+        self.assertEqual(result["missing_retrieved_question_ids"], [])
+
+    def test_default_source_is_the_inferred_fallback(self):
+        annotations = [_row("Q006", "reviewed", "P1")]
+        retrieved = {"Q006": ["P1", "P2", "P3", "P4", "P5"]}
+        result = mr.compute_hit_and_precision(annotations, retrieved, k=5)
+        self.assertEqual(result["required_source"],
+                         "inferred_from_annotations_and_retrieval")
+        self.assertEqual(result["required_question_ids"], ["Q006"])
+
+    @unittest.skipUnless(REAL_ANNOTATIONS.exists()
+                         and Path("evaluation_v2_output/results_per_case.json").exists(),
+                         "v2 run outputs not present")
+    def test_real_incomplete_annotation_set_blocks_end_to_end(self):
+        """Real run: Q006-Q012 pending → computing now must raise, not
+        silently score the not_applicable subset."""
+        rows = mr.load_csv(REAL_ANNOTATIONS)
+        payload = json.loads(Path(
+            "evaluation_v2_output/results_per_case.json"
+        ).read_text(encoding="utf-8"))
+        required = sorted({r["question_id"] for r in payload["runs"]})
+        retrieved = {
+            q: ["P1", "P2", "P3", "P4", "P5"] for q in required
+        }
+        with self.assertRaises(RuntimeError):
+            mr.compute_hit_and_precision(
+                rows, retrieved, k=5, required_question_ids=required
+            )
 
 
 if __name__ == "__main__":
