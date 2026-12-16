@@ -23,9 +23,17 @@ document.** Every label must be entered by a named human annotator.
    value is never converted in place to a human value — humans record their
    judgment in their own row/column.
 3. **Failed generations are never scored.** If `execution_success` is false
-   (e.g. `Q010_selective_history_r1`), the review row must have `scored=0`
-   and all score columns blank. `metrics_report.validate_review_scores`
-   rejects violations.
+   the review row must have `scored=0` and all score columns blank.
+   `metrics_report.validate_review_scores` rejects violations.
+   > **Version distinction — the classic example is a V1 run, not V2.**
+   > `Q010_selective_history_r1` failed (**180 s timeout**) in the **original
+   > V1 experiment** (`evaluation_with_all_22_pdfs/`). The **same run ID
+   > completed successfully in the V2 run** `20261215T011355Z` (300 s cap,
+   > `generation_success=1` in `review_packet_v2/answer_review_v2.csv`) — its
+   > answer is a real V2 result and **must be scored normally, never excluded**
+   > because of the V1 example. Always decide from the row's own
+   > `generation_success` value in the packet you are filling, never from a
+   > run ID remembered from another version.
 4. **Every label carries provenance:** who (`annotator_id` or pseudonym),
    when (`annotated_at_utc`, ISO-8601), what origin
    (`judgment_origin=human`), and status.
@@ -47,6 +55,11 @@ document.** Every label must be entered by a named human annotator.
 (one row per question; start from the generated
 `<output_dir>/relevance_annotations.csv` and add the two new columns, or use
 the template directly).
+
+For the completed run `20261215T011355Z` a ready-made worksheet lives in
+**`review_packet_v2/`** (see its `README.md`): `retrieval_passages_v2.csv`
+holds each applicable question's actual top-5 passages in retrieval order —
+copy IDs from there, never from anywhere else.
 
 | Column | Who fills it | Rules |
 |---|---|---|
@@ -107,10 +120,16 @@ callers and cannot see a question absent from both inputs.
 (pre-populate `run_id`, `question_id`, `mode`, `repeat_index`,
 `generation_success` from `results_per_case.json`; leave every score blank).
 
+For run `20261215T011355Z` this is already done: **`review_packet_v2/
+answer_review_v2.csv`** contains all 108 runs (every repeat, plus the
+verbatim `answer` column for context) with every scoring/provenance cell
+blank — fill it directly instead of rebuilding the template.
+
 | Column | Rules |
 |---|---|
 | `generation_success` | copied from `execution_success`; must never be edited by hand |
-| `scored` | `1` only if `generation_success=1`; `0` for failures with all score columns blank |
+| `answer` | read-only verbatim copy of the generated answer from `results_per_case.json` (packet only); never edit — it is the object being judged |
+| `scored` | blank until you score the row; then `1` only if `generation_success=1`, or `0` for failures with all score columns blank |
 | `annotator_id` / `annotator_pseudonym` | required whenever any score is present |
 | `annotated_at_utc` | required whenever any score is present |
 | `judgment_origin` | `human` for these columns (they are the human track) |
@@ -142,7 +161,7 @@ callers and cannot see a question absent from both inputs.
 2. After filling, run the validator:
 
    ```powershell
-   .\.venv\Scripts\python.exe -c "import metrics_report as mr, json; runs=mr.load_runs(r'<output_dir>\results_per_case.json'); rows=mr.load_csv(r'<output_dir>\answer_review_v2.csv'); print(json.dumps(mr.validate_review_scores(rows, runs), indent=2))"
+   .\.venv\Scripts\python.exe -c "import metrics_report as mr, json; runs=mr.load_runs(r'<output_dir>\results_per_case.json'); rows=mr.load_csv(r'review_packet_v2\answer_review_v2.csv'); print(json.dumps(mr.validate_review_scores(rows, runs), indent=2))"
    ```
 
    Fix every entry in `violations` (scored failures) before any analysis.
