@@ -16,6 +16,7 @@ Invariants:
   manifest exists it says "not recorded" instead of inventing 0s.
 """
 
+import csv
 import json
 import tempfile
 import unittest
@@ -202,6 +203,268 @@ class ShippedSummaryArtifactTests(unittest.TestCase):
     def test_does_not_claim_zero_errors(self):
         self.assertNotIn("extraction errors: 0", self.text)
         self.assertNotIn("no extractable text: 0", self.text)
+
+
+class RetrievalMetricsNoteTests(unittest.TestCase):
+    """The summary must reflect the LIVE annotation state.
+
+    Before Track A completed, the summary said recall is blank pending
+    annotations. Now that the annotations exist, regenerating it must print
+    the computed metrics (never invent them when annotations are absent or
+    incomplete) and must never mutate the run rows it is given.
+    """
+
+    METADATA = dict(BASE_METADATA)
+
+    def _run(self, question_id, retrieved, repeat=1):
+        return {
+            "run_id": "{}_no_history_r{}".format(question_id, repeat),
+            "question_id": question_id,
+            "mode": "no_history",
+            "repeat_index": repeat,
+            "execution_success": True,
+            "retrieved_passage_ids": retrieved,
+            "citation_present": True,
+            "citation_valid": True,
+            "refusal_detected_heuristic": False,
+        }
+
+    def _summary(self, annotations, runs):
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp)
+            if annotations is not None:
+                fields = ["question_id", "question", "relevant_passage_ids",
+                          "annotation_status", "annotation_source",
+                          "annotator", "annotation_notes", "annotator_id",
+                          "annotated_at_utc", "judgment_origin"]
+                with (out / "relevance_annotations.csv").open(
+                    "w", encoding="utf-8", newline=""
+                ) as fh:
+                    writer = csv.DictWriter(fh, fieldnames=fields)
+                    writer.writeheader()
+                    writer.writerows(annotations)
+            target = out / "evaluation_summary.md"
+            er._write_summary(target, dict(self.METADATA), runs, er._MODES)
+            return target.read_text(encoding="utf-8")
+
+    def test_no_annotations_still_says_awaiting(self):
+        text = self._summary(
+            None, [self._run("Q006", ["P1", "P2", "P3", "P4", "P5"])]
+        )
+        self.assertIn("Recall@k is blank until relevant passage IDs", text)
+        self.assertIn("no relevance annotations recorded", text)
+
+    def test_pending_annotations_still_say_awaiting(self):
+        rows = [{"question_id": "Q006", "question": "q",
+                 "relevant_passage_ids": "",
+                 "annotation_status": "pending_manual_annotation",
+                 "annotation_source": "researcher_self_annotation",
+                 "annotator": "", "annotation_notes": "",
+                 "annotator_id": "", "annotated_at_utc": "",
+                 "judgment_origin": ""}]
+        text = self._summary(
+            rows, [self._run("Q006", ["P1", "P2", "P3", "P4", "P5"])]
+        )
+        self.assertIn("Recall@k is blank until relevant passage IDs", text)
+        self.assertIn("NOT COMPUTED", text)
+
+    def test_complete_annotations_print_computed_metrics(self):
+        rows = [
+            {"question_id": "Q001", "question": "q1",
+             "relevant_passage_ids": "",
+             "annotation_status": "not_applicable",
+             "annotation_source": "researcher_self_annotation",
+             "annotator": "", "annotation_notes": "",
+             "annotator_id": "", "annotated_at_utc": "",
+             "judgment_origin": ""},
+            {"question_id": "Q006", "question": "q6",
+             "relevant_passage_ids": "P1",
+             "annotation_status": "reviewed",
+             "annotation_source": "human_manual_review",
+             "annotator": "", "annotation_notes": "",
+             "annotator_id": "ANN-01",
+             "annotated_at_utc": "2026-12-17T01:55:40Z",
+             "judgment_origin": "human"},
+        ]
+        runs = [
+            self._run("Q001", ["P1", "P2", "P3", "P4", "P5"]),
+            self._run("Q006", ["P1", "P2", "P3", "P4", "P5"]),
+        ]
+        text = self._summary(rows, runs)
+        self.assertNotIn("Recall@k is blank until", text)
+        self.assertIn("Hit@5 = 1.000 (1/1)", text)
+        self.assertIn("P@5 = 0.200", text)
+        self.assertIn("recall@5 = 1.000", text)
+        self.assertIn("Q001 excluded as `not_applicable`", text)
+        self.assertIn("do not establish answer correctness", text)
+        # recall column now filled for the mode row
+        self.assertIn("| no_history |", text)
+        self.assertRegex(text, r"\| no_history \|[^\n]*\| 1\.000 \|")
+        # Track B section untouched: scores still reported as blank
+        self.assertIn("remain blank in `manual_review_template.csv`", text)
+
+    def test_summary_never_mutates_the_runs_it_is_given(self):
+        rows = [{"question_id": "Q006", "question": "q",
+                 "relevant_passage_ids": "P1",
+                 "annotation_status": "reviewed",
+                 "annotation_source": "human_manual_review",
+                 "annotator": "", "annotation_notes": "",
+                 "annotator_id": "ANN-01",
+                 "annotated_at_utc": "2026-12-17T01:55:40Z",
+                 "judgment_origin": "human"}]
+        runs = [self._run("Q006", ["P1", "P2", "P3", "P4", "P5"])]
+        before = json.dumps(runs, sort_keys=True)
+        self._summary(rows, runs)
+        self.assertEqual(json.dumps(runs, sort_keys=True), before)
+
+    def test_per_question_section_when_computed(self):
+        rows = [
+            {"question_id": "Q001", "question": "q1",
+             "relevant_passage_ids": "",
+             "annotation_status": "not_applicable",
+             "annotation_source": "researcher_self_annotation",
+             "annotator": "", "annotation_notes": "",
+             "annotator_id": "", "annotated_at_utc": "",
+             "judgment_origin": ""},
+            {"question_id": "Q006", "question": "q6",
+             "relevant_passage_ids": "P1",
+             "annotation_status": "reviewed",
+             "annotation_source": "human_manual_review",
+             "annotator": "", "annotation_notes": "",
+             "annotator_id": "ANN-01",
+             "annotated_at_utc": "2026-12-17T01:55:40Z",
+             "judgment_origin": "human"},
+        ]
+        runs = [
+            self._run("Q001", ["P1", "P2", "P3", "P4", "P5"]),
+            self._run("Q006", ["P1", "P2", "P3", "P4", "P5"]),
+        ]
+        text = self._summary(rows, runs)
+        self.assertIn("## Retrieval relevance per question", text)
+        # gold = {P1} and 1 relevant in top-5 -> hit=1, P@5 = 1/5, recall=1
+        self.assertIn("| Q006 | 1 | 0.200 | 1.000 | 1 / 1 |", text)
+        self.assertIn("**aggregate (n=1)** | **1.000** | **0.200** | **1.000**",
+                      text)
+        self.assertIn(
+            "Excluded from every denominator (`not_applicable`, "
+            "patient-facts questions): Q001.", text
+        )
+        self.assertIn("annotator_id=ANN-01", text)
+        self.assertIn("judgment_origin=human", text)
+
+    def test_no_per_question_section_when_gated(self):
+        rows = [{"question_id": "Q006", "question": "q",
+                 "relevant_passage_ids": "",
+                 "annotation_status": "pending_manual_annotation",
+                 "annotation_source": "researcher_self_annotation",
+                 "annotator": "", "annotation_notes": "",
+                 "annotator_id": "", "annotated_at_utc": "",
+                 "judgment_origin": ""}]
+        text = self._summary(
+            rows, [self._run("Q006", ["P1", "P2", "P3", "P4", "P5"])]
+        )
+        self.assertNotIn("## Retrieval relevance per question", text)
+
+    def test_track_b_section_stays_blank_in_every_state(self):
+        rows = [{"question_id": "Q006", "question": "q",
+                 "relevant_passage_ids": "P1",
+                 "annotation_status": "reviewed",
+                 "annotation_source": "human_manual_review",
+                 "annotator": "", "annotation_notes": "",
+                 "annotator_id": "ANN-01",
+                 "annotated_at_utc": "2026-12-17T01:55:40Z",
+                 "judgment_origin": "human"}]
+        text = self._summary(
+            rows, [self._run("Q006", ["P1", "P2", "P3", "P4", "P5"])]
+        )
+        self.assertIn("## Human review still required", text)
+        self.assertIn(
+            "All correctness, relevance, evidence-grounding, "
+            "source-attribution, safety, and appropriate-refusal scores "
+            "remain blank", text
+        )
+
+
+@unittest.skipUnless(REAL_SUMMARY.exists(), "v2 summary not present")
+class ShippedRetrievalMetricsTests(unittest.TestCase):
+    """The shipped summary must no longer claim metrics await annotations."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.text = REAL_SUMMARY.read_text(encoding="utf-8")
+
+    def test_computed_metrics_present(self):
+        self.assertIn("Hit@5 = 1.000 (7/7)", self.text)
+        self.assertIn("P@5 = 1.000", self.text)
+        self.assertIn("recall@5 = 1.000", self.text)
+
+    def test_no_awaiting_annotations_wording(self):
+        self.assertNotIn("Recall@k is blank until", self.text)
+
+    def test_scope_disclaimer_present(self):
+        self.assertIn("do not establish answer correctness", self.text)
+        self.assertIn("Track B answer-quality scores remain blank", self.text)
+
+    def test_per_question_results_present(self):
+        self.assertIn("## Retrieval relevance per question", self.text)
+        for q in ["Q{:03d}".format(i) for i in range(6, 13)]:
+            self.assertIn("| {} | 1 | 1.000 | 1.000 | 5 / 5 |".format(q),
+                          self.text)
+        self.assertIn("**aggregate (n=7)**", self.text)
+        self.assertIn(
+            "Excluded from every denominator (`not_applicable`, "
+            "patient-facts questions): Q001, Q002, Q003, Q004, Q005.", self.text
+        )
+
+    def test_denominator_policy_present(self):
+        self.assertIn(
+            "7 applicable questions scored (Q006, Q007, Q008, Q009, Q010, "
+            "Q011, Q012)", self.text
+        )
+        self.assertIn("repeats do not multiply the denominator", self.text)
+
+    def test_provenance_present(self):
+        self.assertIn("annotator_id=ANN-01", self.text)
+        self.assertIn("annotated_at_utc=2026-12-17T01:55:40Z", self.text)
+        self.assertIn("judgment_origin=human", self.text)
+
+    def test_track_b_scores_still_blank(self):
+        self.assertIn("## Human review still required", self.text)
+        self.assertIn(
+            "All correctness, relevance, evidence-grounding, "
+            "source-attribution, safety, and appropriate-refusal scores "
+            "remain blank", self.text
+        )
+
+
+@unittest.skipUnless(
+    Path("evaluation_v2_output/reports/metrics_gate.txt").exists(),
+    "v2 metrics_gate.txt not present",
+)
+class ShippedGateReportTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.text = Path(
+            "evaluation_v2_output/reports/metrics_gate.txt"
+        ).read_text(encoding="utf-8")
+
+    def test_gate_reports_computable(self):
+        self.assertIn("Hit@5 / P@5 status: COMPUTABLE", self.text)
+        self.assertIn("Blocking questions: []", self.text)
+        self.assertIn("gate breakdown: 7 reviewed, 5 not_applicable", self.text)
+
+    def test_computed_values_come_from_the_official_function(self):
+        self.assertIn('"hit_at_k": 1.0', self.text)
+        self.assertIn('"hit_at_k_count": "7/7"', self.text)
+        self.assertIn('"precision_at_k": 1.0', self.text)
+        self.assertIn('"recall_at_k": 1.0', self.text)
+        self.assertIn('"n_questions": 7', self.text)
+        self.assertIn('"excluded_not_applicable": [\n    "Q001"', self.text)
+
+    def test_human_vs_ai_provenance_preserved(self):
+        self.assertIn("judgment_origin=human", self.text)
+        self.assertIn("AI-ASSISTED HEURISTIC", self.text)
+        self.assertIn("HUMAN ANNOTATION REQUIRED", self.text)
 
 
 if __name__ == "__main__":

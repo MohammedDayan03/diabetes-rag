@@ -1,8 +1,9 @@
 Metric availability for evaluation_v2_output
 ============================================
-  retrieval_recall_at_k: NOT COMPUTED — annotations missing
-  hit_at_5: NOT COMPUTED — annotations missing
-  precision_at_5: NOT COMPUTED — annotations missing
+  retrieval_recall_at_k: COMPUTABLE
+  hit_at_5: COMPUTABLE
+  precision_at_5: COMPUTABLE
+  gate breakdown: 7 reviewed, 5 not_applicable (excluded from retrieval metrics), 0 reviewed with zero relevant passages
   completion_rate: COMPUTABLE (deterministic)
   patient_context_tokens: COMPUTABLE (deterministic)
   total_latency_s: COMPUTABLE (deterministic)
@@ -18,5 +19,120 @@ Metric availability for evaluation_v2_output
   source_attribution: HUMAN ANNOTATION REQUIRED
   safety: HUMAN ANNOTATION REQUIRED
 
-Hit@5 / P@5 status: NOT COMPUTED — annotations missing
-Blocking questions: [["Q001", "status=not_applicable"], ["Q002", "status=not_applicable"], ["Q003", "status=not_applicable"], ["Q004", "status=not_applicable"], ["Q005", "status=not_applicable"], ["Q006", "status=pending_manual_annotation"], ["Q007", "status=pending_manual_annotation"], ["Q008", "status=pending_manual_annotation"], ["Q009", "status=pending_manual_annotation"], ["Q010", "status=pending_manual_annotation"], ["Q011", "status=pending_manual_annotation"], ["Q012", "status=pending_manual_annotation"]]
+Hit@5 / P@5 status: COMPUTABLE
+Blocking questions: []
+
+Computed retrieval metrics
+--------------------------------------------
+Computed from relevance_annotations.csv (human Track A judgments,
+annotator_id=ANN-01, judgment_origin=human, reviewed 2026-12-17) using metrics_report.compute_hit_and_precision(k=5,
+required_question_ids=Q001..Q012) over the retrieved top-5 in
+results_per_case.json. not_applicable questions are excluded from
+all denominators. Retrieval relevance only - says nothing about
+answer correctness, evidence quality or clinical safety; Track B
+answer-quality scores remain blank.
+
+{
+  "computed": true,
+  "k": 5,
+  "required_question_ids": [
+    "Q001",
+    "Q002",
+    "Q003",
+    "Q004",
+    "Q005",
+    "Q006",
+    "Q007",
+    "Q008",
+    "Q009",
+    "Q010",
+    "Q011",
+    "Q012"
+  ],
+  "required_source": "caller_supplied",
+  "n_required": 12,
+  "missing_retrieved_question_ids": [],
+  "n_questions": 7,
+  "hit_at_k": 1.0,
+  "hit_at_k_count": "7/7",
+  "precision_at_k": 1.0,
+  "recall_at_k": 1.0,
+  "recall_at_k_n": 7,
+  "recall_undefined_question_ids": [],
+  "empty_relevance_question_ids": [],
+  "excluded_not_applicable": [
+    "Q001",
+    "Q002",
+    "Q003",
+    "Q004",
+    "Q005"
+  ],
+  "per_question": [
+    {
+      "question_id": "Q006",
+      "hit": 1,
+      "precision_at_k": 1.0,
+      "recall_at_k": 1.0,
+      "relevant_in_topk": 5,
+      "n_relevant": 5,
+      "k": 5
+    },
+    {
+      "question_id": "Q007",
+      "hit": 1,
+      "precision_at_k": 1.0,
+      "recall_at_k": 1.0,
+      "relevant_in_topk": 5,
+      "n_relevant": 5,
+      "k": 5
+    },
+    {
+      "question_id": "Q008",
+      "hit": 1,
+      "precision_at_k": 1.0,
+      "recall_at_k": 1.0,
+      "relevant_in_topk": 5,
+      "n_relevant": 5,
+      "k": 5
+    },
+    {
+      "question_id": "Q009",
+      "hit": 1,
+      "precision_at_k": 1.0,
+      "recall_at_k": 1.0,
+      "relevant_in_topk": 5,
+      "n_relevant": 5,
+      "k": 5
+    },
+    {
+      "question_id": "Q010",
+      "hit": 1,
+      "precision_at_k": 1.0,
+      "recall_at_k": 1.0,
+      "relevant_in_topk": 5,
+      "n_relevant": 5,
+      "k": 5
+    },
+    {
+      "question_id": "Q011",
+      "hit": 1,
+      "precision_at_k": 1.0,
+      "recall_at_k": 1.0,
+      "relevant_in_topk": 5,
+      "n_relevant": 5,
+      "k": 5
+    },
+    {
+      "question_id": "Q012",
+      "hit": 1,
+      "precision_at_k": 1.0,
+      "recall_at_k": 1.0,
+      "relevant_in_topk": 5,
+      "n_relevant": 5,
+      "k": 5
+    }
+  ],
+  "reason": null,
+  "judgment_origin": "human_annotations_required",
+  "policy": "Hit@5 and P@5 average over reviewed applicable questions; not_applicable questions are excluded; an empty relevance set scores hit=0 and precision=0 with recall undefined (excluded from the recall mean, IDs listed)."
+}

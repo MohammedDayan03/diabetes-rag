@@ -835,6 +835,169 @@ def _fmt_count(value):
     return str(value)
 
 
+def _retrieval_metrics_for_summary(runs, k, annotations_path):
+    """Live retrieval metrics from the saved relevance annotations.
+
+    Reads ``relevance_annotations.csv`` next to the summary and recomputes
+    Hit@k / P@k / recall@k with the official ``metrics_report`` functions
+    (gate first, then ``compute_hit_and_precision`` with the explicit
+    required question set). Raw results are never modified: the per-run
+    ``retrieval_recall_at_k`` values stored in ``results_per_case.json``
+    stay as recorded at run time — this is a derived view for the report.
+
+    Returns ``{"computed", "reason", "gate", "metrics", "recall_by_run"}``.
+    Never invents a value: with missing/incomplete annotations the result is
+    ``computed=False`` carrying the gate's reason instead of numbers.
+    """
+    annotations = _read_relevance_annotations(annotations_path)
+    recall_by_run = {
+        run["run_id"]: run.get("retrieval_recall_at_k") for run in runs
+    }
+    required = sorted({run["question_id"] for run in runs})
+    not_computed = {
+        "computed": False, "gate": None, "metrics": None,
+        "recall_by_run": recall_by_run, "provenance": None,
+    }
+    if not runs:
+        return dict(not_computed, reason="no runs to summarise")
+    if not annotations:
+        return dict(not_computed,
+                    reason="no relevance annotations recorded")
+    import metrics_report as mr
+    rows = list(annotations.values())
+    gate = mr.retrieval_relevance_gate(rows, required)
+    if not gate["computed"]:
+        return dict(not_computed, reason=gate["reason"], gate=gate)
+    retrieved_by_question = {}
+    for run in runs:
+        retrieved_by_question.setdefault(
+            run["question_id"], run.get("retrieved_passage_ids") or []
+        )
+    try:
+        metrics = mr.compute_hit_and_precision(
+            rows, retrieved_by_question, k=k, required_question_ids=required
+        )
+    except RuntimeError as exc:
+        # completeness/second lock: the summary must never print numbers
+        # the official function refuses to compute
+        return dict(not_computed, reason=str(exc), gate=gate)
+    recall_by_run = {
+        run["run_id"]: _recall_at_k(
+            run.get("retrieved_passage_ids") or [],
+            annotations.get(run["question_id"]),
+        )
+        for run in runs
+    }
+    reviewed_rows = [
+        annotations[q] for q in required
+        if (annotations.get(q) or {}).get("annotation_status") == "reviewed"
+    ]
+    provenance = (
+        "annotator_id={}, annotated_at_utc={}, judgment_origin={}".format(
+            ", ".join(sorted({
+                (r.get("annotator_id") or "").strip() or "(blank)"
+                for r in reviewed_rows
+            })),
+            ", ".join(sorted({
+                (r.get("annotated_at_utc") or "").strip() or "(blank)"
+                for r in reviewed_rows
+            })),
+            ", ".join(sorted({
+                (r.get("judgment_origin") or "").strip() or "(blank)"
+                for r in reviewed_rows
+            })),
+        )
+    )
+    return {
+        "computed": True, "reason": gate["reason"], "gate": gate,
+        "metrics": metrics, "recall_by_run": recall_by_run,
+        "provenance": provenance,
+    }
+
+
+def _retrieval_metrics_note(retrieval):
+    """One summary paragraph: current metric state, denominators, scope."""
+    if not retrieval["computed"]:
+        return (
+            "Recall@k is blank until relevant passage IDs are manually "
+            "annotated and marked `reviewed` in `relevance_annotations.csv` "
+            "(current state: {}).".format(retrieval["reason"])
+        )
+    m = retrieval["metrics"]
+    excluded = ", ".join(m["excluded_not_applicable"]) or "none"
+    empty = (
+        " No question had an empty relevance set."
+        if not m["empty_relevance_question_ids"]
+        else " Empty relevance set (reviewed, none relevant): {}.".format(
+            ", ".join(m["empty_relevance_question_ids"])
+        )
+    )
+    return (
+        "Retrieval relevance metrics — Hit@5 = {} ({}), P@5 = {}, recall@5 = {} "
+        "— are computed from the human annotations in "
+        "`relevance_annotations.csv` (judgments of the retrieved top-5 only). "
+        "Denominators: {} applicable questions scored ({}); {} excluded "
+        "as `not_applicable` (patient-facts questions, outside guideline "
+        "retrieval scope).{} Every run of an applicable question shares the "
+        "same retrieved top-5, so repeats do not multiply the denominator. "
+        "Provenance of the judgments: {}. These are human relevance judgments "
+        "about retrieval only — they do not establish answer correctness, "
+        "evidence quality, or clinical safety; Track B answer-quality scores "
+        "remain blank."
+    ).format(
+        _format_number(m["hit_at_k"]), m["hit_at_k_count"],
+        _format_number(m["precision_at_k"]),
+        _format_number(m["recall_at_k"]),
+        m["n_questions"],
+        ", ".join(row["question_id"] for row in m["per_question"]) or "none",
+        excluded, empty, retrieval["provenance"],
+    )
+
+
+def _retrieval_per_question_lines(retrieval):
+    """Per-question Track A results as a markdown section (empty if gated)."""
+    if not retrieval["computed"]:
+        return []
+    m = retrieval["metrics"]
+    lines = [
+        "",
+        "## Retrieval relevance per question (Track A, human judgments)",
+        "",
+        "| Question | Hit@5 | P@5 | recall@5 | Relevant in top-5 / gold set |",
+        "|---|---:|---:|---:|---:|",
+    ]
+    for row in m["per_question"]:
+        lines.append("| {} | {} | {} | {} | {} / {} |".format(
+            row["question_id"], row["hit"],
+            _format_number(row["precision_at_k"]),
+            _format_number(row["recall_at_k"]),
+            row["relevant_in_topk"], row["n_relevant"],
+        ))
+    lines.append("| **aggregate (n={})** | **{}** | **{}** | **{}** | — |".format(
+        m["n_questions"], _format_number(m["hit_at_k"]),
+        _format_number(m["precision_at_k"]),
+        _format_number(m["recall_at_k"]),
+    ))
+    lines.append("")
+    lines.append(
+        "Excluded from every denominator (`not_applicable`, patient-facts "
+        "questions): {}.".format(
+            ", ".join(m["excluded_not_applicable"]) or "none"
+        )
+    )
+    lines.append(
+        "Judgments: {} per `relevance_annotations.csv`; passage IDs are the "
+        "retrieved top-5 recorded in `results_per_case.json` (no ID was "
+        "invented or substituted).".format(retrieval["provenance"])
+    )
+    lines.append(
+        "Scope: retrieval relevance only. These numbers do not measure answer "
+        "correctness, evidence grounding, source attribution or clinical "
+        "safety — Track B answer-quality scores remain blank."
+    )
+    return lines
+
+
 def _write_summary(path, metadata, runs, modes):
     manifest = _load_corpus_manifest(path, metadata)
     pdf_sources = (manifest or {}).get("sources") or []
@@ -859,6 +1022,11 @@ def _write_summary(path, metadata, runs, modes):
         for source in pdf_sources
         for error in (source.get("page_extraction_errors") or [])
     ]
+    retrieval = _retrieval_metrics_for_summary(
+        runs, metadata.get("top_k") or 5,
+        Path(path).parent / "relevance_annotations.csv",
+    )
+    recall_by_run = retrieval["recall_by_run"]
     full_tokens = {
         (run["question_id"], run["repeat_index"]): run.get(
             "patient_context_tokens"
@@ -914,9 +1082,11 @@ def _write_summary(path, metadata, runs, modes):
             ),
             "successful_count": len(successful),
             "mean_recall_at_k": _mean([
-                run["retrieval_recall_at_k"]
-                for run in subset
-                if isinstance(run.get("retrieval_recall_at_k"), (int, float))
+                value for value in (
+                    recall_by_run.get(run["run_id"],
+                                      run.get("retrieval_recall_at_k"))
+                    for run in subset
+                ) if isinstance(value, (int, float))
             ]),
         })
     lines = [
@@ -984,7 +1154,8 @@ def _write_summary(path, metadata, runs, modes):
         "Citation validity checks whether labels in an answer map to passages supplied to the model; it does not assess evidence support.",
         "Total latency is retrieval plus context construction plus generation; token probes and the non-patient warm-up are excluded.",
         "Two refusal heuristics exist and are not interchangeable: `refusal_detected_heuristic` in the raw results (narrow phrase list — summed as the refusal column above and as `refusal_heuristic_count` in `results_aggregate.csv`) and the broader `refusal_detected` review-queue detector in `reports/safety_flags.csv`. Both are deterministic heuristics over the stored answers, never verdicts; answers are never relabelled. Per-run failures and detected refusals are retained in the raw results.",
-        "Recall@k is blank until relevant passage IDs are manually annotated and marked `reviewed` in `relevance_annotations.csv`.",
+        _retrieval_metrics_note(retrieval),
+        *_retrieval_per_question_lines(retrieval),
         "",
         "## Human review still required",
         "",

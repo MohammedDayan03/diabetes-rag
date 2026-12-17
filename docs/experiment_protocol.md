@@ -37,6 +37,7 @@ the 300 s cap in deviation #3 removed them) ·
 | Citation audit | 108 level-1 rows + 60 level-3 rows; all level-3 `heuristic_pass=True` | `reports/citation_audit.csv` — level 3 is `ai_assisted_lexical_heuristic`, `human_verified` blank, `evidence_grounded` never set |
 | Review validation | 108 rows, **0 scored**, 0 violations | `reports/review_validation.json` — no human scores exist yet |
 | Corpus (verified) | 22 PDFs, 6,006 supplemental + 334 base = **6,340 passages**; 92 empty pages; 1 no-text PDF; `allchapters.pdf` p480 `LimitReachedError` | `pdf_corpus_manifest.json` (per-source SHA-256 verified vs canonical before the run) |
+| **Retrieval relevance (Track A)** | **Hit@5 = 1.000 (7/7), P@5 = 1.000, recall@5 = 1.000** over 7 applicable questions (Q006–Q012); Q001–Q005 excluded as `not_applicable`; 0 undefined recalls | human judgments (`ANN-01`, `judgment_origin=human`, 2026-12-17) in `relevance_annotations.csv`; computed by `metrics_report.compute_hit_and_precision(k=5, required_question_ids=Q001..Q012)`; record in `reports/metrics_gate.txt`. Denominator = questions (repeats share one retrieved top-5). **Retrieval relevance only — not answer quality, evidence or safety** |
 
 ### Refusal counts: 11 vs 16
 
@@ -57,18 +58,28 @@ stages; the aggregate value is frozen at run time and is never recomputed or
 retro-edited. Human scoring of refusal appropriateness
 (`refusal_appropriate_yes_no`) is Track B and remains blank.
 
-### Pending human evaluation (NOT yet measured — cannot be cited)
+### Human evaluation status
 
-- **Track A — retrieval relevance:** Q006–Q012 are `pending_manual_annotation`;
-  Q001–Q005 are declared `not_applicable` (patient-facts questions, excluded
-  from retrieval metrics). Therefore **Hit@5, P@5 and recall are NOT COMPUTED**
-  (`retrieval_recall_status = pending_manual_passage_annotations`).
+**Track A — retrieval relevance: COMPLETE (2026-12-17).** Q006–Q012 were
+reviewed by the human annotator (`ANN-01`, `judgment_origin=human`, all five
+retrieved passages judged relevant per question); Q001–Q005 remain
+`not_applicable` (patient-facts questions, excluded from retrieval metrics).
+The gate is **COMPUTABLE** and the metrics are computed — see the
+"Retrieval relevance" row of the measured-findings table and
+`reports/metrics_gate.txt`.
+
+**Still pending (NOT yet measured — cannot be cited):**
+
 - **Track B — answer quality:** correctness, relevance, evidence grounding,
   source attribution and safety scores are all blank (0 of 108 scored).
 - **Citation levels 3–4:** AI-assisted heuristics only; `human_verified` is
   blank for all 60 rows.
 - **Safety flags:** 6 refusal-with-dosing flags and 3 origin flags are prompts
   for human review, never verdicts.
+
+The Track A metrics are **human relevance judgments about retrieval only**.
+They do not establish answer correctness, evidence quality or clinical
+safety — those remain Track B / human-verification questions.
 
 **Post-run reporting correction (2026-12-15, no raw data touched):**
 `evaluation_summary.md` was regenerated with a fixed generator that reads the
@@ -177,8 +188,12 @@ Reconciled post-run (2026-12-15) with the documented NA procedure:
   ID (`recall_undefined_question_ids`);
 - pending/missing rows still block — no partial computation.
 
-**Current state:** annotations incomplete (Q006–Q012 pending) → these metrics
-are **NOT COMPUTED** until Track A is completed.
+**Current state:** Track A annotations are complete (Q001–Q005
+`not_applicable`, Q006–Q012 `reviewed` by `ANN-01` on 2026-12-17) → the gate
+is open and the metrics are **computed**: Hit@5 = 1.000 (7/7), P@5 = 1.000,
+recall@5 = 1.000 over the 7 applicable questions (see `reports/metrics_gate.txt`
+for the machine-produced record). Track B answer-quality metrics remain
+**NOT COMPUTED** until answer reviews exist.
 
 **Failure handling:**
 
@@ -198,8 +213,9 @@ See `docs/annotation_workflow.md` in full. Summary:
 - **Track A (relevance):** human labels relevant `chunk_id`s per question in
   `relevance_annotations.csv`; every required question must reach `reviewed`
   (zero relevant passages allowed) or be declared `not_applicable` before
-  Hit@5/P@5/recall may be computed. **Status: Q001–Q005 already
-  `not_applicable`; Q006–Q012 still pending.**
+  Hit@5/P@5/recall may be computed. **Status: COMPLETE — Q001–Q005
+  `not_applicable`, Q006–Q012 `reviewed` (35 human passage judgments,
+  `ANN-01`, 2026-12-17); metrics computed 2026-12-17.**
 - **Track B (answer quality):** five 1–5 scores per scored run with
   `annotator_id`, `annotated_at_utc`, `judgment_origin=human`; failed runs
   unscored; validated by `metrics_report.validate_review_scores`.
@@ -277,13 +293,19 @@ to overwrite existing results.
 
 ## 9. Readiness checklist
 
-- [x] offline tests pass (`python -m unittest discover -s tests` — 171 tests)
+- [x] offline tests pass (`python -m unittest discover -s tests` — 223 tests)
 - [x] original outputs untouched (protected by hashing + `FileExistsError`)
 - [x] dry run verified; experiment executed through the `--confirm` gate
 - [x] **experiment completed:** run `20261215T011355Z`, 108/108 runs,
       0 failures, 2026-12-15 (see "Run record" above)
 - [x] post-run reporting corrected: summary regenerated from the real
       manifest, annotation gate reconciled, raw results hash-verified unchanged
-- [ ] annotation tracks A and B completed by humans
+- [x] **Track A (retrieval relevance) completed by humans** — 35 judgments,
+      Q006–Q012 `reviewed`, Q001–Q005 `not_applicable` (2026-12-17)
+- [x] **retrieval metrics computed** — Hit@5 = 1.000 (7/7), P@5 = 1.000,
+      recall@5 = 1.000; recorded in `reports/metrics_gate.txt` and
+      `evaluation_summary.md`
+- [ ] Track B answer-quality review completed by humans (scores still blank)
 - [ ] `human_verified` filled for citation levels 3–4
-- [ ] only then: gated metrics computed and paper numbers considered for update
+- [ ] only then: answer-quality metrics computed and paper numbers considered
+      for update (the Track A numbers above are retrieval relevance only)
