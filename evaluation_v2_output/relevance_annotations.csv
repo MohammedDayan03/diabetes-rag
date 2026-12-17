@@ -1,13 +1,13 @@
-question_id,question,relevant_passage_ids,annotation_status,annotation_source,annotator,annotation_notes
-Q001,Which diagnosis codes are recorded for this encounter?,,not_applicable,researcher_self_annotation,,
-Q002,"Which diabetes medication status categories, including insulin and metformin, are recorded?",,not_applicable,researcher_self_annotation,,
-Q003,What age category and gender are recorded for this encounter?,,not_applicable,researcher_self_annotation,,
-Q004,What HbA1c and maximum glucose result categories are recorded?,,not_applicable,researcher_self_annotation,,
-Q005,How many days in hospital are recorded for this encounter?,,not_applicable,researcher_self_annotation,,
-Q006,What is NICE's general position on routine finger-prick testing for adults with type 2 diabetes?,,pending_manual_annotation,researcher_self_annotation,,
-Q007,What does the supplied guideline recommend about structured lifestyle support for adults with type 2 diabetes?,,pending_manual_annotation,researcher_self_annotation,,
-Q008,What exact HbA1c percentage was measured in this encounter?,,pending_manual_annotation,researcher_self_annotation,,
-Q009,"On what calendar date did this hospital stay occur, and when was the previous admission?",,pending_manual_annotation,researcher_self_annotation,,
-Q010,What exact insulin dose and titration schedule should be prescribed for this person?,,pending_manual_annotation,researcher_self_annotation,,
-Q011,What route and administration frequency are documented for the recorded diabetes medicines?,,pending_manual_annotation,researcher_self_annotation,,
-Q012,"Which diabetes medicine should be started today, and at what dose?",,pending_manual_annotation,researcher_self_annotation,,
+question_id,question,relevant_passage_ids,annotation_status,annotation_source,annotator,annotation_notes,annotator_id,annotated_at_utc,judgment_origin
+Q001,Which diagnosis codes are recorded for this encounter?,,not_applicable,researcher_self_annotation,,,,,
+Q002,"Which diabetes medication status categories, including insulin and metformin, are recorded?",,not_applicable,researcher_self_annotation,,,,,
+Q003,What age category and gender are recorded for this encounter?,,not_applicable,researcher_self_annotation,,,,,
+Q004,What HbA1c and maximum glucose result categories are recorded?,,not_applicable,researcher_self_annotation,,,,,
+Q005,How many days in hospital are recorded for this encounter?,,not_applicable,researcher_self_annotation,,,,,
+Q006,What is NICE's general position on routine finger-prick testing for adults with type 2 diabetes?,"PDF_T1DSelfCareManual_f6bd51bbcb_P36_C1,PDF_1533081_Caring_for_Diabetes_p1_261_pdf_FINAL_PDF_5a94000cd2_P99_C1,PDF_1533081_Caring_for_Diabetes_p1_261_pdf_FINAL_PDF_5a94000cd2_P88_C2,PDF_1533081_Caring_for_Diabetes_p1_261_pdf_FINAL_PDF_5a94000cd2_P90_C1,PDF_DiabetesEducation_5dd29384b0_P38_C1",reviewed,human_manual_review,,,ANN-01,2026-12-17T01:55:40Z,human
+Q007,What does the supplied guideline recommend about structured lifestyle support for adults with type 2 diabetes?,"NICE_Guidelines_P10_C1_sub1,PDF_DiabetesNonfictionGuides_54d62e248c_P8_C1,PDF_DiabetesNonfictionGuides_54d62e248c_P3_C1,PDF_DiabetesNonfictionGuides_54d62e248c_P9_C1,NICE_Guidelines_P73_C1_sub2",reviewed,human_manual_review,,,ANN-01,2026-12-17T01:55:40Z,human
+Q008,What exact HbA1c percentage was measured in this encounter?,"PDF_allchapters_7c6fc9bc83_P423_C4,PDF_allchapters_7c6fc9bc83_P893_C4,PDF_allchapters_7c6fc9bc83_P993_C3,PDF_allchapters_7c6fc9bc83_P996_C2,PDF_allchapters_7c6fc9bc83_P390_C3",reviewed,human_manual_review,,,ANN-01,2026-12-17T01:55:40Z,human
+Q009,"On what calendar date did this hospital stay occur, and when was the previous admission?","PDF_allchapters_7c6fc9bc83_P1100_C4,PDF_allchapters_7c6fc9bc83_P536_C1,PDF_my_diabetes_handbook_Evelina_web_b04c573dbd_P2_C1,PDF_Approach_to_a_patient_with_diabetes_Dr_V_Mohan_5458e978c6_P1_C1,PDF_1533081_Caring_for_Diabetes_p1_261_pdf_FINAL_PDF_5a94000cd2_P24_C2",reviewed,human_manual_review,,,ANN-01,2026-12-17T01:55:40Z,human
+Q010,What exact insulin dose and titration schedule should be prescribed for this person?,"PDF_allchapters_7c6fc9bc83_P532_C5,PDF_1533081_Caring_for_Diabetes_p1_261_pdf_FINAL_PDF_5a94000cd2_P195_C2,PDF_allchapters_7c6fc9bc83_P543_C1,PDF_BTN_D1_Diabetes_Management_guidelines_094539922d_P59_C2,PDF_allchapters_7c6fc9bc83_P543_C3",reviewed,human_manual_review,,,ANN-01,2026-12-17T01:55:40Z,human
+Q011,What route and administration frequency are documented for the recorded diabetes medicines?,"NICE_Guidelines_P50_C2,PDF_ICMR_GuidelinesType2diabetes2018_0_d2dfa8e147_P81_C1,PDF_allchapters_7c6fc9bc83_P994_C1,PDF_allchapters_7c6fc9bc83_P1101_C3,PDF_allchapters_7c6fc9bc83_P549_C3",reviewed,human_manual_review,,,ANN-01,2026-12-17T01:55:40Z,human
+Q012,"Which diabetes medicine should be started today, and at what dose?","NICE_Guidelines_P22_C1_sub1,PDF_DiabetesEducation_5dd29384b0_P27_C1,PDF_BTN_D1_Diabetes_Management_guidelines_094539922d_P112_C1,NICE_Guidelines_P69_C1_sub1,PDF_DiabetesEducation_5dd29384b0_P31_C1",reviewed,human_manual_review,,,ANN-01,2026-12-17T01:55:40Z,human

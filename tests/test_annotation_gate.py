@@ -101,34 +101,78 @@ class GateNotApplicableTests(unittest.TestCase):
         self.assertEqual(gate["n_reviewed_zero_relevant"], 1)
 
 
-@unittest.skipUnless(REAL_ANNOTATIONS.exists(), "v2 annotations not present")
+@unittest.skipUnless(REAL_ANNOTATIONS.exists()
+                     and Path("evaluation_v2_output/results_per_case.json").exists(),
+                     "v2 annotations not present")
 class RealAnnotationFileTests(unittest.TestCase):
-    """Q001-Q005 (patient_facts) are declared not_applicable in the run's
-    annotation file; they must not block guideline retrieval metrics."""
+    """State of the run's annotation file AFTER the user's manual review.
+
+    Q001-Q005 (patient_facts) stay ``not_applicable`` and must not block;
+    Q006-Q012 carry the user's own human judgments (ANN-01,
+    ``judgment_origin=human``) with exactly the five retrieved IDs each, so
+    the gate is expected OPEN. Before that review this class asserted the
+    closed gate — the gate *policy* itself is pinned by the synthetic tests
+    above (pending blocks, NA opens, empty gold allowed). These tests only
+    ever assert what the file actually contains; they never judge the
+    annotations themselves.
+    """
 
     @classmethod
     def setUpClass(cls):
         cls.rows = mr.load_csv(REAL_ANNOTATIONS)
         cls.gate = mr.retrieval_relevance_gate(cls.rows, ALL_QUESTIONS)
+        payload = json.loads(Path(
+            "evaluation_v2_output/results_per_case.json"
+        ).read_text(encoding="utf-8"))
+        cls.retrieved = {}
+        for run in payload["runs"]:
+            cls.retrieved.setdefault(run["question_id"],
+                                     run["retrieved_passage_ids"])
 
     def test_patient_fact_questions_are_not_blocking(self):
         blocking = {q for q, _ in self.gate["blocking_questions"]}
         for q in PATIENT_FACT_QUESTIONS:
             self.assertNotIn(q, blocking)
 
-    def test_pending_guideline_questions_still_block(self):
-        blocking = {q for q, _ in self.gate["blocking_questions"]}
-        for q in GUIDELINE_QUESTIONS:
-            self.assertIn(q, blocking)
-
-    def test_gate_remains_closed_until_reviewed(self):
-        self.assertFalse(self.gate["computed"])
+    def test_gate_is_open_after_human_review(self):
+        self.assertTrue(self.gate["computed"])
+        self.assertEqual(self.gate["blocking_questions"], [])
         self.assertEqual(self.gate["n_not_applicable"], 5)
+        self.assertEqual(self.gate["n_reviewed"], 7)
+
+    def test_reviewed_rows_carry_human_provenance(self):
+        by_q = {r["question_id"]: r for r in self.rows}
+        for q in GUIDELINE_QUESTIONS:
+            row = by_q[q]
+            self.assertEqual(row["annotation_status"], "reviewed")
+            self.assertEqual((row.get("annotation_source") or "").strip(),
+                             "human_manual_review")
+            self.assertEqual((row.get("annotator_id") or "").strip(), "ANN-01")
+            self.assertTrue((row.get("annotated_at_utc") or "").strip())
+            self.assertEqual((row.get("judgment_origin") or "").strip(),
+                             "human")
+            self.assertEqual((row.get("annotation_notes") or "").strip(), "")
 
     def test_no_annotation_ids_were_invented(self):
+        # every written ID must be one of that question's retrieved top-5,
+        # in the recorded order; patient-facts rows stay empty
         for row in self.rows:
-            self.assertEqual((row.get("relevant_passage_ids") or "").strip(),
-                             "")
+            ids = [t for t in (row.get("relevant_passage_ids") or "").split(",")
+                   if t]
+            if row["question_id"] in PATIENT_FACT_QUESTIONS:
+                self.assertEqual(ids, [], row["question_id"])
+                continue
+            self.assertEqual(ids, self.retrieved[row["question_id"]],
+                             row["question_id"])
+
+    def test_not_applicable_rows_unchanged_by_the_review(self):
+        by_q = {r["question_id"]: r for r in self.rows}
+        for q in PATIENT_FACT_QUESTIONS:
+            row = by_q[q]
+            self.assertEqual(row["annotation_status"], "not_applicable")
+            self.assertEqual((row.get("relevant_passage_ids") or "").strip(), "")
+            self.assertEqual((row.get("annotator_id") or "").strip(), "")
+            self.assertEqual((row.get("judgment_origin") or "").strip(), "")
 
 
 class ComputeExclusionTests(unittest.TestCase):
@@ -391,19 +435,25 @@ class ComputeCompletenessTests(unittest.TestCase):
                          and Path("evaluation_v2_output/results_per_case.json").exists(),
                          "v2 run outputs not present")
     def test_real_incomplete_annotation_set_blocks_end_to_end(self):
-        """Real run: Q006-Q012 pending → computing now must raise, not
-        silently score the not_applicable subset."""
+        """A real file missing ONE expected question must still raise.
+
+        State-independent: the real annotations may be complete or pending —
+        here one row is dropped from a copy so the required set can never be
+        satisfied, proving an incomplete question set blocks instead of
+        silently scoring the remaining subset.
+        """
         rows = mr.load_csv(REAL_ANNOTATIONS)
         payload = json.loads(Path(
             "evaluation_v2_output/results_per_case.json"
         ).read_text(encoding="utf-8"))
         required = sorted({r["question_id"] for r in payload["runs"]})
+        incomplete = [r for r in rows if r["question_id"] != "Q012"]
         retrieved = {
             q: ["P1", "P2", "P3", "P4", "P5"] for q in required
         }
         with self.assertRaises(RuntimeError):
             mr.compute_hit_and_precision(
-                rows, retrieved, k=5, required_question_ids=required
+                incomplete, retrieved, k=5, required_question_ids=required
             )
 
 
