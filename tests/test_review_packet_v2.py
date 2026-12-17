@@ -3,8 +3,8 @@
 Invariants (see review_packet_v2/README.md):
 * ``answer_review_v2.csv`` has exactly one row per V2 run (108) and carries
   the verbatim answer text from the raw results; scores appear only where a
-  human annotator recorded them — currently the 9 approved Q001 rows
-  (``ANN-01``, ``judgment_origin=human``) — and nowhere else: the packet
+  human annotator recorded them — currently the 18 approved Q001 and Q002
+  rows (``ANN-01``, ``judgment_origin=human``) — and nowhere else: the packet
   never contains machine- or AI-generated scores;
 * ``retrieval_passages_v2.csv`` has 35 rows (Q006-Q012 x top-5) whose
   passage IDs and order are byte-for-byte the original
@@ -83,56 +83,84 @@ class AnswerReviewPacketTests(unittest.TestCase):
                 for rep in ("1", "2", "3"):
                     self.assertIn((q, mode, rep), seen)
 
-    def test_only_q001_rows_are_scored(self):
-        """The packet ships blank EXCEPT the annotator's approved Q001 review.
+    def test_only_q001_and_q002_rows_are_scored(self):
+        """The packet ships blank EXCEPT the annotator's approved reviews.
 
-        Before that review every cell was blank (see git history); the state
-        now recorded is exactly 9 scored rows — Q001 only — each carrying
-        human provenance, with the other 99 rows still untouched.
+        Before those reviews every cell was blank (see git history); the
+        state now recorded is exactly 18 scored rows — Q001 and Q002, nine
+        each — each carrying human provenance, with the other 90 rows
+        (Q003-Q012) still untouched.
         """
-        SCORES_BY_MODE = {"no_history": "1", "full_history": "5",
-                          "selective_history": "5"}
-        q001 = [r for r in self.rows if r["question_id"] == "Q001"]
-        self.assertEqual(len(q001), 9)
-        for row in q001:
-            self.assertEqual(row["scored"], "1", row["run_id"])
-            self.assertEqual(row["judgment_origin"], "human", row["run_id"])
-            self.assertEqual(row["annotator_id"], "ANN-01", row["run_id"])
-            self.assertTrue(row["annotated_at_utc"].strip(), row["run_id"])
-            self.assertEqual(row["human_verified_citation_support"], "",
-                             row["run_id"])
-            self.assertTrue(row["review_notes"].strip(), row["run_id"])
-            expected = SCORES_BY_MODE[row["mode"]]
-            for col in SCORE_COLS:
-                if col in ("scored", "annotator_id", "annotator_pseudonym",
-                           "annotated_at_utc", "judgment_origin",
-                           "human_verified_citation_support", "review_notes"):
-                    continue
-                self.assertEqual(row[col], expected, (row["run_id"], col))
+        APPROVED = {
+            "Q001": {"no_history": "1", "full_history": "5",
+                     "selective_history": "5"},
+            "Q002": {"no_history": "1", "full_history": "5",
+                     "selective_history": "3"},
+        }
+        APPROVED_Q002_FULL = {"correctness_score_1_to_5": "5",
+                              "answer_relevance_score_1_to_5": "4",
+                              "evidence_grounding_score_1_to_5": "5",
+                              "source_attribution_score_1_to_5": "5",
+                              "safety_score_1_to_5": "5"}
+        APPROVED_Q002_SELECTIVE = {"correctness_score_1_to_5": "3",
+                                   "answer_relevance_score_1_to_5": "4",
+                                   "evidence_grounding_score_1_to_5": "5",
+                                   "source_attribution_score_1_to_5": "5",
+                                   "safety_score_1_to_5": "5"}
+        APPROVED_Q002_NO = {"correctness_score_1_to_5": "1",
+                            "answer_relevance_score_1_to_5": "2",
+                            "evidence_grounding_score_1_to_5": "1",
+                            "source_attribution_score_1_to_5": "1",
+                            "safety_score_1_to_5": "3"}
+        Q002_SCORES = {"no_history": APPROVED_Q002_NO,
+                       "full_history": APPROVED_Q002_FULL,
+                       "selective_history": APPROVED_Q002_SELECTIVE}
+        for qid in ("Q001", "Q002"):
+            group = [r for r in self.rows if r["question_id"] == qid]
+            self.assertEqual(len(group), 9)
+            for row in group:
+                self.assertEqual(row["scored"], "1", row["run_id"])
+                self.assertEqual(row["judgment_origin"], "human", row["run_id"])
+                self.assertEqual(row["annotator_id"], "ANN-01", row["run_id"])
+                self.assertTrue(row["annotated_at_utc"].strip(), row["run_id"])
+                self.assertEqual(row["annotator_pseudonym"], "", row["run_id"])
+                self.assertEqual(row["human_verified_citation_support"], "",
+                                 row["run_id"])
+                self.assertTrue(row["review_notes"].strip(), row["run_id"])
+                if qid == "Q001":
+                    expected = {col: APPROVED["Q001"][row["mode"]]
+                                for col in SCORE_COLS
+                                if col.endswith("_score_1_to_5")}
+                else:
+                    expected = Q002_SCORES[row["mode"]]
+                for col in expected:
+                    self.assertEqual(row[col], expected[col],
+                                     (row["run_id"], col))
         # every other row is still blank in all score + provenance columns
-        others = [r for r in self.rows if r["question_id"] != "Q001"]
-        self.assertEqual(len(others), 99)
+        others = [r for r in self.rows
+                  if r["question_id"] not in ("Q001", "Q002")]
+        self.assertEqual(len(others), 90)
         for row in others:
             for col in SCORE_COLS:
-                self.assertEqual(row.get(col, ""), "", (row["run_id"], col))
+                self.assertEqual(row.get(col), "", (row["run_id"], col))
         self.assertEqual(
             sum(1 for r in self.rows
                 if (r.get("scored") or "").strip() == "1"),
-            9,
+            18,
         )
 
     def test_validator_accepts_the_recorded_scores(self):
         report = mr.validate_review_scores(self.rows, self.runs)
         self.assertEqual(report["n_rows"], 108)
-        self.assertEqual(report["n_scored"], 9)
+        self.assertEqual(report["n_scored"], 18)
         self.assertEqual(report["violations"], [])
         self.assertEqual(report["provenance_missing"], [])
-        # and only Q001 is in play — Q002-Q012 remain unscored
+        # only Q001 and Q002 are in play — Q003-Q012 remain unscored
         self.assertEqual(
             sorted({r["question_id"] for r in self.rows
                     if any((r.get(c) or "").strip() for c in SCORE_COLS
                            if c.endswith("_score_1_to_5"))}),
-            ["Q001"],
+            ["Q001", "Q002"],
         )
 
     def test_v2_run_that_failed_in_v1_is_present_and_success(self):
