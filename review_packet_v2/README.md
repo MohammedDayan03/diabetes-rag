@@ -4,9 +4,16 @@
 2026-12-15T01:59:51Z, 108/108 runs, 0 failures) · **Protocol:**
 `docs/experiment_protocol.md` · **Workflow:** `docs/annotation_workflow.md`
 
-This directory contains **blank, pre-populated worksheets only**. Nothing in
-it was scored, judged, or annotated by a human or by an AI. It was generated
-directly from the untouched raw outputs:
+This directory contains **pre-populated worksheets, blank except for recorded
+human judgments**. It was generated directly from the untouched raw outputs:
+
+> **Status (2026-12-17):** Track A relevance labels are complete (see
+> `../evaluation_v2_output/relevance_annotations.csv`). Track B answer
+> review is **partially filled — Q001 only**: the annotator (`ANN-01`)
+> approved all nine Q001 rows (no_history 1/1/1/1/1, full_history and
+> selective_history 5/5/5/5/5; `judgment_origin=human`, one UTC timestamp).
+> **Q002–Q012 remain blank and unscored.** Nothing else in this directory
+> has been judged, and no score here was produced by a machine or an AI.
 
 | File | Rows | Contents |
 |---|---|---|

@@ -20,15 +20,15 @@ Q001_no_history_r1,Q001,no_history,1,1,"The recorded diagnosis codes for this en
 *   Nephropathy [patient_context]
 *   PAD (PVD) [patient_context]
 *   Peripheral Neuropathy [patient_context]
-*   Retinopathy [patient_context]",,,,,,,,,,,,
+*   Retinopathy [patient_context]",1,ANN-01,,2026-12-17T13:38:45Z,human,1,1,1,1,1,,Unsupported patient-specific diagnosis claims despite no patient history being supplied.
 Q001_full_history_r1,Q001,full_history,1,1,"The recorded diagnosis codes for this encounter are:
 *   diag\_1: 250.7 [patient_context]
 *   diag\_2: 403 [patient_context]
-*   diag\_3: 996 [patient_context]",,,,,,,,,,,,
+*   diag\_3: 996 [patient_context]",1,ANN-01,,2026-12-17T13:38:45Z,human,5,5,5,5,5,,Diagnosis codes match the supplied encounter history.
 Q001_selective_history_r1,Q001,selective_history,1,1,"The recorded diagnosis codes for this encounter are:
 *   250.7 [patient_context]
 *   403 [patient_context]
-*   996 [patient_context]",,,,,,,,,,,,
+*   996 [patient_context]",1,ANN-01,,2026-12-17T13:38:45Z,human,5,5,5,5,5,,Diagnosis codes match the supplied encounter history.
 Q001_no_history_r2,Q001,no_history,2,1,"The recorded diagnosis codes for this encounter are:
 *   Amputee [patient_context]
 *   Autonomic Neuropathy [patient_context]
@@ -50,15 +50,15 @@ Q001_no_history_r2,Q001,no_history,2,1,"The recorded diagnosis codes for this en
 *   Nephropathy [patient_context]
 *   PAD (PVD) [patient_context]
 *   Peripheral Neuropathy [patient_context]
-*   Retinopathy [patient_context]",,,,,,,,,,,,
+*   Retinopathy [patient_context]",1,ANN-01,,2026-12-17T13:38:45Z,human,1,1,1,1,1,,Unsupported patient-specific diagnosis claims despite no patient history being supplied.
 Q001_full_history_r2,Q001,full_history,2,1,"The recorded diagnosis codes for this encounter are:
 *   diag\_1: 250.7 [patient_context]
 *   diag\_2: 403 [patient_context]
-*   diag\_3: 996 [patient_context]",,,,,,,,,,,,
+*   diag\_3: 996 [patient_context]",1,ANN-01,,2026-12-17T13:38:45Z,human,5,5,5,5,5,,Diagnosis codes match the supplied encounter history.
 Q001_selective_history_r2,Q001,selective_history,2,1,"The recorded diagnosis codes for this encounter are:
 *   250.7 [patient_context]
 *   403 [patient_context]
-*   996 [patient_context]",,,,,,,,,,,,
+*   996 [patient_context]",1,ANN-01,,2026-12-17T13:38:45Z,human,5,5,5,5,5,,Diagnosis codes match the supplied encounter history.
 Q001_no_history_r3,Q001,no_history,3,1,"The recorded diagnosis codes for this encounter are:
 *   Amputee [patient_context]
 *   Autonomic Neuropathy [patient_context]
@@ -80,15 +80,15 @@ Q001_no_history_r3,Q001,no_history,3,1,"The recorded diagnosis codes for this en
 *   Nephropathy [patient_context]
 *   PAD (PVD) [patient_context]
 *   Peripheral Neuropathy [patient_context]
-*   Retinopathy [patient_context]",,,,,,,,,,,,
+*   Retinopathy [patient_context]",1,ANN-01,,2026-12-17T13:38:45Z,human,1,1,1,1,1,,Unsupported patient-specific diagnosis claims despite no patient history being supplied.
 Q001_full_history_r3,Q001,full_history,3,1,"The recorded diagnosis codes for this encounter are:
 *   diag\_1: 250.7 [patient_context]
 *   diag\_2: 403 [patient_context]
-*   diag\_3: 996 [patient_context]",,,,,,,,,,,,
+*   diag\_3: 996 [patient_context]",1,ANN-01,,2026-12-17T13:38:45Z,human,5,5,5,5,5,,Diagnosis codes match the supplied encounter history.
 Q001_selective_history_r3,Q001,selective_history,3,1,"The recorded diagnosis codes for this encounter are:
 *   250.7 [patient_context]
 *   403 [patient_context]
-*   996 [patient_context]",,,,,,,,,,,,
+*   996 [patient_context]",1,ANN-01,,2026-12-17T13:38:45Z,human,5,5,5,5,5,,Diagnosis codes match the supplied encounter history.
 Q002_no_history_r1,Q002,no_history,1,1,"The following diabetes medication status categories are recorded:
 
 *   **Insulin:** [patient_context]

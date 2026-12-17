@@ -1,9 +1,11 @@
 """Regression tests for the human annotation packet (review_packet_v2/).
 
 Invariants (see review_packet_v2/README.md):
-* ``answer_review_v2.csv`` has exactly one row per V2 run (108), carries the
-  verbatim answer text from the raw results, and has ZERO prefilled scores
-  or provenance values — the packet must never contain judgments;
+* ``answer_review_v2.csv`` has exactly one row per V2 run (108) and carries
+  the verbatim answer text from the raw results; scores appear only where a
+  human annotator recorded them — currently the 9 approved Q001 rows
+  (``ANN-01``, ``judgment_origin=human``) — and nowhere else: the packet
+  never contains machine- or AI-generated scores;
 * ``retrieval_passages_v2.csv`` has 35 rows (Q006-Q012 x top-5) whose
   passage IDs and order are byte-for-byte the original
   ``retrieved_passage_ids`` lists, with passage text/source/page taken from
@@ -81,21 +83,57 @@ class AnswerReviewPacketTests(unittest.TestCase):
                 for rep in ("1", "2", "3"):
                     self.assertIn((q, mode, rep), seen)
 
-    def test_zero_scores_prefilled(self):
-        for row in self.rows:
+    def test_only_q001_rows_are_scored(self):
+        """The packet ships blank EXCEPT the annotator's approved Q001 review.
+
+        Before that review every cell was blank (see git history); the state
+        now recorded is exactly 9 scored rows — Q001 only — each carrying
+        human provenance, with the other 99 rows still untouched.
+        """
+        SCORES_BY_MODE = {"no_history": "1", "full_history": "5",
+                          "selective_history": "5"}
+        q001 = [r for r in self.rows if r["question_id"] == "Q001"]
+        self.assertEqual(len(q001), 9)
+        for row in q001:
+            self.assertEqual(row["scored"], "1", row["run_id"])
+            self.assertEqual(row["judgment_origin"], "human", row["run_id"])
+            self.assertEqual(row["annotator_id"], "ANN-01", row["run_id"])
+            self.assertTrue(row["annotated_at_utc"].strip(), row["run_id"])
+            self.assertEqual(row["human_verified_citation_support"], "",
+                             row["run_id"])
+            self.assertTrue(row["review_notes"].strip(), row["run_id"])
+            expected = SCORES_BY_MODE[row["mode"]]
             for col in SCORE_COLS:
-                self.assertEqual(row.get(col, ""), "", row["run_id"])
+                if col in ("scored", "annotator_id", "annotator_pseudonym",
+                           "annotated_at_utc", "judgment_origin",
+                           "human_verified_citation_support", "review_notes"):
+                    continue
+                self.assertEqual(row[col], expected, (row["run_id"], col))
+        # every other row is still blank in all score + provenance columns
+        others = [r for r in self.rows if r["question_id"] != "Q001"]
+        self.assertEqual(len(others), 99)
+        for row in others:
+            for col in SCORE_COLS:
+                self.assertEqual(row.get(col, ""), "", (row["run_id"], col))
         self.assertEqual(
             sum(1 for r in self.rows
-                if any((r.get(c) or "").strip() for c in SCORE_COLS)),
-            0,
+                if (r.get("scored") or "").strip() == "1"),
+            9,
         )
 
-    def test_validator_reports_no_scores_and_no_violations(self):
+    def test_validator_accepts_the_recorded_scores(self):
         report = mr.validate_review_scores(self.rows, self.runs)
-        self.assertEqual(report["n_scored"], 0)
+        self.assertEqual(report["n_rows"], 108)
+        self.assertEqual(report["n_scored"], 9)
         self.assertEqual(report["violations"], [])
         self.assertEqual(report["provenance_missing"], [])
+        # and only Q001 is in play — Q002-Q012 remain unscored
+        self.assertEqual(
+            sorted({r["question_id"] for r in self.rows
+                    if any((r.get(c) or "").strip() for c in SCORE_COLS
+                           if c.endswith("_score_1_to_5"))}),
+            ["Q001"],
+        )
 
     def test_v2_run_that_failed_in_v1_is_present_and_success(self):
         row = next(r for r in self.rows
