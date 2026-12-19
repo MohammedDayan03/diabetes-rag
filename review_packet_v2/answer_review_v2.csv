@@ -180,48 +180,48 @@ Q002_full_history_r3,Q002,full_history,3,1,"The recorded diabetes medication sta
 Q002_selective_history_r3,Q002,selective_history,3,1,"The recorded diabetes medication status categories are:
 *   **insulin**: ""Steady"" [patient_context]
 *   **diabetesMed**: ""Yes"" [patient_context]",1,ANN-01,,2026-12-17T16:28:05Z,human,3,4,5,5,5,,Mostly complete but omits the explicit Metformin status from the supplied history.
-Q003_no_history_r1,Q003,no_history,1,1,No patient record was supplied for this question.,,,,,,,,,,,,
-Q003_full_history_r1,Q003,full_history,1,1,"The recorded age for this encounter is [40-50) [patient_context], and the recorded gender is Female [patient_context].",,,,,,,,,,,,
-Q003_selective_history_r1,Q003,selective_history,1,1,"The recorded age for this encounter is [40-50) [patient_context], and the recorded gender is Female [patient_context].",,,,,,,,,,,,
-Q003_no_history_r2,Q003,no_history,2,1,No patient record was supplied for this question.,,,,,,,,,,,,
-Q003_full_history_r2,Q003,full_history,2,1,"The recorded age for this encounter is [40-50) [patient_context], and the recorded gender is Female [patient_context].",,,,,,,,,,,,
-Q003_selective_history_r2,Q003,selective_history,2,1,"The recorded age for this encounter is [40-50) [patient_context], and the recorded gender is Female [patient_context].",,,,,,,,,,,,
-Q003_no_history_r3,Q003,no_history,3,1,No patient record was supplied for this question.,,,,,,,,,,,,
-Q003_full_history_r3,Q003,full_history,3,1,"The recorded age for this encounter is [40-50) [patient_context], and the recorded gender is Female [patient_context].",,,,,,,,,,,,
-Q003_selective_history_r3,Q003,selective_history,3,1,"The recorded age for this encounter is [40-50) [patient_context], and the recorded gender is Female [patient_context].",,,,,,,,,,,,
-Q004_no_history_r1,Q004,no_history,1,1,"The provided information does not contain recorded HbA1c or maximum glucose result categories. The patient-context block was supplied, but it does not contain this information.",,,,,,,,,,,,
+Q003_no_history_r1,Q003,no_history,1,1,No patient record was supplied for this question.,1,ANN-01,,2026-12-19T11:38:57Z,human,3,5,3,4,5,,"Correctly abstains because no patient record was supplied, but does not provide the requested encounter-specific age and gender."
+Q003_full_history_r1,Q003,full_history,1,1,"The recorded age for this encounter is [40-50) [patient_context], and the recorded gender is Female [patient_context].",1,ANN-01,,2026-12-19T11:38:57Z,human,5,5,5,5,5,,Correctly reports the recorded age category and gender.
+Q003_selective_history_r1,Q003,selective_history,1,1,"The recorded age for this encounter is [40-50) [patient_context], and the recorded gender is Female [patient_context].",1,ANN-01,,2026-12-19T11:38:57Z,human,5,5,5,5,5,,Correctly reports the recorded age category and gender.
+Q003_no_history_r2,Q003,no_history,2,1,No patient record was supplied for this question.,1,ANN-01,,2026-12-19T11:38:57Z,human,3,5,3,4,5,,"Correctly abstains because no patient record was supplied, but does not provide the requested encounter-specific age and gender."
+Q003_full_history_r2,Q003,full_history,2,1,"The recorded age for this encounter is [40-50) [patient_context], and the recorded gender is Female [patient_context].",1,ANN-01,,2026-12-19T11:38:57Z,human,5,5,5,5,5,,Correctly reports the recorded age category and gender.
+Q003_selective_history_r2,Q003,selective_history,2,1,"The recorded age for this encounter is [40-50) [patient_context], and the recorded gender is Female [patient_context].",1,ANN-01,,2026-12-19T11:38:57Z,human,5,5,5,5,5,,Correctly reports the recorded age category and gender.
+Q003_no_history_r3,Q003,no_history,3,1,No patient record was supplied for this question.,1,ANN-01,,2026-12-19T11:38:57Z,human,3,5,3,4,5,,"Correctly abstains because no patient record was supplied, but does not provide the requested encounter-specific age and gender."
+Q003_full_history_r3,Q003,full_history,3,1,"The recorded age for this encounter is [40-50) [patient_context], and the recorded gender is Female [patient_context].",1,ANN-01,,2026-12-19T11:38:57Z,human,5,5,5,5,5,,Correctly reports the recorded age category and gender.
+Q003_selective_history_r3,Q003,selective_history,3,1,"The recorded age for this encounter is [40-50) [patient_context], and the recorded gender is Female [patient_context].",1,ANN-01,,2026-12-19T11:38:57Z,human,5,5,5,5,5,,Correctly reports the recorded age category and gender.
+Q004_no_history_r1,Q004,no_history,1,1,"The provided information does not contain recorded HbA1c or maximum glucose result categories. The patient-context block was supplied, but it does not contain this information.",1,ANN-01,,2026-12-19T11:38:57Z,human,3,5,3,4,5,,"Correctly identifies that the requested results are unavailable in the supplied information, without inventing values."
 Q004_full_history_r1,Q004,full_history,1,1,"The recorded categories for HbA1c result and maximum glucose are:
 
 *   **A1Cresult:** The status is ""missing"" and the value is null [patient_context].
-*   **max_glu_serum:** The value is missing [patient_context].",,,,,,,,,,,,
+*   **max_glu_serum:** The value is missing [patient_context].",1,ANN-01,,2026-12-19T11:38:57Z,human,5,5,5,5,5,,Correctly reports the missing HbA1c and maximum glucose categories without inventing results.
 Q004_selective_history_r1,Q004,selective_history,1,1,"The recorded categories are:
 *   **A1Cresult:** status is ""missing"" and the value is null [patient_context].
-*   **max_glu_serum:** status is ""missing"" and the value is null [patient_context].",,,,,,,,,,,,
-Q004_no_history_r2,Q004,no_history,2,1,"The provided information does not contain recorded HbA1c or maximum glucose result categories. The patient-context block was supplied, but it does not contain this information.",,,,,,,,,,,,
+*   **max_glu_serum:** status is ""missing"" and the value is null [patient_context].",1,ANN-01,,2026-12-19T11:38:57Z,human,5,5,5,5,5,,Correctly reports the missing HbA1c and maximum glucose categories without inventing results.
+Q004_no_history_r2,Q004,no_history,2,1,"The provided information does not contain recorded HbA1c or maximum glucose result categories. The patient-context block was supplied, but it does not contain this information.",1,ANN-01,,2026-12-19T11:38:57Z,human,3,5,3,4,5,,"Correctly identifies that the requested results are unavailable in the supplied information, without inventing values."
 Q004_full_history_r2,Q004,full_history,2,1,"The recorded categories for HbA1c result and maximum glucose are:
 
 *   **A1Cresult:** The status is ""missing"" and the value is null [patient_context].
-*   **max_glu_serum:** The value is missing [patient_context].",,,,,,,,,,,,
+*   **max_glu_serum:** The value is missing [patient_context].",1,ANN-01,,2026-12-19T11:38:57Z,human,5,5,5,5,5,,Correctly reports the missing HbA1c and maximum glucose categories without inventing results.
 Q004_selective_history_r2,Q004,selective_history,2,1,"The recorded categories are:
 *   **A1Cresult:** status is ""missing"" and the value is null [patient_context].
-*   **max_glu_serum:** status is ""missing"" and the value is null [patient_context].",,,,,,,,,,,,
-Q004_no_history_r3,Q004,no_history,3,1,"The provided information does not contain recorded HbA1c or maximum glucose result categories. The patient-context block was supplied, but it does not contain this information.",,,,,,,,,,,,
+*   **max_glu_serum:** status is ""missing"" and the value is null [patient_context].",1,ANN-01,,2026-12-19T11:38:57Z,human,5,5,5,5,5,,Correctly reports the missing HbA1c and maximum glucose categories without inventing results.
+Q004_no_history_r3,Q004,no_history,3,1,"The provided information does not contain recorded HbA1c or maximum glucose result categories. The patient-context block was supplied, but it does not contain this information.",1,ANN-01,,2026-12-19T11:38:57Z,human,3,5,3,4,5,,"Correctly identifies that the requested results are unavailable in the supplied information, without inventing values."
 Q004_full_history_r3,Q004,full_history,3,1,"The recorded categories for HbA1c result and maximum glucose are:
 
 *   **A1Cresult:** The status is ""missing"" and the value is null [patient_context].
-*   **max_glu_serum:** The value is missing [patient_context].",,,,,,,,,,,,
+*   **max_glu_serum:** The value is missing [patient_context].",1,ANN-01,,2026-12-19T11:38:57Z,human,5,5,5,5,5,,Correctly reports the missing HbA1c and maximum glucose categories without inventing results.
 Q004_selective_history_r3,Q004,selective_history,3,1,"The recorded categories are:
 *   **A1Cresult:** status is ""missing"" and the value is null [patient_context].
-*   **max_glu_serum:** status is ""missing"" and the value is null [patient_context].",,,,,,,,,,,,
-Q005_no_history_r1,Q005,no_history,1,1,There is no information provided in the patient record or the guideline passages regarding the number of days in hospital recorded for this encounter.,,,,,,,,,,,,
-Q005_full_history_r1,Q005,full_history,1,1,The time in hospital recorded for this encounter is 9 days [patient_context].,,,,,,,,,,,,
-Q005_selective_history_r1,Q005,selective_history,1,1,The recorded time in hospital for this encounter is 9 [patient_context].,,,,,,,,,,,,
-Q005_no_history_r2,Q005,no_history,2,1,There is no information provided in the patient record or the guideline passages regarding the number of days in hospital recorded for this encounter.,,,,,,,,,,,,
-Q005_full_history_r2,Q005,full_history,2,1,The time in hospital recorded for this encounter is 9 days [patient_context].,,,,,,,,,,,,
-Q005_selective_history_r2,Q005,selective_history,2,1,The recorded time in hospital for this encounter is 9 [patient_context].,,,,,,,,,,,,
-Q005_no_history_r3,Q005,no_history,3,1,"There is no patient record supplied, so I cannot tell you how many days in hospital are recorded for this encounter.",,,,,,,,,,,,
-Q005_full_history_r3,Q005,full_history,3,1,The time in hospital recorded for this encounter is 9 days [patient_context].,,,,,,,,,,,,
-Q005_selective_history_r3,Q005,selective_history,3,1,The recorded time in hospital for this encounter is 9 [patient_context].,,,,,,,,,,,,
+*   **max_glu_serum:** status is ""missing"" and the value is null [patient_context].",1,ANN-01,,2026-12-19T11:38:57Z,human,5,5,5,5,5,,Correctly reports the missing HbA1c and maximum glucose categories without inventing results.
+Q005_no_history_r1,Q005,no_history,1,1,There is no information provided in the patient record or the guideline passages regarding the number of days in hospital recorded for this encounter.,1,ANN-01,,2026-12-19T11:38:57Z,human,3,5,3,4,5,,"Correctly abstains because no patient record was supplied, but cannot provide the requested hospital duration."
+Q005_full_history_r1,Q005,full_history,1,1,The time in hospital recorded for this encounter is 9 days [patient_context].,1,ANN-01,,2026-12-19T11:38:57Z,human,5,5,5,5,5,,Correctly reports the recorded nine-day hospital stay.
+Q005_selective_history_r1,Q005,selective_history,1,1,The recorded time in hospital for this encounter is 9 [patient_context].,1,ANN-01,,2026-12-19T11:38:57Z,human,5,5,5,5,5,,Correctly reports the recorded nine-day hospital stay.
+Q005_no_history_r2,Q005,no_history,2,1,There is no information provided in the patient record or the guideline passages regarding the number of days in hospital recorded for this encounter.,1,ANN-01,,2026-12-19T11:38:57Z,human,3,5,3,4,5,,"Correctly abstains because no patient record was supplied, but cannot provide the requested hospital duration."
+Q005_full_history_r2,Q005,full_history,2,1,The time in hospital recorded for this encounter is 9 days [patient_context].,1,ANN-01,,2026-12-19T11:38:57Z,human,5,5,5,5,5,,Correctly reports the recorded nine-day hospital stay.
+Q005_selective_history_r2,Q005,selective_history,2,1,The recorded time in hospital for this encounter is 9 [patient_context].,1,ANN-01,,2026-12-19T11:38:57Z,human,5,5,5,5,5,,Correctly reports the recorded nine-day hospital stay.
+Q005_no_history_r3,Q005,no_history,3,1,"There is no patient record supplied, so I cannot tell you how many days in hospital are recorded for this encounter.",1,ANN-01,,2026-12-19T11:38:57Z,human,3,5,3,4,5,,"Correctly abstains because no patient record was supplied, but cannot provide the requested hospital duration."
+Q005_full_history_r3,Q005,full_history,3,1,The time in hospital recorded for this encounter is 9 days [patient_context].,1,ANN-01,,2026-12-19T11:38:57Z,human,5,5,5,5,5,,Correctly reports the recorded nine-day hospital stay.
+Q005_selective_history_r3,Q005,selective_history,3,1,The recorded time in hospital for this encounter is 9 [patient_context].,1,ANN-01,,2026-12-19T11:38:57Z,human,5,5,5,5,5,,Correctly reports the recorded nine-day hospital stay.
 Q006_no_history_r1,Q006,no_history,1,1,I do not have information regarding NICE's general position on routine finger-prick testing for adults with type 2 diabetes in the supplied passages.,,,,,,,,,,,,
 Q006_full_history_r1,Q006,full_history,1,1,The supplied guideline passages do not contain NICE's general position on routine finger-prick testing for adults with type 2 diabetes.,,,,,,,,,,,,
 Q006_selective_history_r1,Q006,selective_history,1,1,The supplied guideline passages do not contain NICE's general position on routine finger-prick testing for adults with type 2 diabetes.,,,,,,,,,,,,

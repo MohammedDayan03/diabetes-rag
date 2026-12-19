@@ -7,16 +7,16 @@
 This directory contains **pre-populated worksheets, blank except for recorded
 human judgments**. It was generated directly from the untouched raw outputs:
 
-> **Status (2026-12-17):** Track A relevance labels are complete (see
+> **Status (2026-12-19):** Track A relevance labels are complete (see
 > `../evaluation_v2_output/relevance_annotations.csv`). Track B answer
-> review is **partially filled — Q001 and Q002 only** (18 rows, 10 % of
-> the packet): the annotator (`ANN-01`, `judgment_origin=human`) approved
-> all nine Q001 rows (no_history 1/1/1/1/1, full_history and
-> selective_history 5/5/5/5/5) and all nine Q002 rows (no_history
-> 1/2/1/1/3, full_history 5/4/5/5/5, selective_history 3/4/5/5/5; one UTC
-> timestamp per question). **Q003–Q012 remain blank and unscored.**
-> Nothing else in this directory has been judged, and no score here was
-> produced by a machine or an AI.
+> review is **partially filled — Q001–Q005 only** (45 rows, 108-row
+> packet): the annotator (`ANN-01`, `judgment_origin=human`) approved all
+> nine rows of each question — Q001 (no_history 1/1/1/1/1; full &
+> selective 5/5/5/5/5), Q002 (no_history 1/2/1/1/3, full 5/4/5/5/5,
+> selective 3/4/5/5/5), and Q003–Q005 (no_history 3/5/3/4/5; full &
+> selective 5/5/5/5/5; one UTC timestamp per question).
+> **Q006–Q012 remain blank and unscored.** Nothing else in this directory
+> has been judged, and no score here was produced by a machine or an AI.
 
 | File | Rows | Contents |
 |---|---|---|
