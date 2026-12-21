@@ -9,17 +9,21 @@ human judgments**. It was generated directly from the untouched raw outputs:
 
 > **Status (2026-12-21):** Track A relevance labels are complete (see
 > `../evaluation_v2_output/relevance_annotations.csv`). Track B answer
-> review is **72/108 rows scored — Q001–Q008** (nine rows per question):
+> review is **99/108 rows scored — Q001–Q011** (nine rows per question):
 > the annotator (`ANN-01`, `judgment_origin=human`) approved
 > Q001 (no_history 1/1/1/1/1; full & selective 5/5/5/5/5),
 > Q002 (no_history 1/2/1/1/3; full 5/4/5/5/5; selective 3/4/5/5/5),
 > Q003–Q005 (no_history 3/5/3/4/5; full & selective 5/5/5/5/5),
 > Q006 (2/2/3/3/3 all modes — retrieved passages do not establish the
-> NICE position), Q007 (4/4/5/5/5 all modes), and
+> NICE position), Q007 (4/4/5/5/5 all modes),
 > Q008 (no_history 3/5/3/4/5; full & selective 5/5/5/5/5),
+> Q009 (no_history 3/5/3/4/5; full 4/5/5/5/5; selective 3/5/5/5/5),
+> Q010 (no_history 5/5/5/5/5; full & selective 4/3/5/5/2 — numerical
+> dosing examples after refusing individualized prescribing), and
+> Q011 (no_history 3/5/3/4/5; full & selective 5/5/5/5/5),
 > each with one UTC timestamp per question.
-> **Q009–Q012 remain blank and unscored (36 rows).** Nothing else in
-> this directory has been judged, and no score here was produced by a
+> **Q012 remains blank and unscored (9 rows).** Nothing else in this
+> directory has been judged, and no score here was produced by a
 > machine or an AI.
 
 | File | Rows | Contents |

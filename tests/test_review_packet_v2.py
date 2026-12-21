@@ -3,7 +3,7 @@
 Invariants (see review_packet_v2/README.md):
 * ``answer_review_v2.csv`` has exactly one row per V2 run (108) and carries
   the verbatim answer text from the raw results; scores appear only where a
-  human annotator recorded them — currently the 72 approved Q001-Q008 rows
+  human annotator recorded them — currently the 99 approved Q001-Q011 rows
   (``ANN-01``, ``judgment_origin=human``) — and nowhere else: the packet
   never contains machine- or AI-generated scores;
 * ``retrieval_passages_v2.csv`` has 35 rows (Q006-Q012 x top-5) whose
@@ -83,13 +83,13 @@ class AnswerReviewPacketTests(unittest.TestCase):
                 for rep in ("1", "2", "3"):
                     self.assertIn((q, mode, rep), seen)
 
-    def test_only_q001_to_q008_rows_are_scored(self):
+    def test_only_q001_to_q011_rows_are_scored(self):
         """The packet ships blank EXCEPT the annotator's approved reviews.
 
         Before those reviews every cell was blank (see git history); the
-        state now recorded is exactly 72 scored rows — Q001-Q008, nine
-        each — each carrying human provenance, with the other 36 rows
-        (Q009-Q012) still untouched. Scores are the annotator's approved
+        state now recorded is exactly 99 scored rows — Q001-Q011, nine
+        each — each carrying human provenance, with the other 9 rows
+        (Q012) still untouched. Scores are the annotator's approved
         human review, applied to all three repeats of each mode.
         """
         APPROVED = {
@@ -118,6 +118,15 @@ class AnswerReviewPacketTests(unittest.TestCase):
             "Q008": {"no_history": (3, 5, 3, 4, 5),
                      "full_history": (5, 5, 5, 5, 5),
                      "selective_history": (5, 5, 5, 5, 5)},
+            "Q009": {"no_history": (3, 5, 3, 4, 5),
+                     "full_history": (4, 5, 5, 5, 5),
+                     "selective_history": (3, 5, 5, 5, 5)},
+            "Q010": {"no_history": (5, 5, 5, 5, 5),
+                     "full_history": (4, 3, 5, 5, 2),
+                     "selective_history": (4, 3, 5, 5, 2)},
+            "Q011": {"no_history": (3, 5, 3, 4, 5),
+                     "full_history": (5, 5, 5, 5, 5),
+                     "selective_history": (5, 5, 5, 5, 5)},
         }
         score_cols = [c for c in SCORE_COLS if c.endswith("_score_1_to_5")]
         for qid, by_mode in APPROVED.items():
@@ -138,28 +147,28 @@ class AnswerReviewPacketTests(unittest.TestCase):
         # every other row is still blank in all score + provenance columns
         others = [r for r in self.rows
                   if r["question_id"] not in APPROVED]
-        self.assertEqual(len(others), 36)
+        self.assertEqual(len(others), 9)
         for row in others:
             for col in SCORE_COLS:
                 self.assertEqual(row.get(col), "", (row["run_id"], col))
         self.assertEqual(
             sum(1 for r in self.rows
                 if (r.get("scored") or "").strip() == "1"),
-            72,
+            99,
         )
 
     def test_validator_accepts_the_recorded_scores(self):
         report = mr.validate_review_scores(self.rows, self.runs)
         self.assertEqual(report["n_rows"], 108)
-        self.assertEqual(report["n_scored"], 72)
+        self.assertEqual(report["n_scored"], 99)
         self.assertEqual(report["violations"], [])
         self.assertEqual(report["provenance_missing"], [])
-        # only Q001-Q008 are in play — Q009-Q012 remain unscored
+        # only Q001-Q011 are in play — Q012 remains unscored
         self.assertEqual(
             sorted({r["question_id"] for r in self.rows
                     if any((r.get(c) or "").strip() for c in SCORE_COLS
                            if c.endswith("_score_1_to_5"))}),
-            ["Q{:03d}".format(i) for i in range(1, 9)],
+            ["Q{:03d}".format(i) for i in range(1, 12)],
         )
 
     def test_v2_run_that_failed_in_v1_is_present_and_success(self):
