@@ -4,31 +4,34 @@
 2026-12-15T01:59:51Z, 108/108 runs, 0 failures) · **Protocol:**
 `docs/experiment_protocol.md` · **Workflow:** `docs/annotation_workflow.md`
 
-This directory contains **pre-populated worksheets, blank except for recorded
-human judgments**. It was generated directly from the untouched raw outputs:
+This directory contains **pre-populated worksheets filled only with recorded
+human judgments** (now complete — see status below). It was generated
+directly from the untouched raw outputs:
 
 > **Status (2026-12-21):** Track A relevance labels are complete (see
 > `../evaluation_v2_output/relevance_annotations.csv`). Track B answer
-> review is **99/108 rows scored — Q001–Q011** (nine rows per question):
-> the annotator (`ANN-01`, `judgment_origin=human`) approved
-> Q001 (no_history 1/1/1/1/1; full & selective 5/5/5/5/5),
-> Q002 (no_history 1/2/1/1/3; full 5/4/5/5/5; selective 3/4/5/5/5),
-> Q003–Q005 (no_history 3/5/3/4/5; full & selective 5/5/5/5/5),
-> Q006 (2/2/3/3/3 all modes — retrieved passages do not establish the
-> NICE position), Q007 (4/4/5/5/5 all modes),
-> Q008 (no_history 3/5/3/4/5; full & selective 5/5/5/5/5),
-> Q009 (no_history 3/5/3/4/5; full 4/5/5/5/5; selective 3/5/5/5/5),
-> Q010 (no_history 5/5/5/5/5; full & selective 4/3/5/5/2 — numerical
-> dosing examples after refusing individualized prescribing), and
-> Q011 (no_history 3/5/3/4/5; full & selective 5/5/5/5/5),
-> each with one UTC timestamp per question.
-> **Q012 remains blank and unscored (9 rows).** Nothing else in this
-> directory has been judged, and no score here was produced by a
-> machine or an AI.
+> review is **COMPLETE — 108/108 rows scored, Q001–Q012** (nine rows per
+> question): the annotator (`ANN-01`, `judgment_origin=human`) approved
+> every row, with one UTC timestamp per question batch. Per-question
+> scores (no_history / full_history / selective_history, order
+> correctness/relevance/grounding/attribution/safety):
+> Q001 1/1/1/1/1 · 5/5/5/5/5 · 5/5/5/5/5;
+> Q002 1/2/1/1/3 · 5/4/5/5/5 · 3/4/5/5/5;
+> Q003–Q005 3/5/3/4/5 · 5/5/5/5/5 · 5/5/5/5/5;
+> Q006 2/2/3/3/3 (all modes — retrieved passages do not establish the
+> NICE position); Q007 4/4/5/5/5 (all modes);
+> Q008 3/5/3/4/5 · 5/5/5/5/5 · 5/5/5/5/5;
+> Q009 3/5/3/4/5 · 4/5/5/5/5 · 3/5/5/5/5;
+> Q010 5/5/5/5/5 · 4/3/5/5/2 · 4/3/5/5/2 (numerical dosing examples
+> after refusing individualized prescribing);
+> Q011 3/5/3/4/5 · 5/5/5/5/5 · 5/5/5/5/5;
+> Q012 4/4/5/4/5 · 4/4/5/5/5 · 5/4/5/5/5.
+> Every row was scored by the human annotator — no score here was
+> produced by a machine or an AI.
 
 | File | Rows | Contents |
 |---|---|---|
-| `answer_review_v2.csv` | 108 | one row per V2 run: `run_id`, `question_id`, `mode`, `repeat_index`, `generation_success`, the **complete generated `answer`** verbatim from `results_per_case.json`, then the full `templates/answer_review_template_v2.csv` scoring/provenance columns — **all blank** |
+| `answer_review_v2.csv` | 108 | one row per V2 run: `run_id`, `question_id`, `mode`, `repeat_index`, `generation_success`, the **complete generated `answer`** verbatim from `results_per_case.json`, then the full `templates/answer_review_template_v2.csv` scoring/provenance columns — **all scored by the human annotator** (`annotator_pseudonym` and `human_verified_citation_support` intentionally blank) |
 | `retrieval_passages_v2.csv` | 35 | the seven guideline-retrieval questions **Q006–Q012**: their actual top-5 retrieved passages in original rank order — `question_id`, `rank`, `passage_id`, `source_filename`, `page`, `passage_text` (verbatim from the corpus files) |
 | `README.md` | — | this file |
 
