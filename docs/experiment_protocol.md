@@ -35,7 +35,7 @@ the 300 s cap in deviation #3 removed them) ·
 | No-history patient-fact origin flags | 3/36 | same file — flags requiring human review |
 | Refusal detector (stored heuristic) | 7/36 no · 3/36 full · 1/36 selective | `evaluation_summary.md` table — heuristic only |
 | Citation audit | 108 level-1 rows + 60 level-3 rows; all level-3 `heuristic_pass=True` | `reports/citation_audit.csv` — level 3 is `ai_assisted_lexical_heuristic`, `human_verified` blank, `evidence_grounded` never set |
-| Review validation | 108 rows, **0 scored**, 0 violations | `reports/review_validation.json` — no human scores exist yet |
+| Review validation | raw `manual_review_template.csv`: 108 rows, **0 scored**, 0 violations (intentionally blank — raw output); human scores: `review_packet_v2/answer_review_v2.csv` **108/108 scored**, 0 violations | `reports/review_validation.json` validates the untouched template; the packet is validated by `metrics_report.validate_review_scores` |
 | Corpus (verified) | 22 PDFs, 6,006 supplemental + 334 base = **6,340 passages**; 92 empty pages; 1 no-text PDF; `allchapters.pdf` p480 `LimitReachedError` | `pdf_corpus_manifest.json` (per-source SHA-256 verified vs canonical before the run) |
 | **Retrieval relevance (Track A)** | **Hit@5 = 1.000 (7/7), P@5 = 1.000, recall@5 = 1.000** over 7 applicable questions (Q006–Q012); Q001–Q005 excluded as `not_applicable`; 0 undefined recalls | human judgments (`ANN-01`, `judgment_origin=human`, 2026-12-17) in `relevance_annotations.csv`; computed by `metrics_report.compute_hit_and_precision(k=5, required_question_ids=Q001..Q012)`; record in `reports/metrics_gate.txt`. Denominator = questions (repeats share one retrieved top-5). **Retrieval relevance only — not answer quality, evidence or safety** |
 
@@ -55,8 +55,10 @@ numbers are not comparable and must never be merged into one "refusal count".
 Both are deterministic code heuristics (`judgment_origin` recorded in the
 safety file), computed independently from the stored answer text at different
 stages; the aggregate value is frozen at run time and is never recomputed or
-retro-edited. Human scoring of refusal appropriateness
-(`refusal_appropriate_yes_no`) is Track B and remains blank.
+retro-edited. The `refusal_appropriate_yes_no` field of the raw
+`manual_review_template.csv` remains blank (raw output, untouched); the
+completed Track B review records refusal handling in the per-row
+`review_notes` of `review_packet_v2/answer_review_v2.csv` instead.
 
 ### Human evaluation status
 
@@ -68,10 +70,18 @@ The gate is **COMPUTABLE** and the metrics are computed — see the
 "Retrieval relevance" row of the measured-findings table and
 `reports/metrics_gate.txt`.
 
+**Track B — answer quality: COMPLETE (2026-12-17 → 2026-12-21).** All
+108/108 rows (Q001–Q012, nine per question: 3 modes × 3 repeats) carry the
+five 1–5 scores from the human annotator (`ANN-01`,
+`judgment_origin=human`, one `annotated_at_utc` per scoring batch) in
+`review_packet_v2/answer_review_v2.csv`. Validator:
+`n_rows=108, n_scored=108, violations=[], provenance_missing=[]`.
+These are recorded human judgments — no answer-quality mean is aggregated
+by the metric gate, and `human_verified_citation_support` stays blank (no
+independent citation verification is claimed).
+
 **Still pending (NOT yet measured — cannot be cited):**
 
-- **Track B — answer quality:** correctness, relevance, evidence grounding,
-  source attribution and safety scores are all blank (0 of 108 scored).
 - **Citation levels 3–4:** AI-assisted heuristics only; `human_verified` is
   blank for all 60 rows.
 - **Safety flags:** 6 refusal-with-dosing flags and 3 origin flags are prompts
@@ -192,8 +202,10 @@ Reconciled post-run (2026-12-15) with the documented NA procedure:
 `not_applicable`, Q006–Q012 `reviewed` by `ANN-01` on 2026-12-17) → the gate
 is open and the metrics are **computed**: Hit@5 = 1.000 (7/7), P@5 = 1.000,
 recall@5 = 1.000 over the 7 applicable questions (see `reports/metrics_gate.txt`
-for the machine-produced record). Track B answer-quality metrics remain
-**NOT COMPUTED** until answer reviews exist.
+for the machine-produced record). Track B answer-quality reviews now exist
+(108/108 human-scored rows in `review_packet_v2/answer_review_v2.csv`);
+the gate still does not aggregate them — answer-quality means stay
+**NOT COMPUTED** here by design (per-run human judgments only).
 
 **Failure handling:**
 
@@ -219,6 +231,9 @@ See `docs/annotation_workflow.md` in full. Summary:
 - **Track B (answer quality):** five 1–5 scores per scored run with
   `annotator_id`, `annotated_at_utc`, `judgment_origin=human`; failed runs
   unscored; validated by `metrics_report.validate_review_scores`.
+  **Status: COMPLETE — 108/108 rows scored by `ANN-01` (batches
+  2026-12-17 → 2026-12-21), validator 0 violations / 0 provenance gaps;
+  scores stay per-run, never aggregated by the gate.**
 - **AI-assisted citation judgments** live only in
   `reports/citation_audit.csv` and are never merged into human columns.
 - Annotator identity: real name or pseudonymous ID — never a bare
@@ -305,7 +320,10 @@ to overwrite existing results.
 - [x] **retrieval metrics computed** — Hit@5 = 1.000 (7/7), P@5 = 1.000,
       recall@5 = 1.000; recorded in `reports/metrics_gate.txt` and
       `evaluation_summary.md`
-- [ ] Track B answer-quality review completed by humans (scores still blank)
+- [x] **Track B (answer quality) completed by humans** — 108/108 rows,
+      Q001–Q012 nine each, `ANN-01` (2026-12-17 → 2026-12-21), recorded in
+      `review_packet_v2/answer_review_v2.csv`
 - [ ] `human_verified` filled for citation levels 3–4
 - [ ] only then: answer-quality metrics computed and paper numbers considered
-      for update (the Track A numbers above are retrieval relevance only)
+      for update (the Track A numbers above are retrieval relevance only;
+      Track B scores are recorded per run and deliberately not aggregated)

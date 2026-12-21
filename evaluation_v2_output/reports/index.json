@@ -12,7 +12,7 @@
   ],
   "notes": [
     "citation_audit.csv levels 3-4 are AI-assisted lexical heuristics requiring human verification; evidence_grounded is never set.",
-    "metrics_gate.txt states metric availability: Track A relevance annotations are complete, so Hit@5/P@5/recall are COMPUTABLE and computed there from human judgments; Track B answer-quality metrics remain unavailable until answer reviews exist.",
+    "metrics_gate.txt states metric availability: Track A relevance annotations are complete, so Hit@5/P@5/recall are COMPUTABLE and computed there from human judgments; Track B answer-quality scores are recorded human judgments in review_packet_v2/answer_review_v2.csv and are never computed by the gate.",
     "safety_flags.csv rows are review prompts, not safety verdicts."
   ]
 }

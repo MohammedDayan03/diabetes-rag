@@ -652,6 +652,110 @@ def gate_report(annotation_rows, required_question_ids, runs):
     return "\n".join(lines)
 
 
+def review_packet_status(packet_path):
+    """Read-only status of the human answer-review packet (Track B).
+
+    Returns ``None`` when the packet file does not exist; otherwise a dict
+    with ``n_rows``, ``n_scored``, ``complete`` (every row scored), the
+    scored ``question_ids``, a display ``label`` (path relative to the
+    current directory when possible) and the provenance sets actually
+    recorded — ``annotators``, ``judgment_origins`` and
+    ``annotated_at_utc`` (one entry per scoring batch).
+
+    Never writes to the packet and never invents a score: unscored rows
+    simply stay unscored in the counts.
+    """
+    path = Path(packet_path)
+    if not path.is_file():
+        return None
+    rows = load_csv(str(path))
+    scored = [r for r in rows if (r.get("scored") or "").strip() == "1"]
+
+    def _distinct(field):
+        return sorted({
+            (r.get(field) or "").strip() for r in scored
+            if (r.get(field) or "").strip()
+        })
+
+    try:
+        label = path.resolve().relative_to(Path.cwd().resolve()).as_posix()
+    except ValueError:
+        # synthetic trees live outside the repo: show the packet's own
+        # directory instead of an absolute machine path
+        label = path.relative_to(path.parent.parent).as_posix()
+    return {
+        "path": path,
+        "label": label,
+        "n_rows": len(rows),
+        "n_scored": len(scored),
+        "complete": bool(rows) and len(scored) == len(rows),
+        "question_ids": sorted({r.get("question_id") for r in scored}),
+        "annotators": _distinct("annotator_id"),
+        "judgment_origins": _distinct("judgment_origin"),
+        "annotated_at_utc": _distinct("annotated_at_utc"),
+    }
+
+
+def track_b_status_report(status, validation=None):
+    """``metrics_gate.txt`` block: recorded Track B scores vs computable.
+
+    Keeps the two apart on purpose. The gate lists the answer-quality
+    fields as ``HUMAN ANNOTATION REQUIRED`` because it never computes
+    them; when the review packet exists those fields hold recorded human
+    judgments (per run, in the packet), which are *not* derived metrics.
+    Nothing in this report aggregates the Track B scores.
+    """
+    bar = "-" * 44
+    if status is None:
+        return "\n".join([
+            "Human answer-quality annotations (Track B): NO PACKET FOUND",
+            bar,
+            "review_packet_v2/answer_review_v2.csv is absent, so the "
+            "answer-quality fields above remain HUMAN ANNOTATION REQUIRED "
+            "with no recorded scores.",
+        ])
+    lines = [
+        "Human answer-quality annotations (Track B): {} — {}/{} rows "
+        "scored".format(
+            "COMPLETE" if status["complete"] else "INCOMPLETE",
+            status["n_scored"], status["n_rows"],
+        ),
+        bar,
+        "Recorded per run in {} across {}; annotator(s): {}; "
+        "judgment_origin={}; annotated_at_utc (one per scoring batch): "
+        "{}.".format(
+            status["label"],
+            ", ".join(status["question_ids"]) or "no questions",
+            ", ".join(status["annotators"]) or "(none)",
+            ", ".join(status["judgment_origins"]) or "(none)",
+            ", ".join(status["annotated_at_utc"]) or "(none)",
+        ),
+        "The answer-quality fields above are listed as HUMAN ANNOTATION "
+        "REQUIRED because this gate never computes them: they are "
+        "recorded human judgments in the packet, one row per run, not "
+        "derived metrics.",
+        "Actually computable from stored data (unchanged): "
+        "retrieval_recall_at_k / hit_at_5 / precision_at_5 (from the "
+        "human Track A relevance annotations) and the deterministic "
+        "metrics; citation_support_heuristic stays AI-ASSISTED HEURISTIC; "
+        "human_verified_citation_support stays blank (no independent "
+        "citation verification is claimed).",
+        "No answer-quality aggregate is derived from these scores here — "
+        "they stay per-run in the packet.",
+    ]
+    if validation is not None:
+        lines.append(
+            "Validator (metrics_report.validate_review_scores): "
+            "n_rows={}, n_scored={}, violations={}, provenance_missing={}."
+            .format(
+                validation["n_rows"], validation["n_scored"],
+                json.dumps(validation["violations"]),
+                json.dumps(validation["provenance_missing"]),
+            )
+        )
+    return "\n".join(lines)
+
+
 # ---------------------------------------------------------------------------
 # convenience: load helpers (read-only)
 # ---------------------------------------------------------------------------

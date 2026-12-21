@@ -420,13 +420,25 @@ def write_post_run_reports(result: dict) -> None:
     annotations = mr.load_csv(ann_path) if ann_path.exists() else []
     required = sorted({r["question_id"] for r in runs})
     gate = mr.retrieval_relevance_gate(annotations, required)
+
+    # human answer-quality (Track B): recorded packet scores, kept separate
+    # from what this gate can actually compute (never derived from scores)
+    packet_path = PROJECT_ROOT / "review_packet_v2" / "answer_review_v2.csv"
+    packet = mr.review_packet_status(packet_path)
+    packet_validation = None
+    if packet is not None:
+        packet_validation = mr.validate_review_scores(
+            mr.load_csv(str(packet_path)), runs
+        )
     (REPORT_DIR / "metrics_gate.txt").write_text(
         "Metric availability for evaluation_v2_output\n"
         + "=" * 44 + "\n"
         + mr.gate_report(annotations, required, runs) + "\n\n"
         + "Hit@5 / P@5 status: "
         + ("COMPUTABLE" if gate["computed"] else gate["reason"]) + "\n"
-        + "Blocking questions: " + json.dumps(gate["blocking_questions"]) + "\n",
+        + "Blocking questions: " + json.dumps(gate["blocking_questions"])
+        + "\n\n"
+        + mr.track_b_status_report(packet, packet_validation) + "\n",
         encoding="utf-8",
     )
 
@@ -537,8 +549,12 @@ def write_post_run_reports(result: dict) -> None:
         "notes": [
             "citation_audit.csv levels 3-4 are AI-assisted lexical heuristics "
             "requiring human verification; evidence_grounded is never set.",
-            "metrics_gate.txt states which metrics are NOT computable until "
-            "relevance annotations are reviewed.",
+            "metrics_gate.txt states metric availability: Track A relevance "
+            "annotations are complete, so Hit@5/P@5/recall are COMPUTABLE "
+            "and computed there from human judgments; Track B answer-quality "
+            "scores are recorded human judgments in "
+            "review_packet_v2/answer_review_v2.csv and are never computed "
+            "by the gate.",
             "safety_flags.csv rows are review prompts, not safety verdicts.",
         ],
     }

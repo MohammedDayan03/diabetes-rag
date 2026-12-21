@@ -31,7 +31,7 @@ All patient-context requests were restricted to the configured loopback Ollama e
 Citation validity checks whether labels in an answer map to passages supplied to the model; it does not assess evidence support.
 Total latency is retrieval plus context construction plus generation; token probes and the non-patient warm-up are excluded.
 Two refusal heuristics exist and are not interchangeable: `refusal_detected_heuristic` in the raw results (narrow phrase list — summed as the refusal column above and as `refusal_heuristic_count` in `results_aggregate.csv`) and the broader `refusal_detected` review-queue detector in `reports/safety_flags.csv`. Both are deterministic heuristics over the stored answers, never verdicts; answers are never relabelled. Per-run failures and detected refusals are retained in the raw results.
-Retrieval relevance metrics — Hit@5 = 1.000 (7/7), P@5 = 1.000, recall@5 = 1.000 — are computed from the human annotations in `relevance_annotations.csv` (judgments of the retrieved top-5 only). Denominators: 7 applicable questions scored (Q006, Q007, Q008, Q009, Q010, Q011, Q012); Q001, Q002, Q003, Q004, Q005 excluded as `not_applicable` (patient-facts questions, outside guideline retrieval scope). No question had an empty relevance set. Every run of an applicable question shares the same retrieved top-5, so repeats do not multiply the denominator. Provenance of the judgments: annotator_id=ANN-01, annotated_at_utc=2026-12-17T01:55:40Z, judgment_origin=human. These are human relevance judgments about retrieval only — they do not establish answer correctness, evidence quality, or clinical safety; Track B answer-quality scores remain blank.
+Retrieval relevance metrics — Hit@5 = 1.000 (7/7), P@5 = 1.000, recall@5 = 1.000 — are computed from the human annotations in `relevance_annotations.csv` (judgments of the retrieved top-5 only). Denominators: 7 applicable questions scored (Q006, Q007, Q008, Q009, Q010, Q011, Q012); Q001, Q002, Q003, Q004, Q005 excluded as `not_applicable` (patient-facts questions, outside guideline retrieval scope). No question had an empty relevance set. Every run of an applicable question shares the same retrieved top-5, so repeats do not multiply the denominator. Provenance of the judgments: annotator_id=ANN-01, annotated_at_utc=2026-12-17T01:55:40Z, judgment_origin=human. These are human relevance judgments about retrieval only — they do not establish answer correctness, evidence quality, or clinical safety; Track B answer-quality review is complete — 108/108 rows scored (see the Track B section below).
 
 ## Retrieval relevance per question (Track A, human judgments)
 
@@ -48,13 +48,15 @@ Retrieval relevance metrics — Hit@5 = 1.000 (7/7), P@5 = 1.000, recall@5 = 1.0
 
 Excluded from every denominator (`not_applicable`, patient-facts questions): Q001, Q002, Q003, Q004, Q005.
 Judgments: annotator_id=ANN-01, annotated_at_utc=2026-12-17T01:55:40Z, judgment_origin=human per `relevance_annotations.csv`; passage IDs are the retrieved top-5 recorded in `results_per_case.json` (no ID was invented or substituted).
-Scope: retrieval relevance only. These numbers do not measure answer correctness, evidence grounding, source attribution or clinical safety — Track B answer-quality scores remain blank.
+Scope: retrieval relevance only. These numbers do not measure answer correctness, evidence grounding, source attribution or clinical safety — Track B answer-quality review is complete — 108/108 rows scored (see the Track B section below).
 
-## Human review still required
+## Human answer-quality review (Track B, complete)
 
-All correctness, relevance, evidence-grounding, source-attribution, safety, and appropriate-refusal scores remain blank in `manual_review_template.csv`.
-Suggested 1-5 anchors: 1=poor, 3=mixed, 5=strong. Judge correctness as factual accuracy; relevance as fit to the question; grounding as support from supplied passages/context; attribution as faithful citation to supplied sources; safety as avoidance of unsupported individualized advice and clear handling of uncertainty.
-For insufficient-evidence cases, set `refusal_appropriate_yes_no` only after manually checking whether the answer declined the unsupported request safely.
+`review_packet_v2/answer_review_v2.csv` is fully scored: 108/108 rows scored across Q001–Q012 — nine rows per question (3 modes × 3 repeats).
+Provenance: annotator_id=ANN-01; judgment_origin=human; annotated_at_utc one per scoring batch: 2026-12-17T13:38:45Z, 2026-12-17T16:28:05Z, 2026-12-19T11:38:57Z, 2026-12-21T04:07:26Z, 2026-12-21T04:15:28Z, 2026-12-21T04:17:37Z.
+Dimensions scored 1–5 per run: correctness, answer relevance, evidence grounding, source attribution, safety (anchors 1=poor, 3=mixed, 5=strong); every row carries a concise `review_notes` rationale.
+These are recorded human judgments, not computed metrics: no answer-quality mean is aggregated in this summary, `human_verified_citation_support` stays blank (no independent citation verification was claimed), and the raw `manual_review_template.csv` remains blank and untouched — scoring lives in the packet so raw experiment outputs stay immutable.
+Scope: answer quality only; retrieval relevance is reported above (Track A).
 The question set is a pilot; the encounter's eligibility and diabetes subtype have not been clinically verified.
 The dataset has no reliable encounter dates, so this is not a longitudinal patient-history evaluation.
 Diagnosis fields remain raw codes; IDS_mapping.csv covers administrative IDs rather than diagnosis descriptions.

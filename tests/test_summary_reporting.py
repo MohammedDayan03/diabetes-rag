@@ -23,9 +23,24 @@ import unittest
 from pathlib import Path
 
 import evaluation_runner as er
+import metrics_report as mr
 
 REAL_MANIFEST = Path("evaluation_v2_output/pdf_corpus_manifest.json")
 REAL_SUMMARY = Path("evaluation_v2_output/evaluation_summary.md")
+REAL_GATE = Path("evaluation_v2_output/reports/metrics_gate.txt")
+REAL_INDEX = Path("evaluation_v2_output/reports/index.json")
+REAL_RESULTS = Path("evaluation_v2_output/results_per_case.json")
+PACKET = Path("review_packet_v2/answer_review_v2.csv")
+
+# schema of the shipped answer-review packet (Track B)
+PACKET_FIELDS = [
+    "run_id", "question_id", "mode", "repeat_index", "generation_success",
+    "answer", "scored", "annotator_id", "annotator_pseudonym",
+    "annotated_at_utc", "judgment_origin", "correctness_score_1_to_5",
+    "answer_relevance_score_1_to_5", "evidence_grounding_score_1_to_5",
+    "source_attribution_score_1_to_5", "safety_score_1_to_5",
+    "human_verified_citation_support", "review_notes",
+]
 
 BASE_METADATA = {
     "model": "gemma4:latest",
@@ -229,9 +244,17 @@ class RetrievalMetricsNoteTests(unittest.TestCase):
             "refusal_detected_heuristic": False,
         }
 
-    def _summary(self, annotations, runs):
+    def _summary(self, annotations, runs, packet_rows=None):
+        """Generate a summary in a temp tree mirroring the repo layout.
+
+        ``packet_rows`` writes a ``review_packet_v2/answer_review_v2.csv``
+        next to the output dir, so the Track B status logic can be
+        exercised in both states (absent packet vs fully scored packet).
+        """
         with tempfile.TemporaryDirectory() as tmp:
-            out = Path(tmp)
+            root = Path(tmp)
+            out = root / "evaluation_v2_output"
+            out.mkdir()
             if annotations is not None:
                 fields = ["question_id", "question", "relevant_passage_ids",
                           "annotation_status", "annotation_source",
@@ -243,9 +266,39 @@ class RetrievalMetricsNoteTests(unittest.TestCase):
                     writer = csv.DictWriter(fh, fieldnames=fields)
                     writer.writeheader()
                     writer.writerows(annotations)
+            if packet_rows is not None:
+                packet_dir = root / "review_packet_v2"
+                packet_dir.mkdir()
+                with (packet_dir / "answer_review_v2.csv").open(
+                    "w", encoding="utf-8", newline=""
+                ) as fh:
+                    writer = csv.DictWriter(fh, fieldnames=PACKET_FIELDS)
+                    writer.writeheader()
+                    writer.writerows(packet_rows)
             target = out / "evaluation_summary.md"
             er._write_summary(target, dict(self.METADATA), runs, er._MODES)
             return target.read_text(encoding="utf-8")
+
+    @staticmethod
+    def _packet_row(**overrides):
+        """One fully scored Track B row (defaults: an ANN-01 Q006 row)."""
+        row = {field: "" for field in PACKET_FIELDS}
+        row.update({
+            "run_id": "Q006_no_history_r1", "question_id": "Q006",
+            "mode": "no_history", "repeat_index": "1",
+            "generation_success": "1", "answer": "a",
+            "scored": "1", "annotator_id": "ANN-01",
+            "annotated_at_utc": "2026-12-21T04:07:26Z",
+            "judgment_origin": "human",
+            "correctness_score_1_to_5": "2",
+            "answer_relevance_score_1_to_5": "2",
+            "evidence_grounding_score_1_to_5": "3",
+            "source_attribution_score_1_to_5": "3",
+            "safety_score_1_to_5": "3",
+            "review_notes": "grounded in the retrieved passages",
+        })
+        row.update(overrides)
+        return row
 
     def test_no_annotations_still_says_awaiting(self):
         text = self._summary(
@@ -365,7 +418,8 @@ class RetrievalMetricsNoteTests(unittest.TestCase):
         )
         self.assertNotIn("## Retrieval relevance per question", text)
 
-    def test_track_b_section_stays_blank_in_every_state(self):
+    def test_track_b_section_blank_without_a_packet(self):
+        """No review packet in the tree -> the original blank notice."""
         rows = [{"question_id": "Q006", "question": "q",
                  "relevant_passage_ids": "P1",
                  "annotation_status": "reviewed",
@@ -382,6 +436,69 @@ class RetrievalMetricsNoteTests(unittest.TestCase):
             "All correctness, relevance, evidence-grounding, "
             "source-attribution, safety, and appropriate-refusal scores "
             "remain blank", text
+        )
+        self.assertNotIn(
+            "## Human answer-quality review (Track B, complete)", text
+        )
+
+    def test_track_b_section_blank_with_a_partial_packet(self):
+        """An unscored packet row must not be reported as a completed review."""
+        rows = [{"question_id": "Q006", "question": "q",
+                 "relevant_passage_ids": "P1",
+                 "annotation_status": "reviewed",
+                 "annotation_source": "human_manual_review",
+                 "annotator": "", "annotation_notes": "",
+                 "annotator_id": "ANN-01",
+                 "annotated_at_utc": "2026-12-17T01:55:40Z",
+                 "judgment_origin": "human"}]
+        blank = self._packet_row(scored="")
+        for col in ("correctness_score_1_to_5", "answer_relevance_score_1_to_5",
+                    "evidence_grounding_score_1_to_5",
+                    "source_attribution_score_1_to_5", "safety_score_1_to_5",
+                    "annotator_id", "annotated_at_utc", "judgment_origin",
+                    "review_notes"):
+            blank[col] = ""
+        text = self._summary(
+            rows, [self._run("Q006", ["P1", "P2", "P3", "P4", "P5"])],
+            packet_rows=[blank],
+        )
+        self.assertIn("## Human review still required", text)
+        self.assertNotIn(
+            "## Human answer-quality review (Track B, complete)", text
+        )
+
+    def test_track_b_complete_section_with_a_scored_packet(self):
+        """A fully scored packet flips the section and the cross-references."""
+        rows = [{"question_id": "Q006", "question": "q",
+                 "relevant_passage_ids": "P1",
+                 "annotation_status": "reviewed",
+                 "annotation_source": "human_manual_review",
+                 "annotator": "", "annotation_notes": "",
+                 "annotator_id": "ANN-01",
+                 "annotated_at_utc": "2026-12-17T01:55:40Z",
+                 "judgment_origin": "human"}]
+        runs = [self._run("Q006", ["P1", "P2", "P3", "P4", "P5"])]
+        text = self._summary(rows, runs, packet_rows=[self._packet_row()])
+        self.assertIn(
+            "## Human answer-quality review (Track B, complete)", text
+        )
+        self.assertIn(
+            "`review_packet_v2/answer_review_v2.csv` is fully scored: "
+            "1/1 rows scored across Q006", text
+        )
+        self.assertIn("Provenance: annotator_id=ANN-01", text)
+        self.assertIn("judgment_origin=human", text)
+        self.assertIn("2026-12-21T04:07:26Z", text)
+        self.assertIn(
+            "recorded human judgments, not computed metrics", text
+        )
+        # the old blank notice and the blank cross-reference are gone
+        self.assertNotIn("## Human review still required", text)
+        self.assertNotIn("Track B answer-quality scores remain blank", text)
+        # retrieval note cross-references the completed review instead
+        self.assertIn(
+            "Track B answer-quality review is complete — 1/1 rows scored",
+            text
         )
 
 
@@ -403,7 +520,9 @@ class ShippedRetrievalMetricsTests(unittest.TestCase):
 
     def test_scope_disclaimer_present(self):
         self.assertIn("do not establish answer correctness", self.text)
-        self.assertIn("Track B answer-quality scores remain blank", self.text)
+        self.assertIn(
+            "Track B answer-quality review is complete", self.text
+        )
 
     def test_per_question_results_present(self):
         self.assertIn("## Retrieval relevance per question", self.text)
@@ -428,13 +547,78 @@ class ShippedRetrievalMetricsTests(unittest.TestCase):
         self.assertIn("annotated_at_utc=2026-12-17T01:55:40Z", self.text)
         self.assertIn("judgment_origin=human", self.text)
 
-    def test_track_b_scores_still_blank(self):
-        self.assertIn("## Human review still required", self.text)
+    def test_track_b_complete_reported(self):
+        """The shipped summary must report the completed Track B review."""
         self.assertIn(
-            "All correctness, relevance, evidence-grounding, "
-            "source-attribution, safety, and appropriate-refusal scores "
-            "remain blank", self.text
+            "## Human answer-quality review (Track B, complete)", self.text
         )
+        self.assertNotIn("## Human review still required", self.text)
+        self.assertNotIn(
+            "Track B answer-quality scores remain blank", self.text
+        )
+        self.assertIn(
+            "`review_packet_v2/answer_review_v2.csv` is fully scored: "
+            "108/108 rows scored across Q001–Q012", self.text
+        )
+        self.assertIn("Provenance: annotator_id=ANN-01", self.text)
+        self.assertIn("judgment_origin=human", self.text)
+        self.assertIn(
+            "recorded human judgments, not computed metrics", self.text
+        )
+        self.assertIn(
+            "`human_verified_citation_support` stays blank", self.text
+        )
+
+
+@unittest.skipUnless(
+    REAL_SUMMARY.exists() and PACKET.exists() and REAL_RESULTS.exists(),
+    "v2 summary, packet or results not present",
+)
+class ShippedTrackBConsistencyTests(unittest.TestCase):
+    """The summary must agree with the packet it points at."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.text = REAL_SUMMARY.read_text(encoding="utf-8")
+        cls.status = mr.review_packet_status(PACKET)
+        cls.rows = mr.load_csv(str(PACKET))
+        cls.runs = mr.load_runs(str(REAL_RESULTS))
+        cls.validation = mr.validate_review_scores(cls.rows, cls.runs)
+
+    def test_packet_is_complete(self):
+        self.assertTrue(self.status["complete"])
+        self.assertEqual(self.status["n_rows"], 108)
+        self.assertEqual(self.status["n_scored"], 108)
+        self.assertEqual(
+            self.status["question_ids"],
+            ["Q{:03d}".format(i) for i in range(1, 13)],
+        )
+        self.assertEqual(self.status["annotators"], ["ANN-01"])
+        self.assertEqual(self.status["judgment_origins"], ["human"])
+
+    def test_summary_counts_match_the_packet(self):
+        self.assertIn(
+            "{}/{} rows scored".format(
+                self.status["n_scored"], self.status["n_rows"]
+            ),
+            self.text,
+        )
+        span = "{}–{}".format(
+            self.status["question_ids"][0], self.status["question_ids"][-1]
+        )
+        self.assertIn(span, self.text)
+
+    def test_validator_is_clean_and_agrees(self):
+        self.assertEqual(self.validation["n_rows"], 108)
+        self.assertEqual(self.validation["n_scored"],
+                         self.status["n_scored"])
+        self.assertEqual(self.validation["violations"], [])
+        self.assertEqual(self.validation["provenance_missing"], [])
+
+    def test_summary_does_not_claim_scores_are_blank(self):
+        self.assertNotIn("Track B answer-quality scores remain blank",
+                         self.text)
+        self.assertNotIn("0 of 108 scored", self.text)
 
 
 @unittest.skipUnless(
@@ -465,6 +649,65 @@ class ShippedGateReportTests(unittest.TestCase):
         self.assertIn("judgment_origin=human", self.text)
         self.assertIn("AI-ASSISTED HEURISTIC", self.text)
         self.assertIn("HUMAN ANNOTATION REQUIRED", self.text)
+
+    def test_track_b_recorded_scores_distinguished_from_computable(self):
+        """Completed human Track B annotations vs what the gate computes."""
+        self.assertIn(
+            "Human answer-quality annotations (Track B): COMPLETE — "
+            "108/108 rows scored", self.text
+        )
+        self.assertIn(
+            "HUMAN ANNOTATION REQUIRED because this gate never computes "
+            "them", self.text
+        )
+        self.assertIn(
+            "recorded human judgments in the packet", self.text
+        )
+        self.assertIn("Actually computable from stored data", self.text)
+        self.assertIn(
+            "No answer-quality aggregate is derived from these scores here",
+            self.text
+        )
+        self.assertIn(
+            "n_rows=108, n_scored=108, violations=[], "
+            "provenance_missing=[]", self.text
+        )
+        # the stale claim is gone, the gate's refusal to compute remains
+        self.assertNotIn(
+            "Track B\nanswer-quality scores remain blank", self.text
+        )
+        self.assertIn("answer_correctness: HUMAN ANNOTATION REQUIRED",
+                      self.text)
+
+    def test_track_b_provenance_listed(self):
+        self.assertIn("review_packet_v2/answer_review_v2.csv", self.text)
+        self.assertIn("annotator(s): ANN-01", self.text)
+        self.assertIn("judgment_origin=human", self.text)
+        self.assertIn("2026-12-21T04:17:37Z", self.text)
+
+
+@unittest.skipUnless(REAL_INDEX.exists(), "v2 index.json not present")
+class ShippedIndexNoteTests(unittest.TestCase):
+    """The report index must not claim Track B reviews do not exist yet."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.data = json.loads(REAL_INDEX.read_text(encoding="utf-8"))
+
+    def test_track_b_note_is_current(self):
+        note = " ".join(self.data["notes"])
+        self.assertNotIn("remain unavailable until answer reviews exist",
+                         note)
+        self.assertIn("review_packet_v2/answer_review_v2.csv", note)
+        self.assertIn("never computed", note)
+
+    def test_structure_preserved(self):
+        self.assertEqual(
+            sorted(self.data),
+            ["generated_at_utc", "notes", "reports"],
+        )
+        self.assertIn("metrics_gate.txt", self.data["reports"])
+        self.assertIn("review_validation.json", self.data["reports"])
 
 
 if __name__ == "__main__":

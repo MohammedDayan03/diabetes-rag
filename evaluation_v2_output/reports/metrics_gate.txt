@@ -22,6 +22,14 @@ Metric availability for evaluation_v2_output
 Hit@5 / P@5 status: COMPUTABLE
 Blocking questions: []
 
+Human answer-quality annotations (Track B): COMPLETE — 108/108 rows scored
+--------------------------------------------
+Recorded per run in review_packet_v2/answer_review_v2.csv across Q001, Q002, Q003, Q004, Q005, Q006, Q007, Q008, Q009, Q010, Q011, Q012; annotator(s): ANN-01; judgment_origin=human; annotated_at_utc (one per scoring batch): 2026-12-17T13:38:45Z, 2026-12-17T16:28:05Z, 2026-12-19T11:38:57Z, 2026-12-21T04:07:26Z, 2026-12-21T04:15:28Z, 2026-12-21T04:17:37Z.
+The answer-quality fields above are listed as HUMAN ANNOTATION REQUIRED because this gate never computes them: they are recorded human judgments in the packet, one row per run, not derived metrics.
+Actually computable from stored data (unchanged): retrieval_recall_at_k / hit_at_5 / precision_at_5 (from the human Track A relevance annotations) and the deterministic metrics; citation_support_heuristic stays AI-ASSISTED HEURISTIC; human_verified_citation_support stays blank (no independent citation verification is claimed).
+No answer-quality aggregate is derived from these scores here — they stay per-run in the packet.
+Validator (metrics_report.validate_review_scores): n_rows=108, n_scored=108, violations=[], provenance_missing=[].
+
 Computed retrieval metrics
 --------------------------------------------
 Computed from relevance_annotations.csv (human Track A judgments,
@@ -29,8 +37,8 @@ annotator_id=ANN-01, judgment_origin=human, reviewed 2026-12-17) using metrics_r
 required_question_ids=Q001..Q012) over the retrieved top-5 in
 results_per_case.json. not_applicable questions are excluded from
 all denominators. Retrieval relevance only - says nothing about
-answer correctness, evidence quality or clinical safety; Track B
-answer-quality scores remain blank.
+answer correctness, evidence quality or clinical safety; answer quality is reviewed separately in Track B
+(complete: 108/108 rows scored - see the section above).
 
 {
   "computed": true,
