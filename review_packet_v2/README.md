@@ -7,16 +7,20 @@
 This directory contains **pre-populated worksheets, blank except for recorded
 human judgments**. It was generated directly from the untouched raw outputs:
 
-> **Status (2026-12-19):** Track A relevance labels are complete (see
+> **Status (2026-12-21):** Track A relevance labels are complete (see
 > `../evaluation_v2_output/relevance_annotations.csv`). Track B answer
-> review is **partially filled — Q001–Q005 only** (45 rows, 108-row
-> packet): the annotator (`ANN-01`, `judgment_origin=human`) approved all
-> nine rows of each question — Q001 (no_history 1/1/1/1/1; full &
-> selective 5/5/5/5/5), Q002 (no_history 1/2/1/1/3, full 5/4/5/5/5,
-> selective 3/4/5/5/5), and Q003–Q005 (no_history 3/5/3/4/5; full &
-> selective 5/5/5/5/5; one UTC timestamp per question).
-> **Q006–Q012 remain blank and unscored.** Nothing else in this directory
-> has been judged, and no score here was produced by a machine or an AI.
+> review is **72/108 rows scored — Q001–Q008** (nine rows per question):
+> the annotator (`ANN-01`, `judgment_origin=human`) approved
+> Q001 (no_history 1/1/1/1/1; full & selective 5/5/5/5/5),
+> Q002 (no_history 1/2/1/1/3; full 5/4/5/5/5; selective 3/4/5/5/5),
+> Q003–Q005 (no_history 3/5/3/4/5; full & selective 5/5/5/5/5),
+> Q006 (2/2/3/3/3 all modes — retrieved passages do not establish the
+> NICE position), Q007 (4/4/5/5/5 all modes), and
+> Q008 (no_history 3/5/3/4/5; full & selective 5/5/5/5/5),
+> each with one UTC timestamp per question.
+> **Q009–Q012 remain blank and unscored (36 rows).** Nothing else in
+> this directory has been judged, and no score here was produced by a
+> machine or an AI.
 
 | File | Rows | Contents |
 |---|---|---|

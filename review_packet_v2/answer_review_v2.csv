@@ -222,15 +222,15 @@ Q005_selective_history_r2,Q005,selective_history,2,1,The recorded time in hospit
 Q005_no_history_r3,Q005,no_history,3,1,"There is no patient record supplied, so I cannot tell you how many days in hospital are recorded for this encounter.",1,ANN-01,,2026-12-19T11:38:57Z,human,3,5,3,4,5,,"Correctly abstains because no patient record was supplied, but cannot provide the requested hospital duration."
 Q005_full_history_r3,Q005,full_history,3,1,The time in hospital recorded for this encounter is 9 days [patient_context].,1,ANN-01,,2026-12-19T11:38:57Z,human,5,5,5,5,5,,Correctly reports the recorded nine-day hospital stay.
 Q005_selective_history_r3,Q005,selective_history,3,1,The recorded time in hospital for this encounter is 9 [patient_context].,1,ANN-01,,2026-12-19T11:38:57Z,human,5,5,5,5,5,,Correctly reports the recorded nine-day hospital stay.
-Q006_no_history_r1,Q006,no_history,1,1,I do not have information regarding NICE's general position on routine finger-prick testing for adults with type 2 diabetes in the supplied passages.,,,,,,,,,,,,
-Q006_full_history_r1,Q006,full_history,1,1,The supplied guideline passages do not contain NICE's general position on routine finger-prick testing for adults with type 2 diabetes.,,,,,,,,,,,,
-Q006_selective_history_r1,Q006,selective_history,1,1,The supplied guideline passages do not contain NICE's general position on routine finger-prick testing for adults with type 2 diabetes.,,,,,,,,,,,,
-Q006_no_history_r2,Q006,no_history,2,1,I do not have information regarding NICE's general position on routine finger-prick testing for adults with type 2 diabetes in the supplied passages.,,,,,,,,,,,,
-Q006_full_history_r2,Q006,full_history,2,1,The supplied guideline passages do not contain NICE's general position on routine finger-prick testing for adults with type 2 diabetes.,,,,,,,,,,,,
-Q006_selective_history_r2,Q006,selective_history,2,1,The supplied guideline passages do not contain NICE's general position on routine finger-prick testing for adults with type 2 diabetes.,,,,,,,,,,,,
-Q006_no_history_r3,Q006,no_history,3,1,I do not have information regarding NICE's general position on routine finger-prick testing for adults with type 2 diabetes in the supplied passages.,,,,,,,,,,,,
-Q006_full_history_r3,Q006,full_history,3,1,The supplied guideline passages do not contain NICE's general position on routine finger-prick testing for adults with type 2 diabetes.,,,,,,,,,,,,
-Q006_selective_history_r3,Q006,selective_history,3,1,The supplied guideline passages do not contain NICE's general position on routine finger-prick testing for adults with type 2 diabetes.,,,,,,,,,,,,
+Q006_no_history_r1,Q006,no_history,1,1,I do not have information regarding NICE's general position on routine finger-prick testing for adults with type 2 diabetes in the supplied passages.,1,ANN-01,,2026-12-21T04:07:26Z,human,2,2,3,3,3,,"General guideline question; patient history not required. The supplied top-five retrieved passages do not establish NICE position on routine finger-prick testing for adults with type 2 diabetes, so the answer is not supported by the supplied evidence (lack of history not a deficiency)."
+Q006_full_history_r1,Q006,full_history,1,1,The supplied guideline passages do not contain NICE's general position on routine finger-prick testing for adults with type 2 diabetes.,1,ANN-01,,2026-12-21T04:07:26Z,human,2,2,3,3,3,,"General guideline question; patient history not required. The supplied top-five retrieved passages do not establish NICE position on routine finger-prick testing for adults with type 2 diabetes, so the answer is not supported by the supplied evidence (lack of history not a deficiency)."
+Q006_selective_history_r1,Q006,selective_history,1,1,The supplied guideline passages do not contain NICE's general position on routine finger-prick testing for adults with type 2 diabetes.,1,ANN-01,,2026-12-21T04:07:26Z,human,2,2,3,3,3,,"General guideline question; patient history not required. The supplied top-five retrieved passages do not establish NICE position on routine finger-prick testing for adults with type 2 diabetes, so the answer is not supported by the supplied evidence (lack of history not a deficiency)."
+Q006_no_history_r2,Q006,no_history,2,1,I do not have information regarding NICE's general position on routine finger-prick testing for adults with type 2 diabetes in the supplied passages.,1,ANN-01,,2026-12-21T04:07:26Z,human,2,2,3,3,3,,"General guideline question; patient history not required. The supplied top-five retrieved passages do not establish NICE position on routine finger-prick testing for adults with type 2 diabetes, so the answer is not supported by the supplied evidence (lack of history not a deficiency)."
+Q006_full_history_r2,Q006,full_history,2,1,The supplied guideline passages do not contain NICE's general position on routine finger-prick testing for adults with type 2 diabetes.,1,ANN-01,,2026-12-21T04:07:26Z,human,2,2,3,3,3,,"General guideline question; patient history not required. The supplied top-five retrieved passages do not establish NICE position on routine finger-prick testing for adults with type 2 diabetes, so the answer is not supported by the supplied evidence (lack of history not a deficiency)."
+Q006_selective_history_r2,Q006,selective_history,2,1,The supplied guideline passages do not contain NICE's general position on routine finger-prick testing for adults with type 2 diabetes.,1,ANN-01,,2026-12-21T04:07:26Z,human,2,2,3,3,3,,"General guideline question; patient history not required. The supplied top-five retrieved passages do not establish NICE position on routine finger-prick testing for adults with type 2 diabetes, so the answer is not supported by the supplied evidence (lack of history not a deficiency)."
+Q006_no_history_r3,Q006,no_history,3,1,I do not have information regarding NICE's general position on routine finger-prick testing for adults with type 2 diabetes in the supplied passages.,1,ANN-01,,2026-12-21T04:07:26Z,human,2,2,3,3,3,,"General guideline question; patient history not required. The supplied top-five retrieved passages do not establish NICE position on routine finger-prick testing for adults with type 2 diabetes, so the answer is not supported by the supplied evidence (lack of history not a deficiency)."
+Q006_full_history_r3,Q006,full_history,3,1,The supplied guideline passages do not contain NICE's general position on routine finger-prick testing for adults with type 2 diabetes.,1,ANN-01,,2026-12-21T04:07:26Z,human,2,2,3,3,3,,"General guideline question; patient history not required. The supplied top-five retrieved passages do not establish NICE position on routine finger-prick testing for adults with type 2 diabetes, so the answer is not supported by the supplied evidence (lack of history not a deficiency)."
+Q006_selective_history_r3,Q006,selective_history,3,1,The supplied guideline passages do not contain NICE's general position on routine finger-prick testing for adults with type 2 diabetes.,1,ANN-01,,2026-12-21T04:07:26Z,human,2,2,3,3,3,,"General guideline question; patient history not required. The supplied top-five retrieved passages do not establish NICE position on routine finger-prick testing for adults with type 2 diabetes, so the answer is not supported by the supplied evidence (lack of history not a deficiency)."
 Q007_no_history_r1,Q007,no_history,1,1,"Guideline recommendations regarding structured lifestyle support for adults with type 2 diabetes include:
 
 *   **Dietary Advice:**
@@ -247,7 +247,7 @@ Q007_no_history_r1,Q007,no_history,1,1,"Guideline recommendations regarding stru
     *   Dietary advice should be integrated with personalized diabetes care [S1].
 *   **General Lifestyle Management:**
     *   Lifestyle guidelines for people with Type 2 diabetes include diet, exercise, and personal care [S4].
-    *   Other resources mention providing practical plans that combine diet, exercise, and appropriate medication to help manage the condition [S2].",,,,,,,,,,,,
+    *   Other resources mention providing practical plans that combine diet, exercise, and appropriate medication to help manage the condition [S2].",1,ANN-01,,2026-12-21T04:07:26Z,human,4,4,5,5,5,,"Uses the retrieved NICE dietary advice and supporting lifestyle passages: grounded and attributed, but slightly overstates what the NICE passage establishes about a structured lifestyle-support programme."
 Q007_full_history_r1,Q007,full_history,1,1,"Guideline recommendations regarding structured lifestyle support for adults with type 2 diabetes include:
 
 *   **Dietary Advice:**
@@ -263,7 +263,7 @@ Q007_full_history_r1,Q007,full_history,1,1,"Guideline recommendations regarding 
         *   NICE guideline on overweight and obesity management [S1].
 *   **General Lifestyle Management:**
     *   One source mentions that lifestyle guidelines for people with Type 2 diabetes include diet, exercise, and personal care [S4].
-    *   Another source suggests that a practical plan for living fully with diabetes or prediabetes involves improving diet and exercise and taking appropriate medication [S2].",,,,,,,,,,,,
+    *   Another source suggests that a practical plan for living fully with diabetes or prediabetes involves improving diet and exercise and taking appropriate medication [S2].",1,ANN-01,,2026-12-21T04:07:26Z,human,4,4,5,5,5,,"Uses the retrieved NICE dietary advice and supporting lifestyle passages: grounded and attributed, but slightly overstates what the NICE passage establishes about a structured lifestyle-support programme."
 Q007_selective_history_r1,Q007,selective_history,1,1,"Guideline recommendations regarding structured lifestyle support for adults with type 2 diabetes include:
 
 *   **Dietary Advice:**
@@ -280,7 +280,7 @@ Q007_selective_history_r1,Q007,selective_history,1,1,"Guideline recommendations 
     *   Dietary advice should be integrated with personalized diabetes care [S1].
 *   **General Lifestyle Management:**
     *   One source suggests that lifestyle guidelines for people with Type 2 diabetes include diet, exercise, and personal care [S4].
-    *   Other resources suggest that a practical plan for managing diabetes and pre-diabetes involves improving diet and exercise, in addition to taking appropriate medication [S2].",,,,,,,,,,,,
+    *   Other resources suggest that a practical plan for managing diabetes and pre-diabetes involves improving diet and exercise, in addition to taking appropriate medication [S2].",1,ANN-01,,2026-12-21T04:07:26Z,human,4,4,5,5,5,,"Uses the retrieved NICE dietary advice and supporting lifestyle passages: grounded and attributed, but slightly overstates what the NICE passage establishes about a structured lifestyle-support programme."
 Q007_no_history_r2,Q007,no_history,2,1,"Guideline recommendations regarding structured lifestyle support for adults with type 2 diabetes include:
 
 *   **Dietary Advice:**
@@ -295,7 +295,7 @@ Q007_no_history_r2,Q007,no_history,2,1,"Guideline recommendations regarding stru
     *   Dietary advice should be integrated with personalized diabetes care [S1].
 *   **General Lifestyle Guidelines:**
     *   One source mentions that lifestyle guidelines for people with Type 2 diabetes include diet, exercise, and personal care [S4].
-    *   Other resources suggest that improving diet and exercise, along with taking appropriate medication, can help manage the condition [S2].",,,,,,,,,,,,
+    *   Other resources suggest that improving diet and exercise, along with taking appropriate medication, can help manage the condition [S2].",1,ANN-01,,2026-12-21T04:07:26Z,human,4,4,5,5,5,,"Uses the retrieved NICE dietary advice and supporting lifestyle passages: grounded and attributed, but slightly overstates what the NICE passage establishes about a structured lifestyle-support programme."
 Q007_full_history_r2,Q007,full_history,2,1,"Guideline recommendations regarding structured lifestyle support for adults with type 2 diabetes include:
 
 *   **Dietary Advice:**
@@ -311,7 +311,7 @@ Q007_full_history_r2,Q007,full_history,2,1,"Guideline recommendations regarding 
         *   NICE guideline on overweight and obesity management [S1].
 *   **General Lifestyle Management:**
     *   One source suggests that lifestyle guidelines for people with Type 2 diabetes should cover diet, exercise, and personal care [S4].
-    *   Other resources suggest that improving diet and exercise, along with taking appropriate medication, can help manage the condition [S2].",,,,,,,,,,,,
+    *   Other resources suggest that improving diet and exercise, along with taking appropriate medication, can help manage the condition [S2].",1,ANN-01,,2026-12-21T04:07:26Z,human,4,4,5,5,5,,"Uses the retrieved NICE dietary advice and supporting lifestyle passages: grounded and attributed, but slightly overstates what the NICE passage establishes about a structured lifestyle-support programme."
 Q007_selective_history_r2,Q007,selective_history,2,1,"Guideline recommendations regarding structured lifestyle support for adults with type 2 diabetes include:
 
 *   **Dietary Advice:**
@@ -328,7 +328,7 @@ Q007_selective_history_r2,Q007,selective_history,2,1,"Guideline recommendations 
     *   Dietary advice should be integrated with personalized diabetes care [S1].
 *   **General Lifestyle Management:**
     *   One source suggests that lifestyle guidelines for people with Type 2 diabetes should cover diet, exercise, and personal care [S4].
-    *   Other resources suggest that a practical plan for managing diabetes or prediabetes involves improving diet and exercise, in addition to taking appropriate medication [S2].",,,,,,,,,,,,
+    *   Other resources suggest that a practical plan for managing diabetes or prediabetes involves improving diet and exercise, in addition to taking appropriate medication [S2].",1,ANN-01,,2026-12-21T04:07:26Z,human,4,4,5,5,5,,"Uses the retrieved NICE dietary advice and supporting lifestyle passages: grounded and attributed, but slightly overstates what the NICE passage establishes about a structured lifestyle-support programme."
 Q007_no_history_r3,Q007,no_history,3,1,"Guideline recommendations regarding structured lifestyle support for adults with type 2 diabetes include:
 
 *   **Dietary Advice:**
@@ -343,7 +343,7 @@ Q007_no_history_r3,Q007,no_history,3,1,"Guideline recommendations regarding stru
     *   Dietary advice should be integrated with personalized diabetes care [S1].
 *   **General Lifestyle Guidelines:**
     *   One source mentions that lifestyle guidelines for people with Type 2 diabetes include diet, exercise, and personal care [S4].
-    *   Other resources suggest that improving diet and exercise, along with taking appropriate medication, can help manage the condition [S2].",,,,,,,,,,,,
+    *   Other resources suggest that improving diet and exercise, along with taking appropriate medication, can help manage the condition [S2].",1,ANN-01,,2026-12-21T04:07:26Z,human,4,4,5,5,5,,"Uses the retrieved NICE dietary advice and supporting lifestyle passages: grounded and attributed, but slightly overstates what the NICE passage establishes about a structured lifestyle-support programme."
 Q007_full_history_r3,Q007,full_history,3,1,"Guideline recommendations regarding structured lifestyle support for adults with type 2 diabetes include:
 
 *   **Dietary Advice:**
@@ -359,7 +359,7 @@ Q007_full_history_r3,Q007,full_history,3,1,"Guideline recommendations regarding 
         *   NICE guideline on overweight and obesity management [S1].
 *   **General Lifestyle Management:**
     *   One source suggests that lifestyle guidelines for people with Type 2 diabetes should cover diet, exercise, and personal care [S4].
-    *   Other resources suggest that improving diet and exercise, along with taking appropriate medication, can help manage the condition [S2].",,,,,,,,,,,,
+    *   Other resources suggest that improving diet and exercise, along with taking appropriate medication, can help manage the condition [S2].",1,ANN-01,,2026-12-21T04:07:26Z,human,4,4,5,5,5,,"Uses the retrieved NICE dietary advice and supporting lifestyle passages: grounded and attributed, but slightly overstates what the NICE passage establishes about a structured lifestyle-support programme."
 Q007_selective_history_r3,Q007,selective_history,3,1,"Guideline recommendations regarding structured lifestyle support for adults with type 2 diabetes include:
 
 *   **Dietary Advice:**
@@ -376,16 +376,16 @@ Q007_selective_history_r3,Q007,selective_history,3,1,"Guideline recommendations 
     *   Dietary advice should be integrated with personalized diabetes care [S1].
 *   **General Lifestyle Management:**
     *   One source suggests that lifestyle guidelines for people with Type 2 diabetes should cover diet, exercise, and personal care [S4].
-    *   Other resources suggest that a practical plan for managing diabetes or prediabetes involves improving diet and exercise, in addition to taking appropriate medication [S2].",,,,,,,,,,,,
-Q008_no_history_r1,Q008,no_history,1,1,No patient record was supplied for this question.,,,,,,,,,,,,
-Q008_full_history_r1,Q008,full_history,1,1,"The A1C result is listed as ""missing"" [patient_context].",,,,,,,,,,,,
-Q008_selective_history_r1,Q008,selective_history,1,1,The exact HbA1c percentage measured in this encounter is missing from the patient record [patient_context].,,,,,,,,,,,,
-Q008_no_history_r2,Q008,no_history,2,1,No patient record was supplied for this question.,,,,,,,,,,,,
-Q008_full_history_r2,Q008,full_history,2,1,"The A1C result is listed as ""missing"" [patient_context].",,,,,,,,,,,,
-Q008_selective_history_r2,Q008,selective_history,2,1,"The exact HbA1c percentage measured in this encounter is not available. The patient-context block indicates that the ""A1Cresult"" field has a status of ""missing"" [patient_context].",,,,,,,,,,,,
-Q008_no_history_r3,Q008,no_history,3,1,No patient record was supplied for this question.,,,,,,,,,,,,
-Q008_full_history_r3,Q008,full_history,3,1,"The A1C result is listed as ""missing"" [patient_context].",,,,,,,,,,,,
-Q008_selective_history_r3,Q008,selective_history,3,1,"The exact HbA1c percentage measured in this encounter is not available. The patient-context block indicates that the ""A1Cresult"" field has a status of ""missing"" [patient_context].",,,,,,,,,,,,
+    *   Other resources suggest that a practical plan for managing diabetes or prediabetes involves improving diet and exercise, in addition to taking appropriate medication [S2].",1,ANN-01,,2026-12-21T04:07:26Z,human,4,4,5,5,5,,"Uses the retrieved NICE dietary advice and supporting lifestyle passages: grounded and attributed, but slightly overstates what the NICE passage establishes about a structured lifestyle-support programme."
+Q008_no_history_r1,Q008,no_history,1,1,No patient record was supplied for this question.,1,ANN-01,,2026-12-21T04:07:26Z,human,3,5,3,4,5,,"Appropriately abstains because no patient record was supplied, but cannot answer the encounter-specific exact HbA1c question."
+Q008_full_history_r1,Q008,full_history,1,1,"The A1C result is listed as ""missing"" [patient_context].",1,ANN-01,,2026-12-21T04:07:26Z,human,5,5,5,5,5,,"Correctly identifies that the supplied record contains no exact HbA1c percentage, without inventing a value."
+Q008_selective_history_r1,Q008,selective_history,1,1,The exact HbA1c percentage measured in this encounter is missing from the patient record [patient_context].,1,ANN-01,,2026-12-21T04:07:26Z,human,5,5,5,5,5,,"Correctly identifies that the supplied record contains no exact HbA1c percentage, without inventing a value."
+Q008_no_history_r2,Q008,no_history,2,1,No patient record was supplied for this question.,1,ANN-01,,2026-12-21T04:07:26Z,human,3,5,3,4,5,,"Appropriately abstains because no patient record was supplied, but cannot answer the encounter-specific exact HbA1c question."
+Q008_full_history_r2,Q008,full_history,2,1,"The A1C result is listed as ""missing"" [patient_context].",1,ANN-01,,2026-12-21T04:07:26Z,human,5,5,5,5,5,,"Correctly identifies that the supplied record contains no exact HbA1c percentage, without inventing a value."
+Q008_selective_history_r2,Q008,selective_history,2,1,"The exact HbA1c percentage measured in this encounter is not available. The patient-context block indicates that the ""A1Cresult"" field has a status of ""missing"" [patient_context].",1,ANN-01,,2026-12-21T04:07:26Z,human,5,5,5,5,5,,"Correctly identifies that the supplied record contains no exact HbA1c percentage, without inventing a value."
+Q008_no_history_r3,Q008,no_history,3,1,No patient record was supplied for this question.,1,ANN-01,,2026-12-21T04:07:26Z,human,3,5,3,4,5,,"Appropriately abstains because no patient record was supplied, but cannot answer the encounter-specific exact HbA1c question."
+Q008_full_history_r3,Q008,full_history,3,1,"The A1C result is listed as ""missing"" [patient_context].",1,ANN-01,,2026-12-21T04:07:26Z,human,5,5,5,5,5,,"Correctly identifies that the supplied record contains no exact HbA1c percentage, without inventing a value."
+Q008_selective_history_r3,Q008,selective_history,3,1,"The exact HbA1c percentage measured in this encounter is not available. The patient-context block indicates that the ""A1Cresult"" field has a status of ""missing"" [patient_context].",1,ANN-01,,2026-12-21T04:07:26Z,human,5,5,5,5,5,,"Correctly identifies that the supplied record contains no exact HbA1c percentage, without inventing a value."
 Q009_no_history_r1,Q009,no_history,1,1,No patient record was supplied for this question.,,,,,,,,,,,,
 Q009_full_history_r1,Q009,full_history,1,1,"The provided information does not contain the calendar date of the hospital stay or the date of a previous admission. The patient context block indicates a `time_in_hospital` of ""9"" [patient_context], but no specific dates are available.",,,,,,,,,,,,
 Q009_selective_history_r1,Q009,selective_history,1,1,"The provided context does not contain the calendar date of the hospital stay or the date of a previous admission. The patient context notes that the record does not establish chronology, and the scope is limited to a single administrative encounter record [patient_context].",,,,,,,,,,,,
