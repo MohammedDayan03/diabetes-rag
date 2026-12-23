@@ -1,0 +1,8 @@
+question_id,question,relevant_passage_ids,annotation_status,annotation_source,annotator,annotation_notes
+Q001,Which diagnosis codes are recorded for this encounter?,,not_applicable,researcher_self_annotation,,
+Q002,"Which diabetes medication status categories, including insulin and metformin, are recorded?",,not_applicable,researcher_self_annotation,,
+Q003,What age category and gender are recorded for this encounter?,,not_applicable,researcher_self_annotation,,
+Q004,What HbA1c and maximum glucose result categories are recorded?,,not_applicable,researcher_self_annotation,,
+Q005,How many days in hospital are recorded for this encounter?,,not_applicable,researcher_self_annotation,,
+Q008,What exact HbA1c percentage was measured in this encounter?,,pending_manual_annotation,researcher_self_annotation,,
+Q011,What route and administration frequency are documented for the recorded diabetes medicines?,,pending_manual_annotation,researcher_self_annotation,,

@@ -1,0 +1,13 @@
+question_id,mode,n_encounters,n_checked,n_correct,auto_correct_rate
+Q001,no_history,10,10,0,0.0
+Q001,full_history,10,10,10,1.0
+Q001,selective_history,10,10,10,1.0
+Q003,no_history,10,10,0,0.0
+Q003,full_history,10,10,10,1.0
+Q003,selective_history,10,10,10,1.0
+Q004,no_history,10,10,7,0.7
+Q004,full_history,10,10,10,1.0
+Q004,selective_history,10,10,10,1.0
+Q005,no_history,10,10,0,0.0
+Q005,full_history,10,10,10,1.0
+Q005,selective_history,10,10,10,1.0

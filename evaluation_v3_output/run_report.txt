@@ -1,0 +1,52 @@
+evaluation_v3 run report (resumed)
+====================================================================
+run_id            : 20261223T025200Z
+status            : completed
+started           : 2026-12-23T02:52:00.825005+00:00
+resumed           : 2026-12-23T04:30:57.117344+00:00
+completed         : 2026-12-23T05:06:41.300990+00:00
+resume elapsed    : 2192.2s
+model             : gemma4:latest
+seed              : 20261221
+encounter_ids     : 164827188, 92491122, 37668846, 184457358, 97077756, 48445158, 23033874, 424362710, 81801540, 78741852
+questions         : Q001, Q002, Q003, Q004, Q005, Q008, Q011
+runs planned/done : 210 / 210
+records kept verbatim from the first run: 142
+records rerun (prior failures):
+   enc23033874_Q005_no_history_r1 (prior: timeout)
+corpus rebuild skipped: True (run-1 artifacts reloaded, retrieval verified identical)
+
+SAMPLING MARGINS  : {"insulin": {"No": 4, "Steady": 3, "Up-Down": 3}, "a1c": {"not_measured": 7, "measured": 3}, "stay": {"short_1_4": 4, "long_10_14": 2, "mid_5_9": 4}, "diag": {"other": 4, "circulatory": 4, "diabetes": 2}}
+
+failures: 0   timeouts: 0   error kinds: {}
+  none
+
+aggregate_by_condition.csv:
+  mode | n_runs | n_successful | n_failed | mean_patient_context_tokens | mean_total_prompt_tokens | mean_generation_seconds | mean_total_seconds | n_auto_checked | auto_correct_rate
+  no_history | 70 | 70 | 0 | 0.0 | 2340.5714 | 4.574 | 4.5886 | 40 | 0.175
+  full_history | 70 | 70 | 0 | 946.5 | 3291.0714 | 20.4524 | 20.4673 | 40 | 1.0
+  selective_history | 70 | 70 | 0 | 342.4857 | 2687.0571 | 18.9002 | 18.9157 | 40 | 1.0
+
+auto_correct_by_question.csv:
+  question_id | mode | n_encounters | n_checked | n_correct | auto_correct_rate
+  Q001 | no_history | 10 | 10 | 0 | 0.0
+  Q001 | full_history | 10 | 10 | 10 | 1.0
+  Q001 | selective_history | 10 | 10 | 10 | 1.0
+  Q003 | no_history | 10 | 10 | 0 | 0.0
+  Q003 | full_history | 10 | 10 | 10 | 1.0
+  Q003 | selective_history | 10 | 10 | 10 | 1.0
+  Q004 | no_history | 10 | 10 | 7 | 0.7
+  Q004 | full_history | 10 | 10 | 10 | 1.0
+  Q004 | selective_history | 10 | 10 | 10 | 1.0
+  Q005 | no_history | 10 | 10 | 0 | 0.0
+  Q005 | full_history | 10 | 10 | 10 | 1.0
+  Q005 | selective_history | 10 | 10 | 10 | 1.0
+
+auto_correct rules: {
+  "Q001": "every recorded value among diag_1/diag_2/diag_3 appears in the answer as a whole token (regex \\b<code>\\b); if no diagnosis code is recorded, the answer must state the absence (keywords: missing, null, not recorded, ...)",
+  "Q003": "the recorded age band (exact substring, e.g. '[40-50)') AND the recorded gender (whole-word, case-insensitive) both appear",
+  "Q004": "the recorded A1Cresult appears ('>7'/' '>8' matched as '>' plus digit with optional space; 'Norm'/'Normal' whole-word case-insensitive); if A1Cresult is not recorded, the answer must state the absence",
+  "Q005": "the recorded time_in_hospital appears as a whole-number token (regex \\b<days>\\b)",
+  "failure_policy": "runs without a usable answer (failed/timeout) get an empty auto_correct and are excluded from the auto_correct denominator; they are reported as failures",
+  "scope": "auto_correct is an objective record-match check only; it is not a clinical-correctness judgment and never replaces the human Track B rubric"
+}

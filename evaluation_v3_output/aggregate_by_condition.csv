@@ -1,0 +1,4 @@
+mode,n_runs,n_successful,n_failed,mean_patient_context_tokens,mean_total_prompt_tokens,mean_generation_seconds,mean_total_seconds,n_auto_checked,auto_correct_rate
+no_history,70,70,0,0.0,2340.5714,4.574,4.5886,40,0.175
+full_history,70,70,0,946.5,3291.0714,20.4524,20.4673,40,1.0
+selective_history,70,70,0,342.4857,2687.0571,18.9002,18.9157,40,1.0
